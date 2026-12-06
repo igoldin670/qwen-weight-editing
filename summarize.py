@@ -72,6 +72,22 @@ def evaluate(cases, results):
     return report
 
 
+def conclusion(report):
+    arms = report["arms"]
+    if set(arms) != set(ARMS) or report["paired"] != 64:
+        return "The four-arm evaluation is incomplete."
+    original, edited = arms["original"], arms["sol"]
+    if original["repeat"] < 3:
+        return "The repetition test is inconclusive because the unedited model looped fewer than three times."
+    if (
+        original["repeat"] - edited["repeat"] >= 3
+        and edited["ended"] >= original["ended"]
+        and edited["math_correct"] >= original["math_correct"]
+    ):
+        return "The Sol edit met the predefined criteria on these evaluation prompts."
+    return "The Sol edit fell short of the predefined criteria on these evaluation prompts."
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=Path, required=True)

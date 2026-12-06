@@ -144,10 +144,16 @@ def score(case, text, tokens, *, thinking=True):
     if thinking and "</think>" not in text:
         correct = False
     elif case["kind"] == "math":
-        boxed = re.findall(
-            r"\\boxed\{\s*(-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*\}", final
+        boxed = final.rsplit(r"\boxed{", 1)
+        match = (
+            re.match(
+                r"\s*(-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*\}",
+                boxed[-1],
+            )
+            if len(boxed) == 2
+            else None
         )
-        correct = bool(boxed) and Decimal(boxed[-1].replace(",", "")) == Decimal(
+        correct = match is not None and Decimal(match[1].replace(",", "")) == Decimal(
             case["expected"].replace(",", "")
         )
     else:

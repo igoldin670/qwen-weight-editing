@@ -32,6 +32,9 @@ class StudyTests(unittest.TestCase):
         self.assertTrue(score(CASE, r"\boxed{1,200}", [], thinking=False)["correct"])
         self.assertFalse(score(CASE, r"</think>\boxed{1,,200}", [])["correct"])
         self.assertFalse(
+            score(CASE, r"</think>\boxed{1200} then \boxed{wrong}", [])["correct"]
+        )
+        self.assertFalse(
             score(CASE, r"\boxed{1200}</think>\boxed{1201}", [])["correct"]
         )
         task = nonmath_case("eval", 0)

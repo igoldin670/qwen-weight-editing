@@ -7,6 +7,8 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
+from summarize import conclusion
+
 BLUE = "#3e8aff"
 DARK = "#0d1524"
 INK = "#142540"
@@ -47,9 +49,13 @@ def workflow():
 def save(fig, name):
     fig.savefig(Path("figures") / f"{name}.png", dpi=180)
     svg = Path("figures") / f"{name}.svg"
-    with plt.rc_context({"svg.hashsalt": "qwen-weight-editing", "svg.fonttype": "none"}):
+    with plt.rc_context(
+        {"svg.hashsalt": "qwen-weight-editing", "svg.fonttype": "none"}
+    ):
         fig.savefig(svg, metadata={"Date": None})
-    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
+    svg.write_text(
+        "\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n"
+    )
     plt.close(fig)
 
 
@@ -179,7 +185,13 @@ def make_report(summary, study_notes):
         section.footer.paragraphs[0].add_run("Isaac Goldin, Qwen weight editing")
     doc.add_heading(doc.core_properties.title, 0)
     doc.add_paragraph("Isaac Goldin", style="Subtitle")
-    doc.add_paragraph(study_notes["abstract"])
+    abstract = study_notes["abstract"]
+    if summary["paired"] == 64:
+        abstract = abstract.removesuffix(
+            " The frozen generation comparison is in progress."
+        )
+        abstract += " " + conclusion(summary)
+    doc.add_paragraph(abstract)
     doc.add_heading("Method", 1)
     for paragraph in study_notes["method"]:
         doc.add_paragraph(paragraph)
@@ -190,6 +202,28 @@ def make_report(summary, study_notes):
         "Figure 1. Repeat onset on three identical archived prefixes. pp denotes percentage points."
     )
     if summary["paired"]:
+        doc.add_paragraph(
+            f"The comparison contains {summary['paired']} matched question and seed pairs. "
+            + conclusion(summary)
+        )
+        table = doc.add_table(rows=1, cols=5)
+        table.style = "Light Shading Accent 1"
+        for cell, label in zip(
+            table.rows[0].cells,
+            ("Condition", "Repeated", "Ended", "Math", "Non-math"),
+            strict=True,
+        ):
+            cell.text = label
+        for arm, row in summary["arms"].items():
+            values = (
+                LABELS[arm],
+                f"{row['repeat']}/{row['total']}",
+                f"{row['ended']}/{row['total']}",
+                f"{row['math_correct']}/{row['math']}",
+                f"{row['labels_correct']}/{row['labels']}",
+            )
+            for cell, value in zip(table.add_row().cells, values, strict=True):
+                cell.text = value
         doc.add_picture("figures/paired_results.png", width=Inches(6.65))
         doc.add_paragraph(
             "Figure 2. Counts use the same question and seed pairs in every displayed arm."
