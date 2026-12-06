@@ -1,0 +1,10 @@
+{
+  "targets": [
+    {
+      "layer": 23,
+      "columns": 8,
+      "strength": 0.25
+    }
+  ],
+  "rationale": "Layer 23 has the highest standardized contrast score. Eight columns and 25% removal make for a narrow first edit. The score guides the layer choice, while the editor selects the columns by raw activation differences. The biggest uncertainty is whether the contrast helps drive repetition. The loop samples occur later and contain different text from the clean samples, and another checkpoint generated the transcripts, so weakening this direction may affect ordinary answers without reducing repetition."
+}

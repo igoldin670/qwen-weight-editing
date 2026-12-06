@@ -1,0 +1,20 @@
+{
+  "cases_sha256": "41055e4eb738768f7a306da7aefd0528de5c5b7efc0920dc376a581656677cae",
+  "policy": {
+    "n_predict": 128,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5,
+    "repeat_penalty": 1.0,
+    "min_p": 0.0,
+    "return_tokens": true
+  },
+  "arm": "mit",
+  "artifact": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+  "server_alias": "mit",
+  "seeds": [
+    42
+  ],
+  "limit": 2
+}

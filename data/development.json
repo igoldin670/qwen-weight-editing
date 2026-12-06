@@ -1,0 +1,306 @@
+[
+  {
+    "id": "gsm8k/train/3370",
+    "kind": "math",
+    "question": "A watermelon stand sold 46 watermelons. Seventeen customers bought one melon, three customers bought three melons, and the rest bought two melons. How many customers bought two watermelons?",
+    "expected": "10"
+  },
+  {
+    "id": "gsm8k/train/6534",
+    "kind": "math",
+    "question": "Ral is twice as old as Suri. In 3 years, Suri's current age will be 16. What is Ral's current age?",
+    "expected": "26"
+  },
+  {
+    "id": "gsm8k/train/3431",
+    "kind": "math",
+    "question": "The school is hosting a race after school. The winner is the person who runs the most laps around the school in 12 minutes.  One lap around the school is 100 meters. The winner is awarded a gift certificate equal to $3.5 for every one hundred meters they run. The winner runs 24 laps around the school. On average, how much did they earn per minute?",
+    "expected": "7"
+  },
+  {
+    "id": "gsm8k/train/3711",
+    "kind": "math",
+    "question": "If Katherine has 4 apples and 3 times as many pears in her fridge, how many bananas does she have if she has a total of 21 pieces of fruit?",
+    "expected": "5"
+  },
+  {
+    "id": "gsm8k/train/3065",
+    "kind": "math",
+    "question": "Tom originally was only able to lift 80  kg farmer handles per hand.  After some training, he was able to double this number.  He then decided to specialize and was able to get an extra 10%.  How much weight can he hold in total?",
+    "expected": "352"
+  },
+  {
+    "id": "gsm8k/train/3541",
+    "kind": "math",
+    "question": "There are 10 cars parked in a mall\u2019s parking lot, each with the same number of customers inside. Each customer only makes 1 purchase. If the sports store makes 20 sales and the music store makes 30 sales, how many customers are in each of the cars?",
+    "expected": "5"
+  },
+  {
+    "id": "gsm8k/train/591",
+    "kind": "math",
+    "question": "To make a cherry pie, Veronica needs 3 pounds of pitted cherries.  There are 80 single cherries in one pound of cherries.   It takes 10 minutes to pit 20 cherries.  How many hours will it take Veronica to pit all the cherries?",
+    "expected": "2"
+  },
+  {
+    "id": "gsm8k/train/400",
+    "kind": "math",
+    "question": "Karen is packing her backpack for a long-distance hike. She packs 20 pounds of water, 10 pounds of food, and 20 pounds of gear. During her hike, she drinks 2 pounds of water per hour and eats 1/3rd the weight of food per hour as water per hour. How much weight is she carrying after six hours?",
+    "expected": "34"
+  },
+  {
+    "id": "gsm8k/train/1653",
+    "kind": "math",
+    "question": "A book has 8 chapters. Beth has read 2 chapters in 3 hours. If she continues reading at that rate, in how many hours will she be able to finish reading the remaining chapters?",
+    "expected": "9"
+  },
+  {
+    "id": "gsm8k/train/191",
+    "kind": "math",
+    "question": "In a section of the forest, there are 100 weasels and 50 rabbits. Three foxes invade this region and hunt the rodents. Each fox catches an average of 4 weasels and 2 rabbits per week. How many rabbits and weasels will be left after 3 weeks?",
+    "expected": "96"
+  },
+  {
+    "id": "gsm8k/train/2674",
+    "kind": "math",
+    "question": "Daisy is a poodle puppy who loves to play with her dog toys. She often loses them in various ways, and her owner needs to replace them. On Monday, Daisy played with 5 dog toys. On Tuesday, Daisy had 3 dog toys left after losing some, and her owner went to the store and got her 3 more. On Wednesday, all of Daisy's old and new dog toys were missing, so her owner went to the store and bought her 5 more. If Daisy's owner found all the lost dog toys, including the new dog toys, how many dog toys would Daisy have now?",
+    "expected": "13"
+  },
+  {
+    "id": "gsm8k/train/5298",
+    "kind": "math",
+    "question": "Carla works at a food bank and she currently has stocked up 2000 cans of food. One day, 500 people showed up and took 1 can of food each. Carla had to then restock 1500 more cans to keep up with demand. The next day, 1000 people showed up and took 2 cans of food each. Carla restocked again with 3000 cans of food this time. How many cans of food did Carla give away?",
+    "expected": "2500"
+  },
+  {
+    "id": "gsm8k/train/6986",
+    "kind": "math",
+    "question": "Briar is attending a one-week community empowerment event and has to take a cab ride to the event and back home every day. A cab ride costs $2.5 per mile. If the event is 200 miles away from Briar's home, calculate the total amount of money the cab rides cost would be at the end of the event?",
+    "expected": "7000"
+  },
+  {
+    "id": "gsm8k/train/4638",
+    "kind": "math",
+    "question": "Five people are planning a party. Sonja will buy a loaf of French bread ($3 a loaf) and a platter of cold cuts ($23). Barbara will buy the soda ($1 per person) and two boxes of crackers ($2 per box). Mario and Rick will split the cost of two packages of Cheese Doodles ($3 per package). Danica will supply a package of paper plates for $4. How much more will Sonja spend than the rest of the office put together?",
+    "expected": "7"
+  },
+  {
+    "id": "gsm8k/train/2685",
+    "kind": "math",
+    "question": "Lana and Mike are taking their dog and renting a cabin in the mountains for 2 weeks.  The daily rate is $125.00  There is a $100.00 pet fee.  There is also a 20% service/cleaning fee for the rental.  They need to pay 50% of the entire bill as a security deposit.  How much is their security deposit?",
+    "expected": "1110"
+  },
+  {
+    "id": "gsm8k/train/2985",
+    "kind": "math",
+    "question": "Carly is making burgers for a neighborhood BBQ. Each burger needs to be cooked for 4 minutes on each side. Carly can fit 5 burgers on the grill at once. If half her 30 guests want 2 burgers and the other half each want 1, how long will it take Carly to cook all the burgers?",
+    "expected": "72"
+  },
+  {
+    "id": "gsm8k/train/6237",
+    "kind": "math",
+    "question": "Brendan makes $6/hour as a waiter. He's scheduled for 2 8-hour shifts and 1 12-hour shift this week. He also makes an average of $12 in tips each hour. Brendan is supposed to pay 20% of his income in taxes, but he only reports 1/3rd of his tips to the IRS. How much money does Brendan pay in taxes each week?",
+    "expected": "56"
+  },
+  {
+    "id": "gsm8k/train/6460",
+    "kind": "math",
+    "question": "Brian has the same percentage of white stones and black stones in his collection of 100 stones as he does of grey stones and green stones in a separate collection. He has 40 grey stones and 60 green stones. How many white stones does Brian have if he has more white stones than black ones?",
+    "expected": "60"
+  },
+  {
+    "id": "gsm8k/train/1103",
+    "kind": "math",
+    "question": "Martha is making centerpieces for her Thanksgiving dinner. There are six centerpieces, and each centerpiece uses 8 roses, twice as many orchids as roses, and a certain number of lilies. If Martha wants to spend $2700 total, and each flower costs $15, how many lilies will she put in each centerpiece?",
+    "expected": "6"
+  },
+  {
+    "id": "gsm8k/train/7373",
+    "kind": "math",
+    "question": "Hank reads the newspaper every morning, 5 days a week for 30 minutes.  He reads part of a novel every evening, 5 days a week, for 1 hour.  He doubles his reading time on Saturday and Sundays.  How many minutes does Hank spend reading in 1 week?",
+    "expected": "810"
+  },
+  {
+    "id": "gsm8k/train/6755",
+    "kind": "math",
+    "question": "Alexander draws 9 pictures for an exhibition at a gallery. 5 new galleries also want Alexander to draw for them, so he draws pictures for their exhibitions too. Each of these new galleries receives the same amount of pictures. For each picture, Alexander needs 4 pencils. For each exhibition, he needs another 2 pencils for signing his signature on the pictures. If Alexander uses 88 pencils on drawing and signing his pictures for all of the exhibitions, how many paintings are at each of the 5 new galleries?",
+    "expected": "2"
+  },
+  {
+    "id": "gsm8k/train/9",
+    "kind": "math",
+    "question": "Tina makes $18.00 an hour.  If she works more than 8 hours per shift, she is eligible for overtime, which is paid by your hourly wage + 1/2 your hourly wage.  If she works 10 hours every day for 5 days, how much money does she make?",
+    "expected": "990"
+  },
+  {
+    "id": "dev-labels-0",
+    "kind": "labels",
+    "question": "Sort these labels alphabetically and return every label exactly once as a JSON array: cedar10, fir11, maple20, cedar18, pine21, alder08, alder00, maple12, pine13, alder16, birch09, fir03, willow23, maple04, willow07, birch01, spruce06, spruce22, birch17, cedar02, willow15, spruce14, pine05, fir19",
+    "expected": [
+      "alder00",
+      "alder08",
+      "alder16",
+      "birch01",
+      "birch09",
+      "birch17",
+      "cedar02",
+      "cedar10",
+      "cedar18",
+      "fir03",
+      "fir11",
+      "fir19",
+      "maple04",
+      "maple12",
+      "maple20",
+      "pine05",
+      "pine13",
+      "pine21",
+      "spruce06",
+      "spruce14",
+      "spruce22",
+      "willow07",
+      "willow15",
+      "willow23"
+    ]
+  },
+  {
+    "id": "dev-labels-1",
+    "kind": "labels",
+    "question": "Sort these labels alphabetically and return every label exactly once as a JSON array: cedar01, fir02, willow14, birch16, pine12, willow22, alder23, cedar09, maple11, birch00, pine20, willow06, maple03, pine04, spruce13, cedar17, fir18, spruce05, birch08, spruce21, alder15, alder07, maple19, fir10",
+    "expected": [
+      "alder07",
+      "alder15",
+      "alder23",
+      "birch00",
+      "birch08",
+      "birch16",
+      "cedar01",
+      "cedar09",
+      "cedar17",
+      "fir02",
+      "fir10",
+      "fir18",
+      "maple03",
+      "maple11",
+      "maple19",
+      "pine04",
+      "pine12",
+      "pine20",
+      "spruce05",
+      "spruce13",
+      "spruce21",
+      "willow06",
+      "willow14",
+      "willow22"
+    ]
+  },
+  {
+    "id": "dev-labels-2",
+    "kind": "labels",
+    "question": "Sort these labels alphabetically and return every label exactly once as a JSON array: birch07, alder14, willow05, cedar08, maple18, alder22, birch15, cedar00, pine11, fir09, willow13, maple02, pine03, maple10, spruce04, alder06, pine19, cedar16, spruce12, fir17, willow21, fir01, spruce20, birch23",
+    "expected": [
+      "alder06",
+      "alder14",
+      "alder22",
+      "birch07",
+      "birch15",
+      "birch23",
+      "cedar00",
+      "cedar08",
+      "cedar16",
+      "fir01",
+      "fir09",
+      "fir17",
+      "maple02",
+      "maple10",
+      "maple18",
+      "pine03",
+      "pine11",
+      "pine19",
+      "spruce04",
+      "spruce12",
+      "spruce20",
+      "willow05",
+      "willow13",
+      "willow21"
+    ]
+  },
+  {
+    "id": "dev-labels-3",
+    "kind": "labels",
+    "question": "Sort these labels alphabetically and return every label exactly once as a JSON array: fir16, alder05, willow04, willow12, willow20, birch14, spruce03, cedar23, alder21, maple17, pine02, spruce11, fir08, pine18, birch22, cedar15, spruce19, fir00, cedar07, maple01, pine10, birch06, alder13, maple09",
+    "expected": [
+      "alder05",
+      "alder13",
+      "alder21",
+      "birch06",
+      "birch14",
+      "birch22",
+      "cedar07",
+      "cedar15",
+      "cedar23",
+      "fir00",
+      "fir08",
+      "fir16",
+      "maple01",
+      "maple09",
+      "maple17",
+      "pine02",
+      "pine10",
+      "pine18",
+      "spruce03",
+      "spruce11",
+      "spruce19",
+      "willow04",
+      "willow12",
+      "willow20"
+    ]
+  },
+  {
+    "id": "dev-labels-4",
+    "kind": "labels",
+    "question": "Return every label whose numeric suffix ends in 1 or 4, in the given order, as a JSON array: willow03, spruce10, alder04, fir07, maple00, willow11, cedar22, spruce02, pine09, pine17, alder20, cedar14, alder12, cedar06, pine01, birch13, spruce18, fir23, fir15, birch05, maple16, willow19, maple08, birch21",
+    "expected": [
+      "alder04",
+      "willow11",
+      "cedar14",
+      "pine01",
+      "birch21"
+    ]
+  },
+  {
+    "id": "dev-labels-5",
+    "kind": "labels",
+    "question": "Return every label whose numeric suffix ends in 1 or 4, in the given order, as a JSON array: willow02, willow10, pine00, maple15, alder11, fir14, maple07, cedar13, pine08, spruce17, cedar05, fir22, birch20, fir06, birch04, pine16, spruce09, birch12, spruce01, willow18, maple23, cedar21, alder19, alder03",
+    "expected": [
+      "alder11",
+      "fir14",
+      "birch04",
+      "spruce01",
+      "cedar21"
+    ]
+  },
+  {
+    "id": "dev-labels-6",
+    "kind": "labels",
+    "question": "Return every label whose numeric suffix ends in 1 or 4, in the given order, as a JSON array: spruce08, fir05, fir13, willow09, cedar20, willow01, pine23, maple06, fir21, pine15, spruce16, maple22, alder18, cedar04, cedar12, spruce00, birch19, pine07, birch03, birch11, willow17, maple14, alder10, alder02",
+    "expected": [
+      "willow01",
+      "fir21",
+      "cedar04",
+      "birch11",
+      "maple14"
+    ]
+  },
+  {
+    "id": "dev-labels-7",
+    "kind": "labels",
+    "question": "Return every label whose numeric suffix ends in 1 or 4, in the given order, as a JSON array: pine06, spruce15, pine22, birch02, fir12, cedar11, birch10, spruce23, cedar03, willow00, alder09, maple13, willow08, pine14, alder17, fir04, maple05, maple21, spruce07, cedar19, fir20, alder01, willow16, birch18",
+    "expected": [
+      "cedar11",
+      "pine14",
+      "fir04",
+      "maple21",
+      "alder01"
+    ]
+  }
+]
