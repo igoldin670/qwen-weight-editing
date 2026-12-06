@@ -1,0 +1,81 @@
+{
+  "paired": 30,
+  "observed": {
+    "original": 30,
+    "sol": 30
+  },
+  "arms": {
+    "original": {
+      "total": 30,
+      "repeat": 4,
+      "ended": 0,
+      "capped": 30,
+      "math": 22,
+      "math_correct": 0,
+      "labels": 8,
+      "labels_correct": 0
+    },
+    "sol": {
+      "total": 30,
+      "repeat": 6,
+      "ended": 0,
+      "capped": 30,
+      "math": 22,
+      "math_correct": 0,
+      "labels": 8,
+      "labels_correct": 0
+    }
+  },
+  "changes": {
+    "sol": {
+      "repeat_gained": [
+        [
+          "gsm8k/train/1103",
+          42
+        ],
+        [
+          "gsm8k/train/1653",
+          42
+        ],
+        [
+          "gsm8k/train/2674",
+          42
+        ],
+        [
+          "gsm8k/train/2685",
+          42
+        ],
+        [
+          "gsm8k/train/6460",
+          42
+        ],
+        [
+          "gsm8k/train/9",
+          42
+        ]
+      ],
+      "repeat_lost": [
+        [
+          "dev-labels-2",
+          42
+        ],
+        [
+          "gsm8k/train/3370",
+          42
+        ],
+        [
+          "gsm8k/train/6755",
+          42
+        ],
+        [
+          "gsm8k/train/7373",
+          42
+        ]
+      ],
+      "ended_gained": [],
+      "ended_lost": [],
+      "correct_gained": [],
+      "correct_lost": []
+    }
+  }
+}

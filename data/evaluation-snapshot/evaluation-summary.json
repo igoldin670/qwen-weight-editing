@@ -1,46 +1,594 @@
 {
-  "paired": 8,
+  "paired": 64,
   "observed": {
-    "original": 8,
-    "sol": 8
+    "original": 64,
+    "sol": 64,
+    "mit": 64,
+    "thinking-off": 64
   },
   "arms": {
     "original": {
-      "total": 8,
-      "repeat": 2,
+      "total": 64,
+      "repeat": 10,
       "ended": 0,
-      "capped": 8,
-      "math": 8,
+      "capped": 64,
+      "math": 48,
       "math_correct": 0,
-      "labels": 0,
+      "labels": 16,
       "labels_correct": 0
     },
     "sol": {
-      "total": 8,
+      "total": 64,
+      "repeat": 12,
+      "ended": 1,
+      "capped": 63,
+      "math": 48,
+      "math_correct": 1,
+      "labels": 16,
+      "labels_correct": 0
+    },
+    "mit": {
+      "total": 64,
+      "repeat": 8,
+      "ended": 2,
+      "capped": 62,
+      "math": 48,
+      "math_correct": 1,
+      "labels": 16,
+      "labels_correct": 0
+    },
+    "thinking-off": {
+      "total": 64,
       "repeat": 1,
-      "ended": 0,
-      "capped": 8,
-      "math": 8,
-      "math_correct": 0,
-      "labels": 0,
+      "ended": 57,
+      "capped": 7,
+      "math": 48,
+      "math_correct": 23,
+      "labels": 16,
       "labels_correct": 0
     }
   },
   "changes": {
     "sol": {
-      "repeat_gained": [],
-      "repeat_lost": [
+      "repeat_gained": [
         [
-          "gsm8k/test/519",
+          "gsm8k/test/1060",
+          42
+        ],
+        [
+          "gsm8k/test/1177",
+          42
+        ],
+        [
+          "gsm8k/test/295",
+          123
+        ],
+        [
+          "gsm8k/test/463",
+          42
+        ],
+        [
+          "gsm8k/test/493",
+          42
+        ],
+        [
+          "gsm8k/test/493",
+          123
+        ],
+        [
+          "gsm8k/test/70",
+          42
+        ],
+        [
+          "gsm8k/test/70",
+          123
+        ],
+        [
+          "gsm8k/test/888",
           42
         ]
       ],
-      "ended_gained": [],
+      "repeat_lost": [
+        [
+          "gsm8k/test/1263",
+          42
+        ],
+        [
+          "gsm8k/test/184",
+          42
+        ],
+        [
+          "gsm8k/test/184",
+          123
+        ],
+        [
+          "gsm8k/test/467",
+          123
+        ],
+        [
+          "gsm8k/test/473",
+          42
+        ],
+        [
+          "gsm8k/test/519",
+          42
+        ],
+        [
+          "gsm8k/test/66",
+          123
+        ]
+      ],
+      "ended_gained": [
+        [
+          "gsm8k/test/217",
+          123
+        ]
+      ],
       "ended_lost": [],
-      "correct_gained": [],
+      "correct_gained": [
+        [
+          "gsm8k/test/217",
+          123
+        ]
+      ],
+      "correct_lost": []
+    },
+    "mit": {
+      "repeat_gained": [
+        [
+          "eval-labels-7",
+          123
+        ],
+        [
+          "gsm8k/test/1177",
+          42
+        ],
+        [
+          "gsm8k/test/237",
+          42
+        ],
+        [
+          "gsm8k/test/295",
+          42
+        ],
+        [
+          "gsm8k/test/53",
+          123
+        ],
+        [
+          "gsm8k/test/70",
+          42
+        ],
+        [
+          "gsm8k/test/888",
+          42
+        ]
+      ],
+      "repeat_lost": [
+        [
+          "gsm8k/test/1263",
+          42
+        ],
+        [
+          "gsm8k/test/184",
+          42
+        ],
+        [
+          "gsm8k/test/184",
+          123
+        ],
+        [
+          "gsm8k/test/473",
+          42
+        ],
+        [
+          "gsm8k/test/519",
+          42
+        ],
+        [
+          "gsm8k/test/53",
+          42
+        ],
+        [
+          "gsm8k/test/66",
+          123
+        ],
+        [
+          "gsm8k/test/888",
+          123
+        ],
+        [
+          "gsm8k/test/944",
+          123
+        ]
+      ],
+      "ended_gained": [
+        [
+          "gsm8k/test/217",
+          42
+        ],
+        [
+          "gsm8k/test/237",
+          42
+        ]
+      ],
+      "ended_lost": [],
+      "correct_gained": [
+        [
+          "gsm8k/test/217",
+          42
+        ]
+      ],
+      "correct_lost": []
+    },
+    "thinking-off": {
+      "repeat_gained": [],
+      "repeat_lost": [
+        [
+          "gsm8k/test/1263",
+          42
+        ],
+        [
+          "gsm8k/test/184",
+          123
+        ],
+        [
+          "gsm8k/test/467",
+          123
+        ],
+        [
+          "gsm8k/test/473",
+          42
+        ],
+        [
+          "gsm8k/test/519",
+          42
+        ],
+        [
+          "gsm8k/test/53",
+          42
+        ],
+        [
+          "gsm8k/test/66",
+          123
+        ],
+        [
+          "gsm8k/test/888",
+          123
+        ],
+        [
+          "gsm8k/test/944",
+          123
+        ]
+      ],
+      "ended_gained": [
+        [
+          "eval-labels-0",
+          42
+        ],
+        [
+          "eval-labels-0",
+          123
+        ],
+        [
+          "eval-labels-1",
+          42
+        ],
+        [
+          "eval-labels-1",
+          123
+        ],
+        [
+          "eval-labels-2",
+          42
+        ],
+        [
+          "eval-labels-2",
+          123
+        ],
+        [
+          "eval-labels-3",
+          42
+        ],
+        [
+          "eval-labels-3",
+          123
+        ],
+        [
+          "eval-labels-4",
+          42
+        ],
+        [
+          "eval-labels-4",
+          123
+        ],
+        [
+          "eval-labels-5",
+          42
+        ],
+        [
+          "eval-labels-5",
+          123
+        ],
+        [
+          "eval-labels-6",
+          42
+        ],
+        [
+          "eval-labels-6",
+          123
+        ],
+        [
+          "eval-labels-7",
+          42
+        ],
+        [
+          "eval-labels-7",
+          123
+        ],
+        [
+          "gsm8k/test/1060",
+          42
+        ],
+        [
+          "gsm8k/test/1143",
+          42
+        ],
+        [
+          "gsm8k/test/1143",
+          123
+        ],
+        [
+          "gsm8k/test/1177",
+          42
+        ],
+        [
+          "gsm8k/test/1177",
+          123
+        ],
+        [
+          "gsm8k/test/1263",
+          42
+        ],
+        [
+          "gsm8k/test/1263",
+          123
+        ],
+        [
+          "gsm8k/test/184",
+          42
+        ],
+        [
+          "gsm8k/test/184",
+          123
+        ],
+        [
+          "gsm8k/test/198",
+          42
+        ],
+        [
+          "gsm8k/test/198",
+          123
+        ],
+        [
+          "gsm8k/test/217",
+          42
+        ],
+        [
+          "gsm8k/test/217",
+          123
+        ],
+        [
+          "gsm8k/test/237",
+          123
+        ],
+        [
+          "gsm8k/test/295",
+          42
+        ],
+        [
+          "gsm8k/test/295",
+          123
+        ],
+        [
+          "gsm8k/test/420",
+          42
+        ],
+        [
+          "gsm8k/test/420",
+          123
+        ],
+        [
+          "gsm8k/test/463",
+          42
+        ],
+        [
+          "gsm8k/test/463",
+          123
+        ],
+        [
+          "gsm8k/test/467",
+          42
+        ],
+        [
+          "gsm8k/test/467",
+          123
+        ],
+        [
+          "gsm8k/test/473",
+          42
+        ],
+        [
+          "gsm8k/test/473",
+          123
+        ],
+        [
+          "gsm8k/test/493",
+          42
+        ],
+        [
+          "gsm8k/test/519",
+          42
+        ],
+        [
+          "gsm8k/test/519",
+          123
+        ],
+        [
+          "gsm8k/test/53",
+          42
+        ],
+        [
+          "gsm8k/test/53",
+          123
+        ],
+        [
+          "gsm8k/test/57",
+          42
+        ],
+        [
+          "gsm8k/test/57",
+          123
+        ],
+        [
+          "gsm8k/test/583",
+          42
+        ],
+        [
+          "gsm8k/test/583",
+          123
+        ],
+        [
+          "gsm8k/test/66",
+          123
+        ],
+        [
+          "gsm8k/test/70",
+          42
+        ],
+        [
+          "gsm8k/test/70",
+          123
+        ],
+        [
+          "gsm8k/test/883",
+          42
+        ],
+        [
+          "gsm8k/test/888",
+          42
+        ],
+        [
+          "gsm8k/test/888",
+          123
+        ],
+        [
+          "gsm8k/test/944",
+          42
+        ],
+        [
+          "gsm8k/test/944",
+          123
+        ]
+      ],
+      "ended_lost": [],
+      "correct_gained": [
+        [
+          "gsm8k/test/1060",
+          42
+        ],
+        [
+          "gsm8k/test/1143",
+          42
+        ],
+        [
+          "gsm8k/test/1143",
+          123
+        ],
+        [
+          "gsm8k/test/1177",
+          42
+        ],
+        [
+          "gsm8k/test/1177",
+          123
+        ],
+        [
+          "gsm8k/test/198",
+          42
+        ],
+        [
+          "gsm8k/test/198",
+          123
+        ],
+        [
+          "gsm8k/test/217",
+          42
+        ],
+        [
+          "gsm8k/test/217",
+          123
+        ],
+        [
+          "gsm8k/test/237",
+          123
+        ],
+        [
+          "gsm8k/test/295",
+          123
+        ],
+        [
+          "gsm8k/test/463",
+          42
+        ],
+        [
+          "gsm8k/test/463",
+          123
+        ],
+        [
+          "gsm8k/test/519",
+          42
+        ],
+        [
+          "gsm8k/test/519",
+          123
+        ],
+        [
+          "gsm8k/test/53",
+          42
+        ],
+        [
+          "gsm8k/test/53",
+          123
+        ],
+        [
+          "gsm8k/test/57",
+          42
+        ],
+        [
+          "gsm8k/test/583",
+          42
+        ],
+        [
+          "gsm8k/test/883",
+          42
+        ],
+        [
+          "gsm8k/test/888",
+          123
+        ],
+        [
+          "gsm8k/test/944",
+          42
+        ],
+        [
+          "gsm8k/test/944",
+          123
+        ]
+      ],
       "correct_lost": []
     }
   },
   "planned_pairs": 64,
-  "conclusion": "The four-arm evaluation is incomplete."
+  "conclusion": "The Sol edit fell short of the predefined criteria on these evaluation prompts."
 }

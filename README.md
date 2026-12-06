@@ -9,28 +9,42 @@ The experiment tracks whether the model repeats, finishes, and answers correctly
 [Study paper (PDF)](docs/Qwen_Weight_Editing_Study.pdf) ·
 [Editable paper](docs/Qwen_Weight_Editing_Study.docx) · [Protocol](docs/protocol.md)
 
-## First finding
+## Results
 
-The Sol edit made the token that starts a repeat **less likely on two archived
-prefixes and more likely on one**. In the third case shown below, the probability
-stayed around 95%. The probe measures the model's next-token choice after the
-same text. The generation comparison tests whether that change carries through
-to complete answers.
+**The Sol edit did not reduce repetition across the full evaluation.** In the
+first eight matched generations, the edit removed one exact repeat. After all
+64 matched generations per condition, seven repeats disappeared and nine new
+ones appeared. The biggest change came from turning thinking off in the
+original checkpoint. It ended naturally on **57 of 64** attempts and produced
+**23 of 48** correct math answers in the required format.
+
+The held-out evaluation used 24 GSM8K questions and eight structured
+non-math tasks, each run with two fixed seeds.
+
+| Condition | Exact repetition | Natural endings | Strict math matches | Non-math matches |
+| --- | ---: | ---: | ---: | ---: |
+| Original weights, thinking on | 10/64 | 0/64 | 0/48 | 0/16 |
+| Sol edit, thinking on | 12/64 | 1/64 | 1/48 | 0/16 |
+| MIT edit, thinking on | 8/64 | 2/64 | 1/48 | 0/16 |
+| Original weights, thinking off | 1/64 | 57/64 | 23/48 | 0/16 |
+
+![Four-arm results. The thinking-off control had the fewest exact repeats and the most natural endings and strict math matches.](figures/paired_results.png)
+
+On one math question, the Sol edit removed an exact repeat about how long
+Royce takes. The edited model kept revisiting the calculation in different
+words and still hit the token limit. On a different question, the edited model
+finished with the correct total of 15 flowers, while the original capped.
+Those examples show why the study measures repetition, completion, and
+correctness separately. [Paired counts and raw outputs](data/evaluation-snapshot/evaluation-summary.json)
+
+## What the activation probe showed
+
+On three archived prefixes, the Sol edit made the token starting the next
+copy less likely twice and more likely once. In the third case, it stayed
+around 95%. These are next-token measurements on identical text supplied to
+both checkpoints.
 
 ![On three identical prefixes the change in repeat-onset probability was minus 0.2, plus 3.9, and minus 0.8 percentage points.](figures/repeat_onset.png)
-
-In the first **eight matched generations**, exact repeats fell from **2 to 1**.
-Both models still hit the token limit on all eight attempts. On GSM8K test
-question 519, the original repeated the phrase “Royce takes 40 minutes more
-than double Rob.” The edited model kept recalculating the same 280-minute
-answer in different words and ran out of tokens before giving a final answer.
-
-![First eight matched generations. Repetition fell from two to one. Both checkpoints had zero natural endings and zero correct final answers.](figures/paired_results.png)
-
-The [paired counts and raw outputs](data/evaluation-snapshot/evaluation-summary.json)
-cover the first four evaluation questions at two seeds. The full four-arm
-evaluation is in progress. The [loader smoke test](data/smoke-summary.json)
-verified that each condition returns a response on the laptop.
 
 ## Experiment
 
@@ -63,13 +77,15 @@ its original and edited tensor hashes against the published manifest.
    existing JSONL, and both seeds are used by default.
 
 ```bash
-./run_arm.sh original <original-f16.gguf> <original> data/evaluation.json runs/original.jsonl
-./run_arm.sh sol <sol-f16.gguf> <original> data/evaluation.json runs/sol.jsonl
-./run_arm.sh mit <mit-f16.gguf> <original> data/evaluation.json runs/mit.jsonl
-./run_arm.sh thinking-off <original-f16.gguf> <original> data/evaluation.json runs/thinking-off.jsonl
-python summarize.py --cases data/evaluation.json --run original=runs/original.jsonl \
-  --run sol=runs/sol.jsonl --run mit=runs/mit.jsonl \
-  --run thinking-off=runs/thinking-off.jsonl
+study_dir='/path/to/qwen-weight-editing-models'
+export STUDY_JOBS=8
+./run_arm.sh original "$study_dir/original-f16.gguf" "$study_dir/original" data/evaluation.json runs/eval-original.jsonl
+./run_arm.sh sol "$study_dir/sol-f16.gguf" "$study_dir/original" data/evaluation.json runs/eval-sol.jsonl
+./run_arm.sh mit "$study_dir/mit-f16.gguf" "$study_dir/original" data/evaluation.json runs/eval-mit.jsonl
+./run_arm.sh thinking-off "$study_dir/original-f16.gguf" "$study_dir/original" data/evaluation.json runs/eval-thinking-off.jsonl
+python summarize.py --cases data/evaluation.json --run original=runs/eval-original.jsonl \
+  --run sol=runs/eval-sol.jsonl --run mit=runs/eval-mit.jsonl \
+  --run thinking-off=runs/eval-thinking-off.jsonl
 python -m unittest discover -s tests
 ```
 
@@ -78,10 +94,11 @@ use the filenames `eval-<arm>.jsonl` and run
 `python collect_results.py --runs runs --output data/evaluation-snapshot`.
 
 The runner defaults to CPU inference. Set `LLAMA_SERVER` to the executable
-and use `GPU_LAYERS` for the same offload setting across all arms. Native
+and use `GPU_LAYERS` for the same offload setting across all arms. The final evaluation used CPU
+llama.cpp with eight slots (`STUDY_JOBS=8`). Native
 Strata 0.2.28 rejected the dense `qwen35` GGUF during its model compatibility
 check. The study used llama.cpp for the comparisons.
-[Strata output](data/strata-compatibility.txt)
+[Native Strata output](data/strata-native-launch.txt)
 
 ## References
 

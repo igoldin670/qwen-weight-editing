@@ -188,22 +188,14 @@ def make_report(summary, study_notes):
     doc.add_heading(doc.core_properties.title, 0)
     status = "Study report" if summary["paired"] == 64 else "Interim findings"
     doc.add_paragraph(f"Isaac Goldin, {status}", style="Subtitle")
-    abstract = study_notes["abstract"]
-    if summary["paired"] == 64:
-        abstract = abstract.removesuffix(
-            " The frozen generation comparison is in progress."
-        )
-        abstract += " " + conclusion(summary)
-    doc.add_paragraph(abstract)
+    doc.add_heading("Abstract", 1)
+    doc.add_paragraph(study_notes["abstract"])
+    doc.add_picture("figures/study_workflow.png", width=Inches(6.2))
     doc.add_heading("Method", 1)
     for paragraph in study_notes["method"]:
         doc.add_paragraph(paragraph)
+    doc.add_page_break()
     doc.add_heading("Results", 1)
-    doc.add_paragraph(study_notes["result"])
-    doc.add_picture("figures/repeat_onset.png", width=Inches(6.2))
-    doc.add_paragraph(
-        "Figure 1. Repeat onset on three identical archived prefixes. pp denotes percentage points."
-    )
     if summary["paired"]:
         doc.add_paragraph(
             f"The comparison contains {summary['paired']} matched question and seed pairs. "
@@ -230,8 +222,18 @@ def make_report(summary, study_notes):
                     cell.text = value
         doc.add_picture("figures/paired_results.png", width=Inches(6.2))
         doc.add_paragraph(
-            "Figure 2. Counts use the same question and seed pairs in every displayed arm."
+            "Figure 1. Counts use the same question and seed pairs in every displayed condition."
         )
+    for paragraph in study_notes["result"]:
+        doc.add_paragraph(paragraph)
+    doc.add_page_break()
+    doc.add_heading("Where the edit changed the model", 1)
+    doc.add_picture("figures/repeat_onset.png", width=Inches(6.2))
+    doc.add_paragraph(
+        "Figure 2. Repeat onset on three identical archived prefixes. pp denotes percentage points."
+    )
+    for paragraph in study_notes["probe"]:
+        doc.add_paragraph(paragraph)
     doc.add_heading("Limitations", 1)
     for paragraph in study_notes["limits"]:
         doc.add_paragraph(paragraph)

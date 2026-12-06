@@ -1,0 +1,21 @@
+{
+  "cases_sha256": "bed104228ac1abaa8d313fdf3a0d7cb9485cd951179bbd9623ee3323f25290cc",
+  "policy": {
+    "n_predict": 2048,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5,
+    "repeat_penalty": 1.0,
+    "min_p": 0.0,
+    "return_tokens": true
+  },
+  "arm": "thinking-off",
+  "artifact": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+  "server_alias": "original",
+  "seeds": [
+    42,
+    123
+  ],
+  "limit": null
+}
