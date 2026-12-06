@@ -1,0 +1,16 @@
+{
+  "editor": "gpt-6.2-sol",
+  "cli": "codex 0.171.0-alpha.13.2",
+  "fresh_session": true,
+  "input_sha256": "d9f0f58d014623db67b8716789bded34ac059d29c42f87db1319273b9650264f",
+  "evaluation_manifest_sha256": "bed104228ac1abaa8d313fdf3a0d7cb9485cd951179bbd9623ee3323f25290cc",
+  "candidate_count": 1,
+  "observed_editor_tool_calls": 0,
+  "sol_f16_changed_entries": {
+    "blk.23.ffn_down.weight": 8051
+  },
+  "mit_f16_changed_entries": {
+    "blk.15.ffn_down.weight": 65260,
+    "blk.19.ffn_down.weight": 64928
+  }
+}
