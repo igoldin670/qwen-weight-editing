@@ -1,0 +1,790 @@
+{
+  "pairs": [
+    {
+      "id": "gsm8k/test/939",
+      "dataset": "gsm8k",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 12215,
+          "boxed": "350",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "math500/test/algebra/2735.json",
+      "dataset": "math500",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": true,
+          "capped": false,
+          "repeated": false,
+          "n_tokens": 8142,
+          "boxed": "\\frac{11+9a}{20}",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "gsm8k/test/540",
+      "dataset": "gsm8k",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": true,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 23861,
+          "boxed": "39",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "math500/test/precalculus/989.json",
+      "dataset": "math500",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": true,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 32731,
+          "boxed": "12",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "gsm8k/test/1122",
+      "dataset": "gsm8k",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        }
+      }
+    },
+    {
+      "id": "math500/test/counting_and_probability/803.json",
+      "dataset": "math500",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": true,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 31063,
+          "boxed": "1/4",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "gsm8k/test/542",
+      "dataset": "gsm8k",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": true,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 5971,
+          "boxed": "7.00",
+          "natural_end": true
+        },
+        "mit": {
+          "correct": true,
+          "capped": false,
+          "repeated": false,
+          "n_tokens": 3041,
+          "boxed": "7",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "math500/test/intermediate_algebra/776.json",
+      "dataset": "math500",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 30698,
+          "boxed": "\\sqrt{2}",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "gsm8k/test/309",
+      "dataset": "gsm8k",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": true,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 6966,
+          "boxed": "8",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "math500/test/counting_and_probability/737.json",
+      "dataset": "math500",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": true,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 14438,
+          "boxed": "58,500",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "gsm8k/test/102",
+      "dataset": "gsm8k",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 12873,
+          "boxed": "15",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "math500/test/geometry/846.json",
+      "dataset": "math500",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        }
+      }
+    },
+    {
+      "id": "gsm8k/test/739",
+      "dataset": "gsm8k",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        }
+      }
+    },
+    {
+      "id": "math500/test/algebra/425.json",
+      "dataset": "math500",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": true,
+          "capped": false,
+          "repeated": false,
+          "n_tokens": 2998,
+          "boxed": "-128",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "gsm8k/test/1048",
+      "dataset": "gsm8k",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 11336,
+          "boxed": "9860.78",
+          "natural_end": true
+        }
+      }
+    },
+    {
+      "id": "math500/test/number_theory/612.json",
+      "dataset": "math500",
+      "2048": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": true,
+          "repeated": false,
+          "n_tokens": 2048,
+          "boxed": null,
+          "natural_end": false
+        }
+      },
+      "32768": {
+        "original": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 32768,
+          "boxed": null,
+          "natural_end": false
+        },
+        "mit": {
+          "correct": false,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 21439,
+          "boxed": "0",
+          "natural_end": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "2048": {
+      "all": {
+        "original": {
+          "correct": 0,
+          "capped": 16,
+          "repeated": 2,
+          "natural_end": 0,
+          "n": 16
+        },
+        "mit": {
+          "correct": 0,
+          "capped": 16,
+          "repeated": 1,
+          "natural_end": 0,
+          "n": 16
+        }
+      },
+      "gsm8k": {
+        "original": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 2,
+          "natural_end": 0,
+          "n": 8
+        },
+        "mit": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 1,
+          "natural_end": 0,
+          "n": 8
+        }
+      },
+      "math500": {
+        "original": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 0,
+          "natural_end": 0,
+          "n": 8
+        },
+        "mit": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 0,
+          "natural_end": 0,
+          "n": 8
+        }
+      }
+    },
+    "32768": {
+      "all": {
+        "original": {
+          "correct": 1,
+          "capped": 15,
+          "repeated": 16,
+          "natural_end": 1,
+          "n": 16
+        },
+        "mit": {
+          "correct": 8,
+          "capped": 3,
+          "repeated": 13,
+          "natural_end": 13,
+          "n": 16
+        }
+      },
+      "gsm8k": {
+        "original": {
+          "correct": 1,
+          "capped": 7,
+          "repeated": 8,
+          "natural_end": 1,
+          "n": 8
+        },
+        "mit": {
+          "correct": 3,
+          "capped": 2,
+          "repeated": 7,
+          "natural_end": 6,
+          "n": 8
+        }
+      },
+      "math500": {
+        "original": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 8,
+          "natural_end": 0,
+          "n": 8
+        },
+        "mit": {
+          "correct": 5,
+          "capped": 1,
+          "repeated": 6,
+          "natural_end": 7,
+          "n": 8
+        }
+      }
+    }
+  },
+  "manifests": {
+    "original": {
+      "cases_sha256": "d722b8210583c99a4120a9f33e3af90b564fb395c56c01657f754c4da7f285f6",
+      "arm": "original",
+      "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+      "slot_context": 34816,
+      "jobs": 4,
+      "gpu_layers": "99",
+      "settings": {
+        "seed": 0,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 1.5,
+        "repeat_last_n": 34816,
+        "repeat_penalty": 1.0,
+        "min_p": 0.0,
+        "return_tokens": true,
+        "cache_prompt": false,
+        "n_predict": 32768
+      }
+    },
+    "mit": {
+      "cases_sha256": "d722b8210583c99a4120a9f33e3af90b564fb395c56c01657f754c4da7f285f6",
+      "arm": "mit",
+      "artifact_sha256": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+      "slot_context": 34816,
+      "jobs": 4,
+      "gpu_layers": "99",
+      "settings": {
+        "seed": 0,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 1.5,
+        "repeat_last_n": 34816,
+        "repeat_penalty": 1.0,
+        "min_p": 0.0,
+        "return_tokens": true,
+        "cache_prompt": false,
+        "n_predict": 32768
+      }
+    }
+  }
+}

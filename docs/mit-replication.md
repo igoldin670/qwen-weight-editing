@@ -6,6 +6,14 @@ evaluates it with thinking enabled. The original and edited GGUF receipts are
 stay local. The experiment uses no new editor calls.
 [MIT write-up](https://rikiyat.github.io/blog/weight-space-programming/)
 
+MIT found a direction in the feed-forward blocks of layers 15 and 19 that it
+associated with repeated reasoning. The published patch subtracts that
+direction from 64 output columns in each layer. The reconstructed tensors
+match the publisher's hashes and change 130,188 stored values. This experiment
+tests the resulting checkpoint on a separately selected sample from the same
+benchmarks.
+[Tensor audit](../data/mit-edit-audit.json) · [Patch instructions](protocol.md#diagnostic-and-interventions)
+
 ## Frozen comparison
 
 The [design manifest](../data/mit-replication-design.json) identifies eight
@@ -28,6 +36,16 @@ correct boxed answer are recorded separately. Box extraction follows MIT's
 last-box convention. `math-verify==0.9.0` checks mathematical equivalence.
 A response can contain a correct box before the token cap.
 [MIT evaluator](https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp8_math/code/evaluate.py)
+
+## Completed run
+
+The CUDA run collected all 32 generations on an NVIDIA RTX 3060 Laptop GPU.
+The run receipts record the case and GGUF hashes, sampler settings, and slot
+configuration. Re-scoring the saved generations produced the same summary.
+The published results include both budgets for every pair. The long response
+texts and model weights stay local.
+[Per-question scores and receipts](../data/mit-replication-results.json) ·
+[Replication report](Qwen_Weight_Editing_MIT_Replication.pdf)
 
 ## Run locally
 

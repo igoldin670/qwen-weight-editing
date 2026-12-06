@@ -79,13 +79,13 @@ def paper(summary):
         edited["capped"] < first["capped"] and edited["correct"] > first["correct"]
     )
     finding = (
-        "The edit produced fewer token-cap stops and more correct answers on this sample."
+        "Both changes go in the same direction as MIT’s benchmark results."
         if direction
-        else "The edit did not meet both targets for fewer token-cap stops and more correct answers."
+        else "The comparison falls short of the study criterion, which requires both fewer cap stops and more correct answers."
     )
     doc = Document()
     doc.core_properties.author = "Isaac Goldin"
-    doc.core_properties.title = "Testing MIT’s Qwen edit with the full answer budget"
+    doc.core_properties.title = "Testing MIT’s Qwen edit at 32,768 tokens"
     normal = doc.styles["Normal"]
     normal.font.name, normal.font.size = "Liberation Sans", Pt(11)
     normal.paragraph_format.space_after = Pt(7)
@@ -93,8 +93,9 @@ def paper(summary):
     for name in ("Title", "Heading 1", "Heading 2"):
         doc.styles[name].font.name = "Liberation Sans"
         doc.styles[name].font.color.rgb = RGBColor.from_string("142540")
-    doc.styles["Title"].font.size = Pt(24)
+    doc.styles["Title"].font.size = Pt(23)
     doc.styles["Heading 1"].font.size = Pt(16)
+    doc.styles["Heading 2"].font.size = Pt(12)
     for section in doc.sections:
         section.left_margin = section.right_margin = Inches(0.88)
         section.top_margin = section.bottom_margin = Inches(0.77)
@@ -112,8 +113,8 @@ def paper(summary):
     doc.add_paragraph(
         f"I tested the original Qwen3.5-0.8B and MIT’s published 50-pass edit as F16 GGUF files in llama.cpp b12756 "
         f"on {device}. I froze eight GSM8K and eight MATH-500 questions before generating any answers. Each checkpoint "
-        "got one attempt per question, the same thinking-mode prompt, and seed 0. The published patch and source "
-        "weights were checked by hash."
+        "got one attempt per question, the same thinking-mode prompt, and seed 0. The sampler used temperature 0.6, "
+        "top-p 0.95, top-k 20, and a presence penalty of 1.5."
     )
     doc.add_paragraph(
         "Both models could generate up to 32,768 tokens. I also scored the first 2,048 tokens of the same responses "
@@ -130,8 +131,7 @@ def paper(summary):
     doc.add_paragraph(
         "Figure 1. Counts at both budgets come from the same 16 prompts per checkpoint."
     )
-    doc.add_page_break()
-    doc.add_heading("Results by benchmark", 1)
+    doc.add_heading("Results by benchmark", 1).paragraph_format.page_break_before = True
     table = doc.add_table(rows=1, cols=6)
     table.style = "Light Shading Accent 1"
     for cell, name in zip(
@@ -147,7 +147,7 @@ def paper(summary):
                 values = (
                     f"{int(cap):,}",
                     "GSM8K" if dataset == "gsm8k" else "MATH-500",
-                    ARM_LABELS[arm],
+                    "Original" if arm == "original" else "MIT edit",
                     *(
                         f"{row[key]}/{row['n']}"
                         for key in ("correct", "capped", "repeated")
@@ -156,7 +156,7 @@ def paper(summary):
                 for cell, value in zip(table.add_row().cells, values, strict=True):
                     cell.text = value
     case = paired_example(summary["pairs"])
-    doc.add_heading("One matched pair", 1)
+    doc.add_heading("One matched pair", 2)
     notes = []
     for arm in ARMS:
         row = case["32768"][arm]
@@ -168,14 +168,22 @@ def paper(summary):
     doc.add_paragraph(
         f"For {case['id']}, " + notes[0][0].lower() + notes[0][1:] + " " + notes[1]
     )
-    doc.add_heading("Limits of the comparison", 1)
+    doc.add_heading("What changed in the weights", 2)
+    doc.add_paragraph(
+        "MIT identified a direction associated with repeated reasoning and subtracted it from selected output columns "
+        "in the feed-forward blocks of layers 15 and 19. The published tensors changed 130,188 stored values across "
+        "128 columns. I verified the reconstructed tensors by hash and tested that fixed edit without training or "
+        "asking another model to find it."
+    )
+    doc.add_heading("Limits of the comparison", 2)
     doc.add_paragraph(
         "The small, frozen sample and single draw per question make this a test of direction on the selected prompts. "
-        "MIT sampled more responses across larger benchmarks in vLLM. llama.cpp uses F16 GGUF here and includes prompt "
-        "tokens in the repetition penalty history. These differences can change the measured effect. The study reuses "
-        "MIT’s published weight edit as a fixed artifact. It does not evaluate whether a fresh editor could rediscover it."
+        "MIT sampled more responses across larger benchmarks in vLLM and reported MATH-500 accuracy rising from "
+        "7.9% to 48.1%. llama.cpp uses F16 GGUF here and includes prompt tokens in the penalty history. Finishing "
+        "more answers gives the model more chances to show its reasoning. The answer scores alone cannot separate "
+        "that effect from a change in reasoning ability."
     )
-    doc.add_heading("References", 1)
+    doc.add_heading("References", 2)
     doc.add_paragraph(
         "Takehi et al. (2026). Sparks of Weight-Space Programming. https://rikiyat.github.io/blog/weight-space-programming/"
     )

@@ -1,15 +1,56 @@
 # Can a weight edit stop Qwen from looping?
 
-A local study by Isaac Goldin. I took a small Qwen model that can get stuck
-repeating itself and asked GPT‑6.2 Sol to propose a direct edit to its weights.
-The experiment tracks whether the model repeats, finishes, and answers correctly.
+A local study by Isaac Goldin on **Qwen3.5-0.8B**. When the model gets stuck
+repeating its reasoning, it can spend its entire token budget without giving a
+final answer. I tested whether editing a small set of weights changes how often
+it repeats, finishes, and solves a math problem.
+
+## Replicating MIT’s result at 32,768 tokens
+
+**MIT’s edit finished 13 of 16 answers, compared with one for the original.
+Correct answers rose from one to eight.** Both checkpoints had zero correct
+answers in their first 2,048 tokens.
+
+[Replication paper (PDF)](docs/Qwen_Weight_Editing_MIT_Replication.pdf) ·
+[Editable paper](docs/Qwen_Weight_Editing_MIT_Replication.docx) ·
+[Per-question scores](data/mit-replication-results.json)
+
+![At 2,048 tokens both checkpoints hit the cap on all 16 questions. At 32,768 tokens the original capped on 15 and answered one correctly, while the MIT edit capped on three and answered eight correctly.](figures/mit_budget_comparison.png)
+
+I applied MIT’s published patch and compared it with the original checkpoint
+on the same eight GSM8K and eight MATH-500 questions. Both checkpoints ran
+locally on an RTX 3060 Laptop GPU with thinking enabled and the same sampler.
+The earlier study allowed 2,048 generated tokens. I scored that prefix of each
+new response alongside the full 32,768-token budget so both views start from
+the same generation.
+[MIT experiment](https://rikiyat.github.io/blog/weight-space-programming/) ·
+[Local protocol](docs/mit-replication.md)
+
+| Answer budget | Checkpoint | Finished | Correct | Exact repetition |
+| --- | --- | ---: | ---: | ---: |
+| 2,048 | Original | 0/16 | 0/16 | 2/16 |
+| 2,048 | MIT edit | 0/16 | 0/16 | 1/16 |
+| 32,768 | Original | 1/16 | 1/16 | 16/16 |
+| 32,768 | MIT edit | 13/16 | 8/16 | 13/16 |
+
+On one algebra problem, the original kept repeating until it reached the cap.
+The edited model finished with the correct answer after 8,142 tokens. The edit
+still produced exact repetitions on most questions, including some it finished.
+The local comparison used one draw per question and a different inference
+backend from MIT, so these counts describe the 16 selected questions.
+
+## Earlier study at 2,048 tokens
+
+I asked GPT‑6.2 Sol to propose a direct weight edit from activation summaries.
+This first experiment compared it with the published MIT patch, the unedited
+model, and the unedited model with thinking turned off.
 
 ![Workflow from finding a repeated passage to editing selected MLP weights and evaluating paired answers.](figures/study_workflow.png)
 
 [Study paper (PDF)](docs/Qwen_Weight_Editing_Study.pdf) ·
 [Editable paper](docs/Qwen_Weight_Editing_Study.docx) · [Protocol](docs/protocol.md)
 
-## Results
+### Results
 
 **The Sol edit did not reduce repetition across the full evaluation.** In the
 first eight matched generations, the edit removed one exact repeat. After all
@@ -37,7 +78,7 @@ finished with the correct total of 15 flowers, while the original capped.
 Those examples show why the study measures repetition, completion, and
 correctness separately. [Paired counts and raw outputs](data/evaluation-snapshot/evaluation-summary.json)
 
-## What the activation probe showed
+### What the activation probe showed
 
 On three archived prefixes, the Sol edit made the token starting the next
 copy less likely twice and more likely once. In the third case, it stayed
@@ -46,7 +87,7 @@ both checkpoints.
 
 ![On three identical prefixes the change in repeat-onset probability was minus 0.2, plus 3.9, and minus 0.8 percentage points.](figures/repeat_onset.png)
 
-## Experiment
+### Experiment
 
 The starting model is [Qwen3.5‑0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B).
 I reused 14 math questions that exposed stopping failures in my
@@ -62,7 +103,7 @@ its original and edited tensor hashes against the published manifest.
 [Sol’s decision](data/sol-recipe.json) · [Sol audit](data/sol-edit-audit.json) ·
 [MIT audit](data/mit-edit-audit.json)
 
-## Reproduce
+### Reproduce the earlier study
 
 1. Install the [Python requirements](requirements.txt) and obtain the
    [pinned Qwen checkpoint](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17)
