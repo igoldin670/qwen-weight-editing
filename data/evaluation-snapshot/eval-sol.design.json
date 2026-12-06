@@ -1,0 +1,21 @@
+{
+  "cases_sha256": "bed104228ac1abaa8d313fdf3a0d7cb9485cd951179bbd9623ee3323f25290cc",
+  "policy": {
+    "n_predict": 2048,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5,
+    "repeat_penalty": 1.0,
+    "min_p": 0.0,
+    "return_tokens": true
+  },
+  "arm": "sol",
+  "artifact": "2c6444328ce672f12ac86d9182a259edd653ec66a02612f355743c72b886d24f",
+  "server_alias": "sol",
+  "seeds": [
+    42,
+    123
+  ],
+  "limit": null
+}

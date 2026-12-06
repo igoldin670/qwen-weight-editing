@@ -9,6 +9,7 @@ problems and eight disjoint label tasks. The source is
 [OpenAI's GSM8K release at `3101c7d`](https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c).
 Question-text deduplication excludes the archived cases and the reserved test
 questions from the earlier distillation project.
+[GSM8K license](../data/GSM8K-LICENSE.txt)
 
 `study.py freeze` reconstructs both manifests from the original releases. The
 frozen evaluation contained 32 questions before the editor received any data.

@@ -1,0 +1,46 @@
+{
+  "paired": 8,
+  "observed": {
+    "original": 8,
+    "sol": 8
+  },
+  "arms": {
+    "original": {
+      "total": 8,
+      "repeat": 2,
+      "ended": 0,
+      "capped": 8,
+      "math": 8,
+      "math_correct": 0,
+      "labels": 0,
+      "labels_correct": 0
+    },
+    "sol": {
+      "total": 8,
+      "repeat": 1,
+      "ended": 0,
+      "capped": 8,
+      "math": 8,
+      "math_correct": 0,
+      "labels": 0,
+      "labels_correct": 0
+    }
+  },
+  "changes": {
+    "sol": {
+      "repeat_gained": [],
+      "repeat_lost": [
+        [
+          "gsm8k/test/519",
+          42
+        ]
+      ],
+      "ended_gained": [],
+      "ended_lost": [],
+      "correct_gained": [],
+      "correct_lost": []
+    }
+  },
+  "planned_pairs": 64,
+  "conclusion": "The four-arm evaluation is incomplete."
+}

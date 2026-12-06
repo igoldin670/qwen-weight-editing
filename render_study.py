@@ -172,19 +172,22 @@ def make_report(summary, study_notes):
     doc.core_properties.title = "Can a targeted weight edit stop Qwen from looping?"
     body = doc.styles["Normal"]
     body.font.name, body.font.size = "Liberation Sans", Pt(11)
-    body.paragraph_format.space_after = Pt(7)
+    body.paragraph_format.space_after = Pt(6)
     body.paragraph_format.line_spacing = 1.12
     for name in ("Title", "Heading 1", "Heading 2"):
         doc.styles[name].font.name = "Liberation Sans"
         doc.styles[name].font.color.rgb = RGBColor.from_string("142540")
     doc.styles["Title"].font.size = Pt(23)
     doc.styles["Heading 1"].font.size = Pt(15)
+    doc.styles["Heading 1"].paragraph_format.space_before = Pt(12)
+    doc.styles["Heading 1"].paragraph_format.space_after = Pt(5)
     for section in doc.sections:
         section.left_margin = section.right_margin = Inches(0.9)
         section.top_margin, section.bottom_margin = Inches(0.8), Inches(0.75)
         section.footer.paragraphs[0].add_run("Isaac Goldin, Qwen weight editing")
     doc.add_heading(doc.core_properties.title, 0)
-    doc.add_paragraph("Isaac Goldin", style="Subtitle")
+    status = "Study report" if summary["paired"] == 64 else "Interim findings"
+    doc.add_paragraph(f"Isaac Goldin, {status}", style="Subtitle")
     abstract = study_notes["abstract"]
     if summary["paired"] == 64:
         abstract = abstract.removesuffix(
@@ -197,7 +200,7 @@ def make_report(summary, study_notes):
         doc.add_paragraph(paragraph)
     doc.add_heading("Results", 1)
     doc.add_paragraph(study_notes["result"])
-    doc.add_picture("figures/repeat_onset.png", width=Inches(6.65))
+    doc.add_picture("figures/repeat_onset.png", width=Inches(6.2))
     doc.add_paragraph(
         "Figure 1. Repeat onset on three identical archived prefixes. pp denotes percentage points."
     )
@@ -206,25 +209,26 @@ def make_report(summary, study_notes):
             f"The comparison contains {summary['paired']} matched question and seed pairs. "
             + conclusion(summary)
         )
-        table = doc.add_table(rows=1, cols=5)
-        table.style = "Light Shading Accent 1"
-        for cell, label in zip(
-            table.rows[0].cells,
-            ("Condition", "Repeated", "Ended", "Math", "Non-math"),
-            strict=True,
-        ):
-            cell.text = label
-        for arm, row in summary["arms"].items():
-            values = (
-                LABELS[arm],
-                f"{row['repeat']}/{row['total']}",
-                f"{row['ended']}/{row['total']}",
-                f"{row['math_correct']}/{row['math']}",
-                f"{row['labels_correct']}/{row['labels']}",
-            )
-            for cell, value in zip(table.add_row().cells, values, strict=True):
-                cell.text = value
-        doc.add_picture("figures/paired_results.png", width=Inches(6.65))
+        if next(iter(summary["arms"].values()))["labels"]:
+            table = doc.add_table(rows=1, cols=5)
+            table.style = "Light Shading Accent 1"
+            for cell, label in zip(
+                table.rows[0].cells,
+                ("Condition", "Repeated", "Ended", "Math", "Non-math"),
+                strict=True,
+            ):
+                cell.text = label
+            for arm, row in summary["arms"].items():
+                values = (
+                    LABELS[arm],
+                    f"{row['repeat']}/{row['total']}",
+                    f"{row['ended']}/{row['total']}",
+                    f"{row['math_correct']}/{row['math']}",
+                    f"{row['labels_correct']}/{row['labels']}",
+                )
+                for cell, value in zip(table.add_row().cells, values, strict=True):
+                    cell.text = value
+        doc.add_picture("figures/paired_results.png", width=Inches(6.2))
         doc.add_paragraph(
             "Figure 2. Counts use the same question and seed pairs in every displayed arm."
         )

@@ -19,8 +19,18 @@ to complete answers.
 
 ![On three identical prefixes the change in repeat-onset probability was minus 0.2, plus 3.9, and minus 0.8 percentage points.](figures/repeat_onset.png)
 
-The four-arm evaluation is in progress. The [loader smoke test](data/smoke-summary.json)
-verified that every condition returns a response on the laptop.
+In the first **eight matched generations**, exact repeats fell from **2 to 1**.
+Both models still hit the token limit on all eight attempts. On GSM8K test
+question 519, the original repeated the phrase “Royce takes 40 minutes more
+than double Rob.” The edited model kept recalculating the same 280-minute
+answer in different words and ran out of tokens before giving a final answer.
+
+![First eight matched generations. Repetition fell from two to one. Both checkpoints had zero natural endings and zero correct final answers.](figures/paired_results.png)
+
+The [paired counts and raw outputs](data/evaluation-snapshot/evaluation-summary.json)
+cover the first four evaluation questions at two seeds. The full four-arm
+evaluation is in progress. The [loader smoke test](data/smoke-summary.json)
+verified that each condition returns a response on the laptop.
 
 ## Experiment
 
@@ -62,6 +72,10 @@ python summarize.py --cases data/evaluation.json --run original=runs/original.js
   --run thinking-off=runs/thinking-off.jsonl
 python -m unittest discover -s tests
 ```
+
+To verify a study snapshot against the frozen protocol and checkpoint hashes,
+use the filenames `eval-<arm>.jsonl` and run
+`python collect_results.py --runs runs --output data/evaluation-snapshot`.
 
 The runner defaults to CPU inference. Set `LLAMA_SERVER` to the executable
 and use `GPU_LAYERS` for the same offload setting across all arms. Native
