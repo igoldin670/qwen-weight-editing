@@ -21,12 +21,20 @@ fi
 sha=$(sha256sum "$model" | cut -d' ' -f1)
 gpu_layers=${GPU_LAYERS:-0}
 jobs=${STUDY_JOBS:-4}
+runner=study.py
+slot_context=3072
 extra=()
+if [[ ${STUDY_PROTOCOL:-} == mit-long ]]; then
+    runner=mit_replication.py
+    slot_context=34816
+    extra+=(--no-context-shift)
+fi
 if [[ $gpu_layers == 0 ]]; then
-    extra=(--no-kv-offload --no-op-offload)
+    extra+=(--no-kv-offload --no-op-offload)
+    if [[ $runner == mit_replication.py ]]; then extra+=(--device none); fi
 fi
 "$server" -m "$model" --alias "$alias_name" --host 127.0.0.1 --port "$port" \
-    -c "$((3072 * jobs))" -ngl "$gpu_layers" "${extra[@]}" -t 8 -b 256 -ub 128 -np "$jobs" > "$output.server.log" 2>&1 &
+    -c "$((slot_context * jobs))" -ngl "$gpu_layers" "${extra[@]}" -t 8 -b 256 -ub 128 -np "$jobs" > "$output.server.log" 2>&1 &
 server_pid=$!
 cleanup() {
     kill -TERM "$server_pid" 2>/dev/null || return 0
@@ -44,5 +52,5 @@ for attempt in {1..45}; do
     sleep 1
 done
 curl -fsS "http://127.0.0.1:$port/health" >/dev/null
-"$python_bin" study.py run --tokenizer "$tokenizer" --cases "$cases" --output "$output" \
+STUDY_RUNTIME_GPU_LAYERS="$gpu_layers" "$python_bin" "$runner" run --tokenizer "$tokenizer" --cases "$cases" --output "$output" \
     --arm "$arm" --alias "$alias_name" --artifact-sha "$sha" --jobs "$jobs" --url "http://127.0.0.1:$port" "$@"

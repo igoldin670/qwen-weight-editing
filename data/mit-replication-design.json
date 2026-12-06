@@ -1,0 +1,110 @@
+{
+  "selection": "Eight per benchmark, ordered by SHA-256 of mit-mini-v1 plus case ID, excluding previously used question text",
+  "sources": {
+    "gsm8k": {
+      "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+      "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+    },
+    "math500": {
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+    }
+  },
+  "qwen_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "cases_sha256": "d722b8210583c99a4120a9f33e3af90b564fb395c56c01657f754c4da7f285f6",
+  "settings": {
+    "seed": 0,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5,
+    "repeat_last_n": 34816,
+    "repeat_penalty": 1.0,
+    "min_p": 0.0,
+    "return_tokens": true,
+    "cache_prompt": false,
+    "n_predict": 32768
+  },
+  "cases": [
+    {
+      "id": "gsm8k/test/939",
+      "index": 939,
+      "dataset": "gsm8k"
+    },
+    {
+      "id": "math500/test/algebra/2735.json",
+      "index": 318,
+      "dataset": "math500"
+    },
+    {
+      "id": "gsm8k/test/540",
+      "index": 540,
+      "dataset": "gsm8k"
+    },
+    {
+      "id": "math500/test/precalculus/989.json",
+      "index": 236,
+      "dataset": "math500"
+    },
+    {
+      "id": "gsm8k/test/1122",
+      "index": 1122,
+      "dataset": "gsm8k"
+    },
+    {
+      "id": "math500/test/counting_and_probability/803.json",
+      "index": 155,
+      "dataset": "math500"
+    },
+    {
+      "id": "gsm8k/test/542",
+      "index": 542,
+      "dataset": "gsm8k"
+    },
+    {
+      "id": "math500/test/intermediate_algebra/776.json",
+      "index": 333,
+      "dataset": "math500"
+    },
+    {
+      "id": "gsm8k/test/309",
+      "index": 309,
+      "dataset": "gsm8k"
+    },
+    {
+      "id": "math500/test/counting_and_probability/737.json",
+      "index": 343,
+      "dataset": "math500"
+    },
+    {
+      "id": "gsm8k/test/102",
+      "index": 102,
+      "dataset": "gsm8k"
+    },
+    {
+      "id": "math500/test/geometry/846.json",
+      "index": 372,
+      "dataset": "math500"
+    },
+    {
+      "id": "gsm8k/test/739",
+      "index": 739,
+      "dataset": "gsm8k"
+    },
+    {
+      "id": "math500/test/algebra/425.json",
+      "index": 319,
+      "dataset": "math500"
+    },
+    {
+      "id": "gsm8k/test/1048",
+      "index": 1048,
+      "dataset": "gsm8k"
+    },
+    {
+      "id": "math500/test/number_theory/612.json",
+      "index": 141,
+      "dataset": "math500"
+    }
+  ]
+}

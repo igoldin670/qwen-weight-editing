@@ -1,0 +1,63 @@
+# MIT long-budget replication
+
+This follow-up applies the exact published 50-pass patch to Qwen3.5-0.8B and
+evaluates it with thinking enabled. The original and edited GGUF receipts are
+[recorded here](../data/gguf-sha256.txt). The original Qwen weights and patch
+stay local. The experiment uses no new editor calls.
+[MIT write-up](https://rikiyat.github.io/blog/weight-space-programming/)
+
+## Frozen comparison
+
+The [design manifest](../data/mit-replication-design.json) identifies eight
+GSM8K and eight MATH-500 questions selected before generation using a fixed
+SHA-256 ordering. Previously used or reserved question text was filtered before
+selection. Each checkpoint gets one attempt per question, with seed 0 and the
+same thinking-mode prompt.
+
+The main run allows 32,768 output tokens in a 34,816-token llama.cpp slot. The
+sampler uses temperature 0.6, top-p 0.95, top-k 20, and presence penalty 1.5.
+The full-slot penalty window covers all preceding generated tokens. This build
+also feeds prompt tokens to the sampler. MIT used vLLM and BF16, while this
+local run uses llama.cpp and F16 GGUF. Sampling may differ across the runtimes
+even with the same settings.
+
+There is one generation per checkpoint per question. The scorer reads the full
+response and its first 2,048 generated tokens. The short-budget numbers use a
+slice of the same output. A repeat, a natural ending, a token-cap stop, and a
+correct boxed answer are recorded separately. Box extraction follows MIT's
+last-box convention. `math-verify==0.9.0` checks mathematical equivalence.
+A response can contain a correct box before the token cap.
+[MIT evaluator](https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp8_math/code/evaluate.py)
+
+## Run locally
+
+Install the project requirements and obtain the GSM8K test split and the
+[MATH-500 test split](https://huggingface.co/datasets/HuggingFaceH4/MATH-500/tree/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be)
+at the revisions in the manifest. Save those upstream JSONL files as
+`gsm8k-test.jsonl` and `math500-test.jsonl` under your local sources directory.
+Set `reserved_cases` to the earlier on-policy distillation project's archived
+Notebook 02 `responses.jsonl`. Set `study_dir` and `LLAMA_SERVER` to your local
+model directory and the executable for llama.cpp b12756.
+
+```bash
+study_dir='/path/to/qwen-weight-editing-models'
+reserved_cases='/path/to/on-policy-distillation/notebooks/assets/02_baseline_evaluation/recorded_run/responses.jsonl'
+run_dir="$study_dir/runs/mit-replication"
+python mit_replication.py freeze --sources "$study_dir/sources" \
+  --reserved "$reserved_cases" --cases "$run_dir/cases.json" \
+  --manifest "$run_dir/design.json"
+cmp "$run_dir/design.json" data/mit-replication-design.json
+export STUDY_PROTOCOL=mit-long STUDY_JOBS=4 GPU_LAYERS=99
+for arm in original mit; do
+  nice -n 12 ./run_arm.sh "$arm" "$study_dir/$arm-f16.gguf" "$study_dir/original" \
+    "$run_dir/cases.json" "$run_dir/$arm.jsonl"
+done
+python mit_replication.py summarize --runs "$run_dir" --cases "$run_dir/cases.json" \
+  --tokenizer "$study_dir/original" --output "$run_dir/summary.json"
+```
+
+Re-running the same command continues from complete responses. The streaming
+runner saves completed rows and rejects context truncation or a missing final
+event. If interrupted during a response, that one response restarts.
+Run both conditions with the same offload and slot settings. For CPU use
+`STUDY_JOBS=2 GPU_LAYERS=0` with a separate output directory.
