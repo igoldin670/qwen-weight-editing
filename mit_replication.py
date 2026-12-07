@@ -17,6 +17,7 @@ ARMS = ("original", "mit")
 CAPS = (2048, 32768)
 SLOT_CONTEXT = 34816
 SEED = 0
+CONFIRMATION_SEEDS = (0, 42)
 QWEN_REVISION = "2fc06364715b967f1860aea9cf38778875588b17"
 SOURCES = {
     "gsm8k": "3101c7d5072418e28b9008a6636bde82a006892c",
@@ -55,11 +56,27 @@ def freeze(args):
         *read_jsonl(args.reserved),
     ]
     excluded = {normalized(item["question"]) for item in old}
+    per_dataset = 4 if args.confirmation else 8
+    salt = "mit-confirmation-v1" if args.confirmation else "mit-mini-v1"
+    selection = "Eight per benchmark, ordered by SHA-256 of mit-mini-v1 plus case ID, excluding previously used question text"
     sources, questions = {}, []
+    source_rows = {}
     for dataset, revision in SOURCES.items():
         path = args.sources / f"{dataset}-test.jsonl"
         sources[dataset] = {"revision": revision, "sha256": sha(path.read_bytes())}
-        rows = read_jsonl(path)
+        source_rows[dataset] = read_jsonl(path)
+    if args.confirmation:
+        first = json.loads(Path("data/mit-replication-design.json").read_text())
+        if sources != first["sources"]:
+            raise ValueError("Confirmation requires the same pinned test splits")
+        for case in first["cases"]:
+            dataset = case["dataset"]
+            row = source_rows[dataset][case["index"]]
+            excluded.add(
+                normalized(row["question" if dataset == "gsm8k" else "problem"])
+            )
+        selection = "Four per benchmark, ordered by SHA-256 of mit-confirmation-v1 plus case ID, excluding all previously used question text"
+    for dataset, rows in source_rows.items():
         candidates = []
         for index, row in enumerate(rows):
             question = row["question"] if dataset == "gsm8k" else row["problem"]
@@ -82,7 +99,7 @@ def freeze(args):
                     "expected": expected,
                 }
             )
-        candidates.sort(key=lambda case: sha(f"mit-mini-v1:{case['id']}".encode()))
+        candidates.sort(key=lambda case: sha(f"{salt}:{case['id']}".encode()))
         selected = []
         for case in candidates:
             key = normalized(case["question"])
@@ -90,14 +107,16 @@ def freeze(args):
                 continue
             excluded.add(key)
             selected.append(case)
-            if len(selected) == 8:
+            if len(selected) == per_dataset:
                 break
-        if len(selected) != 8:
+        if len(selected) != per_dataset:
             raise ValueError(f"Too few eligible questions for {dataset}")
         questions.extend(selected)
     # Keep each two-question batch balanced across benchmarks.
     questions = [
-        item for pair in zip(questions[:8], questions[8:], strict=True) for item in pair
+        item
+        for pair in zip(questions[:per_dataset], questions[per_dataset:], strict=True)
+        for item in pair
     ]
     payload = json.dumps(questions, indent=2, ensure_ascii=False) + "\n"
     args.cases.parent.mkdir(parents=True, exist_ok=True)
@@ -107,11 +126,12 @@ def freeze(args):
     dump(
         args.manifest,
         {
-            "selection": "Eight per benchmark, ordered by SHA-256 of mit-mini-v1 plus case ID, excluding previously used question text",
+            "selection": selection,
             "sources": sources,
             "qwen_revision": QWEN_REVISION,
             "cases_sha256": sha(payload.encode()),
-            "settings": {**POLICY, "n_predict": CAPS[-1]},
+            "settings": {**POLICY, "n_predict": CAPS[-1]}
+            | ({"seed": list(CONFIRMATION_SEEDS)} if args.confirmation else {}),
             "cases": [
                 {key: row[key] for key in ("id", "index", "dataset")}
                 for row in questions
@@ -160,6 +180,15 @@ def stream_reply(events, expected_cap, label=None):
     raise ValueError("Stream ended before a final stop event")
 
 
+def thinking_prompt(tokenizer, case):
+    return tokenizer.apply_chat_template(
+        [{"role": "user", "content": case["question"] + PROMPT_SUFFIX}],
+        tokenize=False,
+        add_generation_prompt=True,
+        enable_thinking=True,
+    )
+
+
 def run(args):
     from transformers import AutoTokenizer
 
@@ -174,6 +203,7 @@ def run(args):
             f"Wrong model alias or context size: {props['model_alias']}, {slot_ctx}"
         )
     cap = 96 if args.smoke else CAPS[-1]
+    settings = {**POLICY, "seed": args.seed, "n_predict": cap}
     manifest = {
         "cases_sha256": sha(args.cases.read_bytes()),
         "arm": args.arm,
@@ -181,7 +211,7 @@ def run(args):
         "slot_context": slot_ctx,
         "jobs": args.jobs,
         "gpu_layers": os.environ.get("STUDY_RUNTIME_GPU_LAYERS"),
-        "settings": {**POLICY, "n_predict": cap},
+        "settings": settings,
     }
     sidecar = args.output.with_suffix(".design.json")
     if sidecar.exists() and json.loads(sidecar.read_text()) != manifest:
@@ -196,12 +226,7 @@ def run(args):
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
 
     def complete(case):
-        prompt = tokenizer.apply_chat_template(
-            [{"role": "user", "content": case["question"] + PROMPT_SUFFIX}],
-            tokenize=False,
-            add_generation_prompt=True,
-            enable_thinking=True,
-        )
+        prompt = thinking_prompt(tokenizer, case)
         if not prompt.endswith("<think>\n"):
             raise ValueError("Thinking-mode prompt was not enabled")
         encoded = post(
@@ -210,7 +235,7 @@ def run(args):
         )["tokens"]
         if len(encoded) + CAPS[-1] > slot_ctx:
             raise ValueError("Prompt plus full answer budget exceeds the slot context")
-        payload = dict(POLICY, prompt=encoded, stream=True, n_predict=cap)
+        payload = dict(settings, prompt=encoded, stream=True)
         request = Request(
             args.url + "/completion",
             data=json.dumps(payload).encode(),
@@ -224,7 +249,7 @@ def run(args):
         result.update(
             id=case["id"],
             dataset=case["dataset"],
-            seed=SEED,
+            seed=args.seed,
             prompt_sha256=sha(prompt.encode()),
             prompt_tokens=len(encoded),
         )
@@ -282,10 +307,11 @@ def grade(gold, prediction):
     return bool(expected and actual and verify(expected, actual, timeout_seconds=5))
 
 
-def check_sampler(row):
+def check_sampler(row, seed=SEED):
     recorded = row["sampler"]
+    if recorded["seed"] != seed or row["seed"] != seed:
+        raise ValueError(f"Wrong sampling seed for {row['id']}")
     for key in (
-        "seed",
         "temperature",
         "top_p",
         "top_k",
@@ -330,13 +356,7 @@ def score_at(row, expected, cap, decode):
     }
 
 
-def summarize(args):
-    from transformers import AutoTokenizer
-
-    cases = {row["id"]: row for row in json.loads(args.cases.read_text())}
-    if len(cases) != 16:
-        raise ValueError("Expected all 16 frozen questions")
-    tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
+def score_seed(runs, cases, cases_digest, tokenizer, seed):
     answers, manifests = {}, {}
     artifacts = {
         filename: digest
@@ -346,33 +366,30 @@ def summarize(args):
         )
     }
     for arm in ARMS:
-        path = args.runs / f"{arm}.jsonl"
+        path = runs / f"{arm}.jsonl"
         rows = read_jsonl(path)
         answers[arm] = {row["id"]: row for row in rows}
         meta = json.loads(path.with_suffix(".design.json").read_text())
         if set(answers[arm]) != set(cases) or len(rows) != len(cases):
-            raise ValueError(f"Expected exactly 16 completed responses for {arm}")
+            raise ValueError(f"Expected exactly {len(cases)} responses for {arm}")
         for row in rows:
-            check_sampler(row)
+            check_sampler(row, seed)
+            prompt = thinking_prompt(tokenizer, cases[row["id"]])
+            if row["prompt_sha256"] != sha(prompt.encode()):
+                raise ValueError(f"Wrong prompt for {row['id']}")
         if (
             meta["arm"] != arm
             or meta["artifact_sha256"] != artifacts[f"{arm}-f16.gguf"]
-            or meta["cases_sha256"] != sha(args.cases.read_bytes())
-            or meta["settings"] != {**POLICY, "n_predict": CAPS[-1]}
+            or meta["cases_sha256"] != cases_digest
+            or meta["settings"] != {**POLICY, "seed": seed, "n_predict": CAPS[-1]}
         ):
             raise ValueError(f"Run receipt differs from the study protocol: {arm}")
         manifests[arm] = meta
     for key in ("jobs", "slot_context", "gpu_layers", "settings"):
         if manifests["original"][key] != manifests["mit"][key]:
             raise ValueError(f"Run configuration is not matched: {key}")
-    output = {"pairs": [], "counts": {}, "manifests": manifests}
+    pairs = []
     for case_id, case in cases.items():
-        before, after = (answers[arm][case_id] for arm in ARMS)
-        if (
-            before["prompt_sha256"] != after["prompt_sha256"]
-            or before["seed"] != after["seed"]
-        ):
-            raise ValueError(f"Prompt or seed differs for {case_id}")
         row = {"id": case_id, "dataset": case["dataset"]}
         for cap in CAPS:
             row[str(cap)] = {
@@ -384,16 +401,17 @@ def summarize(args):
                 )
                 for arm in ARMS
             }
-        output["pairs"].append(row)
+        pairs.append(row)
+    return {"pairs": pairs, "counts": count_scores(pairs), "manifests": manifests}
+
+
+def count_scores(pairs):
+    counts = {}
     for cap in map(str, CAPS):
-        output["counts"][cap] = {}
+        counts[cap] = {}
         for dataset in ("all", *SOURCES):
-            subset = [
-                r
-                for r in output["pairs"]
-                if dataset == "all" or r["dataset"] == dataset
-            ]
-            output["counts"][cap][dataset] = {
+            subset = [r for r in pairs if dataset == "all" or r["dataset"] == dataset]
+            counts[cap][dataset] = {
                 arm: {
                     metric: sum(row[cap][arm][metric] for row in subset)
                     for metric in ("correct", "capped", "repeated", "natural_end")
@@ -401,6 +419,48 @@ def summarize(args):
                 | {"n": len(subset)}
                 for arm in ARMS
             }
+    return counts
+
+
+def summarize(args):
+    from transformers import AutoTokenizer
+
+    raw_cases = args.cases.read_bytes()
+    cases = {row["id"]: row for row in json.loads(raw_cases)}
+    expected = 8 if args.confirmation else 16
+    if len(cases) != expected or any(
+        sum(row["dataset"] == dataset for row in cases.values()) != expected // 2
+        for dataset in SOURCES
+    ):
+        raise ValueError(
+            f"Expected {expected} frozen questions across the two datasets"
+        )
+    tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
+    digest = sha(raw_cases)
+    if args.confirmation:
+        design = json.loads(Path("data/mit-confirmation-design.json").read_text())
+        if digest != design["cases_sha256"]:
+            raise ValueError("Questions differ from the frozen confirmation design")
+        by_seed = {
+            str(seed): score_seed(
+                args.runs / f"seed-{seed}", cases, digest, tokenizer, seed
+            )
+            for seed in CONFIRMATION_SEEDS
+        }
+        receipts = [run["manifests"]["original"] for run in by_seed.values()]
+        if any(
+            receipts[0][key] != receipts[1][key]
+            for key in ("jobs", "slot_context", "gpu_layers")
+        ):
+            raise ValueError("Run configuration differs across seeds")
+        output = {
+            "by_seed": by_seed,
+            "counts": count_scores(
+                [row for run in by_seed.values() for row in run["pairs"]]
+            ),
+        }
+    else:
+        output = score_seed(args.runs, cases, digest, tokenizer, SEED)
     dump(args.output, output)
     print(json.dumps(output["counts"], indent=2))
 
@@ -411,6 +471,7 @@ def main():
     freeze_cmd = commands.add_parser("freeze")
     for name in ("sources", "reserved", "cases", "manifest"):
         freeze_cmd.add_argument(f"--{name}", type=Path, required=True)
+    freeze_cmd.add_argument("--confirmation", action="store_true")
     run_cmd = commands.add_parser("run")
     for name in ("cases", "tokenizer", "output"):
         run_cmd.add_argument(f"--{name}", type=Path, required=True)
@@ -420,10 +481,12 @@ def main():
     run_cmd.add_argument("--artifact-sha", required=True)
     run_cmd.add_argument("--jobs", type=int, default=1)
     run_cmd.add_argument("--limit", type=int)
+    run_cmd.add_argument("--seed", type=int, default=SEED)
     run_cmd.add_argument("--smoke", action="store_true")
     score_cmd = commands.add_parser("summarize")
     for name in ("runs", "cases", "tokenizer", "output"):
         score_cmd.add_argument(f"--{name}", type=Path, required=True)
+    score_cmd.add_argument("--confirmation", action="store_true")
     args = parser.parse_args()
     {"freeze": freeze, "run": run, "summarize": summarize}[args.command](args)
 

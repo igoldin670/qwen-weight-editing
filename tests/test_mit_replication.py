@@ -95,6 +95,7 @@ class MITReplicationTests(unittest.TestCase):
                 tokenizer=tmp,
                 limit=1,
                 smoke=True,
+                seed=42,
             )
             props = json.dumps(
                 {
@@ -131,6 +132,12 @@ class MITReplicationTests(unittest.TestCase):
                     ],
                     ["1", "2"],
                 )
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                self.assertEqual([row["seed"] for row in rows], [42, 42])
+                args.seed = 0
+                with self.assertRaisesRegex(ValueError, "Run settings changed"):
+                    run(args)
+                args.seed = 42
                 args.artifact_sha = "different"
                 with self.assertRaisesRegex(ValueError, "Run settings changed"):
                     run(args)
