@@ -170,3 +170,45 @@ python mit_replication.py summarize --ablation "$ablation" --runs "$confirmation
   --cases "$confirmation/cases.json" --tokenizer "$study_dir/original" \
   --output "$ablation/summary.json"
 ```
+
+## Fresh questions for layer 19 versus both layers
+
+The [frozen design](../data/mit-layer-check-design.json) selects eight GSM8K
+and eight MATH-500 questions with a new SHA-256 order. It excludes normalized
+question text from the development set, the earlier evaluations, and the
+reserved Notebook 02 test. The comparison reuses the verified F16 GGUFs for
+layer 19 alone and the full patch. Each checkpoint sees all 16 questions at
+seed 0 with thinking enabled and a 32,768-token budget.
+
+The main comparison counts correct answers, token-limit stops, and responses
+with at least one sustained exact loop. The loop definition matches the
+single-layer comparison. Correctness and stopping are separate outcomes. A
+response can contain a correct boxed answer and still reach the token limit.
+
+With the full patch, 9/16 answers were correct, compared with 7/16 for layer 19
+alone. On the two questions where correctness differed, the full patch was
+right both times. Token-limit stops fell from 8/16 to 3/16, and responses with
+a sustained loop fell from 9/16 to 4/16. The full patch gained one correct
+answer on each benchmark. All 32 responses were generated locally on the RTX
+3060 Laptop GPU and re-scored from the saved token streams.
+[Scores and run receipts](../data/mit-layer-check-results.json)
+
+From the same local environment, use the single-layer experiment directory
+as `ablation` and the same `reserved_cases` and `$study_dir` paths as above.
+
+```bash
+run_dir="$study_dir/runs/mit-layer-check"
+python mit_replication.py freeze --layer-check --sources "$study_dir/sources" \
+  --reserved "$reserved_cases" --cases "$run_dir/cases.json" \
+  --manifest "$run_dir/design.json"
+cmp "$run_dir/design.json" data/mit-layer-check-design.json
+for arm in mit-layer19 mit; do
+  model="$study_dir/$arm-f16.gguf"
+  if [[ "$arm" == mit-layer19 ]]; then model="$ablation/$arm-f16.gguf"; fi
+  nice -n 12 ./run_arm.sh "$arm" "$model" "$study_dir/original" \
+    "$run_dir/cases.json" "$run_dir/$arm.jsonl" --seed 0
+done
+python mit_replication.py summarize --layer-check --runs "$run_dir" \
+  --cases "$run_dir/cases.json" --tokenizer "$study_dir/original" \
+  --output "$run_dir/summary.json"
+```

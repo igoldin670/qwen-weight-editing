@@ -5,6 +5,26 @@ repeating its reasoning, it can spend its entire token budget without giving a
 final answer. I tested whether editing a small set of weights changes how often
 it repeats, finishes, and solves a math problem.
 
+## The full patch held up better on fresh questions
+
+On 16 fresh math questions, the full MIT patch got every answer right that
+layer 19 alone got right, plus two more. It also finished five additional
+responses before the 32,768-token limit. Each checkpoint saw the same eight
+GSM8K and eight MATH-500 questions at seed 0.
+
+| Checkpoint | Correct | Hit token limit | Sustained exact loop | Any exact repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Layer 19 only | 7/16 | 8/16 | 9/16 | 14/16 |
+| Both layers | 9/16 | 3/16 | 4/16 | 15/16 |
+
+Short or separated repeats were still common. The full patch reduced the
+number of responses with an uninterrupted repeated block. The result reverses
+layer 19’s one-answer lead from the earlier eight-question comparison. Both
+samples are small, and the fresh comparison used one draw per question.
+[Per-question scores](data/mit-layer-check-results.json) ·
+[Frozen design](data/mit-layer-check-design.json) ·
+[Reproduction commands](docs/mit-replication.md#fresh-questions-for-layer-19-versus-both-layers)
+
 ## Testing the edits one layer at a time
 
 I applied the layer 15 and layer 19 parts of MIT’s patch separately and ran
