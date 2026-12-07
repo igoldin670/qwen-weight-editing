@@ -5,6 +5,26 @@ repeating its reasoning, it can spend its entire token budget without giving a
 final answer. I tested whether editing a small set of weights changes how often
 it repeats, finishes, and solves a math problem.
 
+## Follow-up on eight fresh questions
+
+MIT’s edit helped Qwen **finish more often and get more answers right at both
+seeds**. It still repeated passages in every attempt. Sometimes it kept going
+past a repeat and reached the right answer.
+
+![At both seeds, the MIT edit answered four of eight correctly. Token-limit stops fell from eight to four at seed 0 and from eight to three at seed 42. All responses contained an exact repeat.](figures/mit_two_seed_comparison.png)
+
+| Seed | Correct, original → edit | Hit token limit, original → edit | Exact repeats, original → edit |
+| --- | ---: | ---: | ---: |
+| 0 | 0/8 → 4/8 | 8/8 → 4/8 | 8/8 → 8/8 |
+| 42 | 0/8 → 4/8 | 8/8 → 3/8 | 8/8 → 8/8 |
+| Both seeds | 0/16 → 8/16 | 16/16 → 7/16 | 16/16 → 16/16 |
+
+I used the same two checkpoints and 32,768-token budget on four fresh GSM8K
+and four fresh MATH-500 questions. Each seed used all eight questions.
+[Report (PDF)](docs/Qwen_Weight_Editing_MIT_Replication.pdf#page=3) ·
+[Per-question scores](data/mit-confirmation-results.json) ·
+[Reproduction commands](docs/mit-replication.md#two-seed-follow-up)
+
 ## Replicating MIT’s result at 32,768 tokens
 
 **MIT’s edit finished 13 of 16 answers, compared with one for the original.

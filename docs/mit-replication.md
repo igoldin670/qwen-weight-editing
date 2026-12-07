@@ -79,3 +79,40 @@ runner saves completed rows and rejects context truncation or a missing final
 event. If interrupted during a response, that one response restarts.
 Run both conditions with the same offload and slot settings. For CPU use
 `STUDY_JOBS=2 GPU_LAYERS=0` with a separate output directory.
+
+## Two-seed follow-up
+
+The [follow-up manifest](../data/mit-confirmation-design.json) freezes four
+fresh questions from each benchmark using a new SHA-256 ordering. The exclusion
+list also covers all 16 questions in the first long-budget run. Both checkpoints
+see the same eight questions at seeds 0 and 42, for 32 generations total.
+The model files, prompt template, sampler, and output limit match the first run.
+Each seed gets its own resumable files. The scorer checks all four sets of run
+receipts and reports each seed separately. The pooled counts describe eight
+questions sampled twice.
+
+On the local RTX 3060 Laptop GPU, the edit produced four correct answers at
+each seed, compared with zero for the original. The edit hit the token limit
+four times at seed 0 and three times at seed 42, compared with eight times at
+each seed for the original. All responses contained an exact repeat.
+[Scores and receipts](../data/mit-confirmation-results.json) ·
+[Report (PDF)](Qwen_Weight_Editing_MIT_Replication.pdf#page=3)
+
+Use the same environment and paths as above.
+
+```bash
+run_dir="$study_dir/runs/mit-confirmation"
+python mit_replication.py freeze --confirmation --sources "$study_dir/sources" \
+  --reserved "$reserved_cases" --cases "$run_dir/cases.json" \
+  --manifest "$run_dir/design.json"
+cmp "$run_dir/design.json" data/mit-confirmation-design.json
+for seed in 0 42; do
+  for arm in original mit; do
+    nice -n 12 ./run_arm.sh "$arm" "$study_dir/$arm-f16.gguf" "$study_dir/original" \
+      "$run_dir/cases.json" "$run_dir/seed-$seed/$arm.jsonl" --seed "$seed"
+  done
+done
+python mit_replication.py summarize --confirmation --runs "$run_dir" \
+  --cases "$run_dir/cases.json" --tokenizer "$study_dir/original" \
+  --output "$run_dir/summary.json"
+```

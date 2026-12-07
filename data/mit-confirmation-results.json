@@ -1,0 +1,1046 @@
+{
+  "by_seed": {
+    "0": {
+      "pairs": [
+        {
+          "id": "gsm8k/test/720",
+          "dataset": "gsm8k",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 18843,
+              "boxed": "4",
+              "natural_end": true
+            }
+          }
+        },
+        {
+          "id": "math500/test/intermediate_algebra/955.json",
+          "dataset": "math500",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/1270",
+          "dataset": "gsm8k",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            }
+          }
+        },
+        {
+          "id": "math500/test/intermediate_algebra/102.json",
+          "dataset": "math500",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/822",
+          "dataset": "gsm8k",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 26257,
+              "boxed": "1260",
+              "natural_end": true
+            }
+          }
+        },
+        {
+          "id": "math500/test/precalculus/625.json",
+          "dataset": "math500",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/413",
+          "dataset": "gsm8k",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 22155,
+              "boxed": "25",
+              "natural_end": true
+            }
+          }
+        },
+        {
+          "id": "math500/test/prealgebra/1113.json",
+          "dataset": "math500",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 2048,
+              "boxed": "answer",
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 4943,
+              "boxed": "60",
+              "natural_end": true
+            }
+          }
+        }
+      ],
+      "counts": {
+        "2048": {
+          "all": {
+            "original": {
+              "correct": 0,
+              "capped": 8,
+              "repeated": 1,
+              "natural_end": 0,
+              "n": 8
+            },
+            "mit": {
+              "correct": 0,
+              "capped": 8,
+              "repeated": 1,
+              "natural_end": 0,
+              "n": 8
+            }
+          },
+          "gsm8k": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 0,
+              "natural_end": 0,
+              "n": 4
+            },
+            "mit": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 0,
+              "natural_end": 0,
+              "n": 4
+            }
+          },
+          "math500": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 1,
+              "natural_end": 0,
+              "n": 4
+            },
+            "mit": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 1,
+              "natural_end": 0,
+              "n": 4
+            }
+          }
+        },
+        "32768": {
+          "all": {
+            "original": {
+              "correct": 0,
+              "capped": 8,
+              "repeated": 8,
+              "natural_end": 0,
+              "n": 8
+            },
+            "mit": {
+              "correct": 4,
+              "capped": 4,
+              "repeated": 8,
+              "natural_end": 4,
+              "n": 8
+            }
+          },
+          "gsm8k": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4
+            },
+            "mit": {
+              "correct": 3,
+              "capped": 1,
+              "repeated": 4,
+              "natural_end": 3,
+              "n": 4
+            }
+          },
+          "math500": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4
+            },
+            "mit": {
+              "correct": 1,
+              "capped": 3,
+              "repeated": 4,
+              "natural_end": 1,
+              "n": 4
+            }
+          }
+        }
+      },
+      "manifests": {
+        "original": {
+          "cases_sha256": "5cc8dd72b8d9381e295f42b365cc07e2988c5954634a5420ce5f20210cd497ff",
+          "arm": "original",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 32768
+          }
+        },
+        "mit": {
+          "cases_sha256": "5cc8dd72b8d9381e295f42b365cc07e2988c5954634a5420ce5f20210cd497ff",
+          "arm": "mit",
+          "artifact_sha256": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 32768
+          }
+        }
+      }
+    },
+    "42": {
+      "pairs": [
+        {
+          "id": "gsm8k/test/720",
+          "dataset": "gsm8k",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 20256,
+              "boxed": "4",
+              "natural_end": true
+            }
+          }
+        },
+        {
+          "id": "math500/test/intermediate_algebra/955.json",
+          "dataset": "math500",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/1270",
+          "dataset": "gsm8k",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 23908,
+              "boxed": "3528",
+              "natural_end": true
+            }
+          }
+        },
+        {
+          "id": "math500/test/intermediate_algebra/102.json",
+          "dataset": "math500",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/822",
+          "dataset": "gsm8k",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 14146,
+              "boxed": "1260",
+              "natural_end": true
+            }
+          }
+        },
+        {
+          "id": "math500/test/precalculus/625.json",
+          "dataset": "math500",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 21646,
+              "boxed": "8/7",
+              "natural_end": true
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/413",
+          "dataset": "gsm8k",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            }
+          }
+        },
+        {
+          "id": "math500/test/prealgebra/1113.json",
+          "dataset": "math500",
+          "2048": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 2048,
+              "boxed": null,
+              "natural_end": false
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 8942,
+              "boxed": "60",
+              "natural_end": true
+            }
+          }
+        }
+      ],
+      "counts": {
+        "2048": {
+          "all": {
+            "original": {
+              "correct": 0,
+              "capped": 8,
+              "repeated": 1,
+              "natural_end": 0,
+              "n": 8
+            },
+            "mit": {
+              "correct": 0,
+              "capped": 8,
+              "repeated": 1,
+              "natural_end": 0,
+              "n": 8
+            }
+          },
+          "gsm8k": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 0,
+              "natural_end": 0,
+              "n": 4
+            },
+            "mit": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 0,
+              "natural_end": 0,
+              "n": 4
+            }
+          },
+          "math500": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 1,
+              "natural_end": 0,
+              "n": 4
+            },
+            "mit": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 1,
+              "natural_end": 0,
+              "n": 4
+            }
+          }
+        },
+        "32768": {
+          "all": {
+            "original": {
+              "correct": 0,
+              "capped": 8,
+              "repeated": 8,
+              "natural_end": 0,
+              "n": 8
+            },
+            "mit": {
+              "correct": 4,
+              "capped": 3,
+              "repeated": 8,
+              "natural_end": 5,
+              "n": 8
+            }
+          },
+          "gsm8k": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4
+            },
+            "mit": {
+              "correct": 3,
+              "capped": 1,
+              "repeated": 4,
+              "natural_end": 3,
+              "n": 4
+            }
+          },
+          "math500": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4
+            },
+            "mit": {
+              "correct": 1,
+              "capped": 2,
+              "repeated": 4,
+              "natural_end": 2,
+              "n": 4
+            }
+          }
+        }
+      },
+      "manifests": {
+        "original": {
+          "cases_sha256": "5cc8dd72b8d9381e295f42b365cc07e2988c5954634a5420ce5f20210cd497ff",
+          "arm": "original",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 42,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 32768
+          }
+        },
+        "mit": {
+          "cases_sha256": "5cc8dd72b8d9381e295f42b365cc07e2988c5954634a5420ce5f20210cd497ff",
+          "arm": "mit",
+          "artifact_sha256": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 42,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 32768
+          }
+        }
+      }
+    }
+  },
+  "counts": {
+    "2048": {
+      "all": {
+        "original": {
+          "correct": 0,
+          "capped": 16,
+          "repeated": 2,
+          "natural_end": 0,
+          "n": 16
+        },
+        "mit": {
+          "correct": 0,
+          "capped": 16,
+          "repeated": 2,
+          "natural_end": 0,
+          "n": 16
+        }
+      },
+      "gsm8k": {
+        "original": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 0,
+          "natural_end": 0,
+          "n": 8
+        },
+        "mit": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 0,
+          "natural_end": 0,
+          "n": 8
+        }
+      },
+      "math500": {
+        "original": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 2,
+          "natural_end": 0,
+          "n": 8
+        },
+        "mit": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 2,
+          "natural_end": 0,
+          "n": 8
+        }
+      }
+    },
+    "32768": {
+      "all": {
+        "original": {
+          "correct": 0,
+          "capped": 16,
+          "repeated": 16,
+          "natural_end": 0,
+          "n": 16
+        },
+        "mit": {
+          "correct": 8,
+          "capped": 7,
+          "repeated": 16,
+          "natural_end": 9,
+          "n": 16
+        }
+      },
+      "gsm8k": {
+        "original": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 8,
+          "natural_end": 0,
+          "n": 8
+        },
+        "mit": {
+          "correct": 6,
+          "capped": 2,
+          "repeated": 8,
+          "natural_end": 6,
+          "n": 8
+        }
+      },
+      "math500": {
+        "original": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 8,
+          "natural_end": 0,
+          "n": 8
+        },
+        "mit": {
+          "correct": 2,
+          "capped": 5,
+          "repeated": 8,
+          "natural_end": 3,
+          "n": 8
+        }
+      }
+    }
+  }
+}

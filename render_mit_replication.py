@@ -13,15 +13,11 @@ CAPS = ("2048", "32768")
 ARM_LABELS = {"original": "Original weights", "mit": "MIT edit"}
 
 
-def plot(counts):
-    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.2), layout="constrained")
-    for ax, (metric, title) in zip(
-        axes,
-        (("capped", "Hit token limit"), ("correct", "Correct boxed answer")),
-        strict=True,
-    ):
+def plot_comparison(groups, metrics, n, filename):
+    fig, axes = plt.subplots(1, len(metrics), figsize=(8.6, 3.2), layout="constrained")
+    for ax, (metric, title) in zip(axes, metrics, strict=True):
         for offset, arm, color in ((-0.17, "original", "#9aabc0"), (0.17, "mit", BLUE)):
-            heights = [counts[cap]["all"][arm][metric] for cap in CAPS]
+            heights = [counts[arm][metric] for counts in groups.values()]
             bars = ax.bar(
                 [offset, 1 + offset],
                 heights,
@@ -31,22 +27,27 @@ def plot(counts):
             )
             ax.bar_label(
                 bars,
-                labels=[f"{height}/16" for height in heights],
+                labels=[f"{height}/{n}" for height in heights],
                 padding=4,
                 color=INK,
             )
         ax.set(
-            ylim=(0, 18),
-            yticks=(0, 4, 8, 12, 16),
+            ylim=(0, n * 1.125),
+            yticks=range(0, n + 1, n // 4),
             xticks=(0, 1),
-            xticklabels=("2,048 tokens", "32,768 tokens"),
+            xticklabels=list(groups),
             title=title,
         )
         ax.set_axisbelow(True)
         ax.grid(axis="y", alpha=0.22)
         ax.spines[["top", "right"]].set_visible(False)
-    axes[1].legend(frameon=False, loc="upper right")
-    save(fig, "mit_budget_comparison")
+    fig.legend(
+        *axes[0].get_legend_handles_labels(),
+        loc="outside upper center",
+        ncols=2,
+        frameon=False,
+    )
+    save(fig, filename)
 
 
 def paired_example(pairs):
@@ -68,7 +69,7 @@ def paired_example(pairs):
     )
 
 
-def paper(summary):
+def paper(summary, confirmation=None):
     from docx import Document
     from docx.shared import Inches, Pt, RGBColor
 
@@ -190,20 +191,106 @@ def paper(summary):
     doc.add_paragraph(
         "Goldin (2026). Can a targeted weight edit stop Qwen from looping? https://github.com/igoldin670/qwen-weight-editing"
     )
+    if confirmation:
+        add_confirmation(doc, confirmation)
     doc.save("docs/Qwen_Weight_Editing_MIT_Replication.docx")
+
+
+def add_confirmation(doc, confirmation):
+    from docx.shared import Inches
+
+    doc.add_heading(
+        "Follow-up on fresh questions", 1
+    ).paragraph_format.page_break_before = True
+    doc.add_paragraph(
+        "I froze four new GSM8K questions and four new MATH-500 questions, then ran each checkpoint twice "
+        "per question with seeds 0 and 42. The same local CUDA runtime, prompt template, sampler, and "
+        "32,768-token budget were used throughout."
+    )
+    doc.add_picture("figures/mit_two_seed_comparison.png", width=Inches(6.25))
+    doc.add_paragraph(
+        "Figure 2. Each seed includes the same eight questions for both checkpoints."
+    )
+    table = doc.add_table(rows=1, cols=5)
+    table.style = "Light Shading Accent 1"
+    for cell, label in zip(
+        table.rows[0].cells,
+        ("Seed", "Checkpoint", "Correct", "Capped", "Repeated"),
+        strict=True,
+    ):
+        cell.text = label
+    for seed, run in (*confirmation["by_seed"].items(), ("Pooled", confirmation)):
+        for arm in ARMS:
+            row = run["counts"]["32768"]["all"][arm]
+            values = (
+                seed,
+                ARM_LABELS[arm],
+                *(
+                    f"{row[key]}/{row['n']}"
+                    for key in ("correct", "capped", "repeated")
+                ),
+            )
+            for cell, value in zip(table.add_row().cells, values, strict=True):
+                cell.text = value
+    wins = sum(
+        rows["mit"]["correct"] > rows["original"]["correct"]
+        and rows["mit"]["capped"] < rows["original"]["capped"]
+        for rows in (
+            run["counts"]["32768"]["all"] for run in confirmation["by_seed"].values()
+        )
+    )
+    doc.add_heading("What carried over", 2)
+    pattern = (
+        "Neither seed showed both higher accuracy and fewer token-limit stops.",
+        "One seed showed both higher accuracy and fewer token-limit stops.",
+        "The edit improved accuracy and reduced token-limit stops at both seeds.",
+    )[wins]
+    doc.add_paragraph(
+        f"{pattern} The repetition detector marks a passage even if the model later moves on and finishes. "
+        "The pooled counts come from two samples on each of eight questions. A larger sample is needed to "
+        "estimate benchmark-wide performance."
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("summary", type=Path)
+    parser.add_argument("--confirmation", type=Path)
     args = parser.parse_args()
     summary = json.loads(args.summary.read_text())
     if len(summary["pairs"]) != 16 or any(
         row["n"] != 16 for cap in CAPS for row in summary["counts"][cap]["all"].values()
     ):
         raise ValueError("The matched evaluation must be complete before rendering")
-    plot(summary["counts"])
-    paper(summary)
+    confirmation = None
+    if args.confirmation:
+        confirmation = json.loads(args.confirmation.read_text())
+        seeds = confirmation["by_seed"]
+        if set(seeds) != {"0", "42"} or any(
+            len(run["pairs"]) != 8 for run in seeds.values()
+        ):
+            raise ValueError("Expected eight matched pairs for each of seeds 0 and 42")
+        plot_comparison(
+            {
+                f"Seed {seed}": seeds[seed]["counts"]["32768"]["all"]
+                for seed in ("0", "42")
+            },
+            (
+                ("correct", "Correct answers"),
+                ("capped", "Hit token limit"),
+                ("repeated", "Exact repeats"),
+            ),
+            8,
+            "mit_two_seed_comparison",
+        )
+    if not args.confirmation or not Path("figures/mit_budget_comparison.png").is_file():
+        plot_comparison(
+            {f"{int(cap):,} tokens": summary["counts"][cap]["all"] for cap in CAPS},
+            (("capped", "Hit token limit"), ("correct", "Correct boxed answer")),
+            16,
+            "mit_budget_comparison",
+        )
+    paper(summary, confirmation)
 
 
 if __name__ == "__main__":
