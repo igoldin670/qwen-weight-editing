@@ -1,4 +1,4 @@
-"""Render the long-budget paper and figure once all 16 matched pairs are available."""
+"""Render the long-budget report from verified matched results."""
 
 import argparse
 import json
@@ -69,7 +69,7 @@ def paired_example(pairs):
     )
 
 
-def paper(summary, confirmation=None):
+def paper(summary, confirmation=None, layer_results=None):
     from docx import Document
     from docx.shared import Inches, Pt, RGBColor
 
@@ -105,9 +105,9 @@ def paper(summary, confirmation=None):
     doc.add_paragraph("Isaac Goldin", style="Subtitle")
     doc.add_heading("Research question", 1)
     doc.add_paragraph(
-        "MIT reported that a direct weight edit helped Qwen3.5-0.8B finish more math answers with thinking enabled. "
-        "My earlier laptop comparison allowed only 2,048 generated tokens. This follow-up uses MIT’s exact published "
-        "edit and raises the budget to 32,768 tokens to see whether the effect appears locally."
+        "I saw a small Qwen model get stuck repeating calculations during an on-policy distillation study. "
+        "That led me to test MIT’s published weight edit on Qwen3.5-0.8B. I raised the answer budget from "
+        "2,048 to 32,768 tokens to see whether the edit helped the model finish and get more answers right."
     )
     doc.add_heading("Method", 1)
     device = "CPU" if summary["manifests"]["original"]["gpu_layers"] == "0" else "CUDA"
@@ -193,6 +193,8 @@ def paper(summary, confirmation=None):
     )
     if confirmation:
         add_confirmation(doc, confirmation)
+    if layer_results:
+        add_layer_results(doc, *layer_results)
     doc.save("docs/Qwen_Weight_Editing_MIT_Replication.docx")
 
 
@@ -252,10 +254,89 @@ def add_confirmation(doc, confirmation):
     )
 
 
+def add_layer_results(doc, ablation, fresh):
+    labels = {
+        "original": "Original weights",
+        "mit-layer15": "Layer 15 only",
+        "mit-layer19": "Layer 19 only",
+        "mit": "Both layers",
+    }
+    ablation_pairs = [
+        pair for run in ablation["by_seed"].values() for pair in run["pairs"]
+    ]
+    fresh_arms = ("mit-layer19", "mit")
+    doc.add_heading(
+        "Which layer helped Qwen finish?", 1
+    ).paragraph_format.page_break_before = True
+    doc.add_paragraph(
+        "I applied the two parts of MIT’s patch separately to see what each layer contributed. "
+        "All checkpoints used the same prompt, sampler, and 32,768-token limit. A sustained loop is "
+        "four or more consecutive copies of the same block of 6 to 128 tokens."
+    )
+    comparisons = (
+        (
+            "Layer edits on the same eight questions",
+            (
+                "Each checkpoint answered the eight questions at seeds 0 and 42. Layer 19 alone got one "
+                "more answer right than the full patch, while the full patch had fewer sustained loops."
+            ),
+            ablation,
+            ablation_pairs,
+            tuple(labels),
+        ),
+        (
+            "Layer 19 versus both layers on 16 fresh questions",
+            (
+                "I froze eight new GSM8K and eight new MATH-500 questions and used seed 0. The full patch "
+                "got every question right that layer 19 alone got right, plus two more."
+            ),
+            fresh,
+            fresh["pairs"],
+            fresh_arms,
+        ),
+    )
+    for title, description, summary, pairs, arms in comparisons:
+        counts = summary["counts"]["32768"]["all"]
+        if set(counts) != set(arms) or len(pairs) != 16:
+            raise ValueError(f"Expected 16 matched attempts for {title}")
+        doc.add_heading(title, 2)
+        doc.add_paragraph(description)
+        table = doc.add_table(rows=1, cols=4)
+        table.style = "Light Shading Accent 1"
+        headings = ("Checkpoint", "Correct", "Hit token limit", "Sustained loop")
+        for cell, heading in zip(table.rows[0].cells, headings, strict=True):
+            cell.text = heading
+        for arm in arms:
+            row = counts[arm]
+            if row["n"] != len(pairs):
+                raise ValueError(f"Incomplete comparison for {arm}")
+            loops = sum(
+                pair["32768"][arm]["longest_repeat_tokens"] > 0 for pair in pairs
+            )
+            values = (
+                labels[arm],
+                f"{row['correct']}/16",
+                f"{row['capped']}/16",
+                f"{loops}/16",
+            )
+            for cell, value in zip(table.add_row().cells, values, strict=True):
+                cell.text = value
+
+    doc.add_heading("Conclusion", 2)
+    doc.add_paragraph(
+        "I would keep both layer edits for this setup. On the fresh questions, the full patch finished five "
+        "more responses. Brief or separated repeats remained common. The accuracy margin was two answers "
+        "on a single draw per question, so I would treat it as evidence for this sample."
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("summary", type=Path)
     parser.add_argument("--confirmation", type=Path)
+    parser.add_argument(
+        "--layer-results", type=Path, nargs=2, metavar=("ABLATION", "FRESH")
+    )
     args = parser.parse_args()
     summary = json.loads(args.summary.read_text())
     if len(summary["pairs"]) != 16 or any(
@@ -290,7 +371,10 @@ def main():
             16,
             "mit_budget_comparison",
         )
-    paper(summary, confirmation)
+    layer_results = None
+    if args.layer_results:
+        layer_results = [json.loads(path.read_text()) for path in args.layer_results]
+    paper(summary, confirmation, layer_results)
 
 
 if __name__ == "__main__":

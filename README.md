@@ -5,6 +5,9 @@ repeating its reasoning, it can spend its entire token budget without giving a
 final answer. I tested whether editing a small set of weights changes how often
 it repeats, finishes, and solves a math problem.
 
+[Full research report (PDF)](docs/Qwen_Weight_Editing_MIT_Replication.pdf) ·
+[Editable report (Word)](docs/Qwen_Weight_Editing_MIT_Replication.docx)
+
 ## The full patch held up better on fresh questions
 
 On 16 fresh math questions, the full MIT patch got every answer right that
@@ -21,6 +24,7 @@ Short or separated repeats were still common. The full patch reduced the
 number of responses with an uninterrupted repeated block. The result reverses
 layer 19’s one-answer lead from the earlier eight-question comparison. Both
 samples are small, and the fresh comparison used one draw per question.
+[Layer results in the report](docs/Qwen_Weight_Editing_MIT_Replication.pdf#page=4) ·
 [Per-question scores](data/mit-layer-check-results.json) ·
 [Frozen design](data/mit-layer-check-design.json) ·
 [Reproduction commands](docs/mit-replication.md#fresh-questions-for-layer-19-versus-both-layers)
@@ -43,8 +47,7 @@ A zero span means that a response had no uninterrupted run of four copies of
 the same token block. These uninterrupted repeats appeared in 12 of 16 layer 19
 responses and 2 of 16 combined-patch responses. The earlier repeat flag also
 looks for repeated sentences separated by other text. Layer 19’s one-answer
-lead comes from two draws on eight questions, so its accuracy advantage needs
-more evidence.
+lead on the eight questions prompted the fresh-question check above.
 [Per-question scores](data/mit-layer-ablation-results.json) ·
 [Weight audit](data/mit-layer-ablation-audit.json) ·
 [Reproduction commands](docs/mit-replication.md#single-layer-comparison)
@@ -75,8 +78,6 @@ and four fresh MATH-500 questions. Each seed used all eight questions.
 Correct answers rose from one to eight.** Both checkpoints had zero correct
 answers in their first 2,048 tokens.
 
-[Replication paper (PDF)](docs/Qwen_Weight_Editing_MIT_Replication.pdf) ·
-[Editable paper](docs/Qwen_Weight_Editing_MIT_Replication.docx) ·
 [Per-question scores](data/mit-replication-results.json)
 
 ![At 2,048 tokens both checkpoints hit the cap on all 16 questions. At 32,768 tokens the original capped on 15 and answered one correctly, while the MIT edit capped on three and answered eight correctly.](figures/mit_budget_comparison.png)
