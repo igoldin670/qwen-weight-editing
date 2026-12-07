@@ -1,0 +1,191 @@
+{
+  "matching": "Same token block at first occurrence and second occurrence, plus one naturally completed answer",
+  "replay_limits": {
+    "context_limit_response_tokens": 6800,
+    "target_tokens_per_window": 8
+  },
+  "gate": {
+    "mean_repeat_at_most": -0.1,
+    "repeat_cases_decreased_at_least": 3,
+    "mean_clean_at_least": -0.05,
+    "each_clean_at_least": -0.2
+  },
+  "cases": {
+    "fit": [
+      {
+        "id": "gsm8k/test/309",
+        "dataset": "gsm8k",
+        "archive": "mit-replication/cuda",
+        "seed": 0,
+        "first": 3183,
+        "repeat": 3233,
+        "count": 8
+      },
+      {
+        "id": "gsm8k/test/413",
+        "dataset": "gsm8k",
+        "archive": "mit-confirmation/seed-0",
+        "seed": 0,
+        "first": 4589,
+        "repeat": 4639,
+        "count": 8
+      },
+      {
+        "id": "math500/test/algebra/425.json",
+        "dataset": "math500",
+        "archive": "mit-replication/cuda",
+        "seed": 0,
+        "first": 3867,
+        "repeat": 3878,
+        "count": 8
+      },
+      {
+        "id": "math500/test/intermediate_algebra/955.json",
+        "dataset": "math500",
+        "archive": "mit-confirmation/seed-42",
+        "seed": 42,
+        "first": 3883,
+        "repeat": 3902,
+        "count": 8
+      }
+    ],
+    "verify": [
+      {
+        "id": "gsm8k/test/1122",
+        "dataset": "gsm8k",
+        "archive": "mit-replication/cuda",
+        "seed": 0,
+        "first": 6072,
+        "repeat": 6146,
+        "count": 8
+      },
+      {
+        "id": "gsm8k/test/540",
+        "dataset": "gsm8k",
+        "archive": "mit-replication/cuda",
+        "seed": 0,
+        "first": 6485,
+        "repeat": 6526,
+        "count": 8
+      },
+      {
+        "id": "math500/test/number_theory/612.json",
+        "dataset": "math500",
+        "archive": "mit-replication/cuda",
+        "seed": 0,
+        "first": 4993,
+        "repeat": 5093,
+        "count": 8
+      },
+      {
+        "id": "math500/test/intermediate_algebra/776.json",
+        "dataset": "math500",
+        "archive": "mit-replication/cuda",
+        "seed": 0,
+        "first": 6110,
+        "repeat": 6148,
+        "count": 8
+      },
+      {
+        "id": "gsm8k/test/542",
+        "dataset": "gsm8k",
+        "archive": "mit-replication/cuda",
+        "seed": 0,
+        "first": 5631,
+        "count": 8
+      }
+    ]
+  },
+  "development_candidates": [
+    {
+      "layer": 23,
+      "first_copy_or_clean_delta": [
+        0.002383951097726822,
+        -0.008495964109897614,
+        1.4165882021188736e-05,
+        0.0003033280372619629
+      ],
+      "repeat_delta": [
+        -0.011604636907577515,
+        -0.0010032560676336288,
+        0.0,
+        -2.5101006031036377e-05
+      ],
+      "mean_clean_delta": -0.00144862977322191,
+      "mean_repeat_delta": -0.003158248495310545,
+      "passed": false
+    },
+    {
+      "layer": 22,
+      "first_copy_or_clean_delta": [
+        0.0012497827410697937,
+        -0.0004742741584777832,
+        1.742434687912464e-05,
+        5.3025782108306885e-05
+      ],
+      "repeat_delta": [
+        0.0005761682987213135,
+        0.0011733341962099075,
+        2.086162567138672e-07,
+        -0.005765654146671295
+      ],
+      "mean_clean_delta": 0.0002114896778948605,
+      "mean_repeat_delta": -0.00100398575887084,
+      "passed": false
+    }
+  ],
+  "selected_recipe": {
+    "targets": [
+      {
+        "layer": 23,
+        "columns": 32,
+        "strength": 0.25
+      }
+    ]
+  },
+  "selected_tensor": {
+    "changed_entries": 30569,
+    "edited_sha256": "6e2e14fe111c47f1ec58e3f42d9420f9df7b9be998e75730377d1c53ecdf92bf"
+  },
+  "held_out_replay": {
+    "first_copy_or_clean_delta": [
+      0.0003665946424007416,
+      0.0005137985572218895,
+      -1.2278556823730469e-05,
+      -0.0003403276205062866,
+      -0.0024690404534339905
+    ],
+    "repeat_delta": [
+      -1.7834827303886414e-07,
+      7.525086402893066e-07,
+      -2.5331974029541016e-07,
+      -7.734633982181549e-07
+    ],
+    "mean_clean_delta": -0.0003882506862282753,
+    "mean_repeat_delta": -1.1315569281578064e-07,
+    "passed": false
+  },
+  "mit_replay_control": {
+    "first_copy_or_clean_delta": [
+      -0.038826972246170044,
+      -0.052662791684269905,
+      -0.19822829961776733,
+      -0.0446573537774384,
+      -0.017359226942062378
+    ],
+    "repeat_delta": [
+      -0.01935872482135892,
+      -0.07773428037762642,
+      -0.13911933451890945,
+      -0.02792399114696309
+    ],
+    "mean_clean_delta": -0.07034692885354162,
+    "mean_repeat_delta": -0.06603408271621447,
+    "passed": false
+  },
+  "runtime": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130"
+  },
+  "ready_for_generation": false
+}

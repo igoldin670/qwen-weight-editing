@@ -8,6 +8,12 @@ it repeats, finishes, and solves a math problem.
 [Full research report (PDF)](docs/Qwen_Weight_Editing_MIT_Replication.pdf) ·
 [Editable report (Word)](docs/Qwen_Weight_Editing_MIT_Replication.docx)
 
+## A second manual edit from Qwen’s own loops
+
+I replayed exact loop prefixes from the original Qwen and patched 32 columns
+in one layer. The edited weights barely changed the model’s repeat scores on
+held-out prefixes. [Manual replay and checkpoint audit](docs/manual-loop-edit-v2.md)
+
 ## The full patch held up better on fresh questions
 
 On 16 fresh math questions, the full MIT patch got every answer right that

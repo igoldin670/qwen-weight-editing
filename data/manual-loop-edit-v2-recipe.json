@@ -1,0 +1,9 @@
+{
+  "targets": [
+    {
+      "layer": 23,
+      "columns": 32,
+      "strength": 0.25
+    }
+  ]
+}
