@@ -116,3 +116,57 @@ python mit_replication.py summarize --confirmation --runs "$run_dir" \
   --cases "$run_dir/cases.json" --tokenizer "$study_dir/original" \
   --output "$run_dir/summary.json"
 ```
+
+## Single-layer comparison
+
+The published patch changes two weight matrices. I applied one replacement at
+a time to copies of the pinned original checkpoint, then held the eight
+follow-up questions, two seeds, sampler, and 32,768-token limit fixed. The first
+two arms use their saved responses. The layer 15 and layer 19 arms each add 16
+generations.
+
+Layer 15 answered 4/8 correctly at seed 0 and 2/8 at seed 42. Layer 19 scored
+4/8 and 5/8. The combined patch scored 4/8 at both seeds. All three edited
+variants hit the token limit on 7 of 16 attempts. I paused the run during the
+eighth layer 15 response at seed 0 and regenerated that one response after
+resuming. The seven completed responses were reused.
+[Scores and receipts](../data/mit-layer-ablation-results.json) ·
+[Checkpoint audit](../data/mit-layer-ablation-audit.json)
+
+The new repeat metric is the longest uninterrupted exact token span formed by
+four or more complete copies of a 6-to-128-token block. It counts the first copy
+and returns zero when no block qualifies. This measures sustained verbatim
+loops. The earlier yes-or-no flag also detects repeated sentences that may
+appear apart, so it can be positive even when the longest block is zero.
+
+Use the preceding follow-up directory as `confirmation` and set `converter`
+to the `convert_hf_to_gguf.py` script from llama.cpp b12756. The verifier uses
+that checkout’s `gguf-py` on `PYTHONPATH`. Set `patch_dir` to the published patch
+directory from the original [patch instructions](protocol.md#diagnostic-and-interventions).
+
+```bash
+confirmation="$study_dir/runs/mit-confirmation"
+ablation="$study_dir/runs/mit-layer-ablation"
+mkdir -p "$ablation"
+for layer in 15 19; do
+  arm="mit-layer$layer"
+  python edit.py apply --source "$study_dir/original" --output "$ablation/$arm" \
+    --mit "$patch_dir" --mit-layer "$layer"
+  python "$converter" "$ablation/$arm" --outtype f16 --outfile "$ablation/$arm-f16.gguf"
+  python verify_gguf.py "$study_dir/original-f16.gguf" "$ablation/$arm-f16.gguf" \
+    "blk.$layer.ffn_down.weight"
+  if [[ "$layer" == 15 ]]; then other=19; else other=15; fi
+  python verify_gguf.py "$study_dir/mit-f16.gguf" "$ablation/$arm-f16.gguf" \
+    "blk.$other.ffn_down.weight"
+done
+(cd "$ablation" && sha256sum mit-layer15-f16.gguf mit-layer19-f16.gguf > gguf-sha256.txt)
+for seed in 0 42; do
+  for arm in mit-layer15 mit-layer19; do
+    nice -n 12 ./run_arm.sh "$arm" "$ablation/$arm-f16.gguf" "$study_dir/original" \
+      "$confirmation/cases.json" "$ablation/seed-$seed/$arm.jsonl" --seed "$seed"
+  done
+done
+python mit_replication.py summarize --ablation "$ablation" --runs "$confirmation" \
+  --cases "$confirmation/cases.json" --tokenizer "$study_dir/original" \
+  --output "$ablation/summary.json"
+```

@@ -180,6 +180,8 @@ def apply(args):
                     layer = int(key.split(".")[3])
                     if key != weight_name(layer):
                         raise ValueError(f"Unexpected published tensor {key}")
+                    if args.mit_layer is not None and layer != args.mit_layer:
+                        continue
                     original = model.get_tensor(key)
                     if original.dtype != torch.bfloat16 or tensor[
                         "base_sha256"
@@ -204,6 +206,8 @@ def apply(args):
                             f"Published replacement hash mismatch for {key}"
                         )
                     edits[key] = replacement
+            if not edits:
+                raise ValueError("Published patch does not contain the requested layer")
         audit = {}
         for key, replacement in edits.items():
             original = model.get_tensor(key)
@@ -276,6 +280,7 @@ def main():
     definitions = apply_parser.add_mutually_exclusive_group(required=True)
     definitions.add_argument("--recipe", type=Path)
     definitions.add_argument("--mit", type=Path)
+    apply_parser.add_argument("--mit-layer", type=int, choices=(15, 19))
     apply_parser.add_argument("--contrast", type=Path)
     args = parser.parse_args()
     if args.command == "probe":
@@ -283,6 +288,8 @@ def main():
     else:
         if args.recipe and not args.contrast:
             parser.error("--recipe requires --contrast")
+        if args.mit_layer is not None and not args.mit:
+            parser.error("--mit-layer requires --mit")
         apply(args)
 
 

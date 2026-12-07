@@ -8,12 +8,15 @@ import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from math import isclose
 from pathlib import Path
+from statistics import median
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from study import normalized, post, read_jsonl, repeat_block
 
 ARMS = ("original", "mit")
+LAYER_ARMS = ("mit-layer15", "mit-layer19")
+LAYER_CHECK_ARMS = ("mit", "mit-layer19")
 CAPS = (2048, 32768)
 SLOT_CONTEXT = 34816
 SEED = 0
@@ -65,17 +68,24 @@ def freeze(args):
         path = args.sources / f"{dataset}-test.jsonl"
         sources[dataset] = {"revision": revision, "sha256": sha(path.read_bytes())}
         source_rows[dataset] = read_jsonl(path)
-    if args.confirmation:
-        first = json.loads(Path("data/mit-replication-design.json").read_text())
-        if sources != first["sources"]:
-            raise ValueError("Confirmation requires the same pinned test splits")
-        for case in first["cases"]:
+    prior_designs = []
+    if args.confirmation or args.layer_check:
+        prior_designs.append("mit-replication-design.json")
+        selection = "Four per benchmark, ordered by SHA-256 of mit-confirmation-v1 plus case ID, excluding all previously used question text"
+    if args.layer_check:
+        prior_designs.append("mit-confirmation-design.json")
+        salt = "mit-layer-check-v1"
+        selection = "Eight per benchmark, ordered by SHA-256 of mit-layer-check-v1 plus case ID, excluding all previously used question text"
+    for filename in prior_designs:
+        prior = json.loads((Path("data") / filename).read_text())
+        if sources != prior["sources"]:
+            raise ValueError("Follow-ups require the same pinned test splits")
+        for case in prior["cases"]:
             dataset = case["dataset"]
             row = source_rows[dataset][case["index"]]
             excluded.add(
                 normalized(row["question" if dataset == "gsm8k" else "problem"])
             )
-        selection = "Four per benchmark, ordered by SHA-256 of mit-confirmation-v1 plus case ID, excluding all previously used question text"
     for dataset, rows in source_rows.items():
         candidates = []
         for index, row in enumerate(rows):
@@ -356,7 +366,24 @@ def score_at(row, expected, cap, decode):
     }
 
 
-def score_seed(runs, cases, cases_digest, tokenizer, seed):
+def longest_repeat_tokens(tokens):
+    """Measure the longest contiguous block of at least four identical copies."""
+    longest = 0
+    for width in range(6, min(128, len(tokens) // 4) + 1):
+        span = width
+        for earlier, later in zip(tokens, tokens[width:], strict=False):
+            if earlier == later:
+                span += 1
+                if span > longest and span >= 4 * width and span % width == 0:
+                    longest = span
+            else:
+                span = width
+    return longest
+
+
+def score_seed(
+    runs, cases, cases_digest, tokenizer, seed, ablation=None, *, layer_check=False
+):
     answers, manifests = {}, {}
     artifacts = {
         filename: digest
@@ -365,8 +392,26 @@ def score_seed(runs, cases, cases_digest, tokenizer, seed):
             for line in Path("data/gguf-sha256.txt").read_text().splitlines()
         )
     }
-    for arm in ARMS:
-        path = runs / f"{arm}.jsonl"
+    arms = ARMS
+    if layer_check:
+        arms = LAYER_CHECK_ARMS
+        audit = json.loads(Path("data/mit-layer-ablation-audit.json").read_text())
+        artifacts["mit-layer19-f16.gguf"] = audit["mit-layer19"]["gguf_sha256"]
+    if ablation:
+        arms += LAYER_ARMS
+        layer_artifacts = {
+            filename: digest
+            for digest, filename in (
+                line.split()
+                for line in (ablation / "gguf-sha256.txt").read_text().splitlines()
+            )
+        }
+        if layer_artifacts.keys() != {f"{arm}-f16.gguf" for arm in LAYER_ARMS}:
+            raise ValueError("Expected one verified GGUF checksum per single-layer arm")
+        artifacts.update(layer_artifacts)
+    for arm in arms:
+        directory = ablation / runs.name if ablation and arm in LAYER_ARMS else runs
+        path = directory / f"{arm}.jsonl"
         rows = read_jsonl(path)
         answers[arm] = {row["id"]: row for row in rows}
         meta = json.loads(path.with_suffix(".design.json").read_text())
@@ -386,7 +431,7 @@ def score_seed(runs, cases, cases_digest, tokenizer, seed):
             raise ValueError(f"Run receipt differs from the study protocol: {arm}")
         manifests[arm] = meta
     for key in ("jobs", "slot_context", "gpu_layers", "settings"):
-        if manifests["original"][key] != manifests["mit"][key]:
+        if any(manifests[arms[0]][key] != manifests[arm][key] for arm in arms[1:]):
             raise ValueError(f"Run configuration is not matched: {key}")
     pairs = []
     for case_id, case in cases.items():
@@ -399,13 +444,19 @@ def score_seed(runs, cases, cases_digest, tokenizer, seed):
                     cap,
                     lambda tokens: tokenizer.decode(tokens, skip_special_tokens=False),
                 )
-                for arm in ARMS
+                for arm in arms
             }
+            if ablation or layer_check:
+                for arm in arms:
+                    tokens = answers[arm][case_id]["tokens"][:cap]
+                    row[str(cap)][arm]["longest_repeat_tokens"] = longest_repeat_tokens(
+                        tokens
+                    )
         pairs.append(row)
-    return {"pairs": pairs, "counts": count_scores(pairs), "manifests": manifests}
+    return {"pairs": pairs, "counts": count_scores(pairs, arms), "manifests": manifests}
 
 
-def count_scores(pairs):
+def count_scores(pairs, arms=ARMS):
     counts = {}
     for cap in map(str, CAPS):
         counts[cap] = {}
@@ -417,8 +468,13 @@ def count_scores(pairs):
                     for metric in ("correct", "capped", "repeated", "natural_end")
                 }
                 | {"n": len(subset)}
-                for arm in ARMS
+                for arm in arms
             }
+            if arms != ARMS:
+                for arm in arms:
+                    counts[cap][dataset][arm]["median_longest_repeat_tokens"] = median(
+                        row[cap][arm]["longest_repeat_tokens"] for row in subset
+                    )
     return counts
 
 
@@ -427,7 +483,7 @@ def summarize(args):
 
     raw_cases = args.cases.read_bytes()
     cases = {row["id"]: row for row in json.loads(raw_cases)}
-    expected = 8 if args.confirmation else 16
+    expected = 8 if args.confirmation or args.ablation else 16
     if len(cases) != expected or any(
         sum(row["dataset"] == dataset for row in cases.values()) != expected // 2
         for dataset in SOURCES
@@ -437,13 +493,18 @@ def summarize(args):
         )
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
     digest = sha(raw_cases)
-    if args.confirmation:
+    if args.confirmation or args.ablation:
         design = json.loads(Path("data/mit-confirmation-design.json").read_text())
         if digest != design["cases_sha256"]:
             raise ValueError("Questions differ from the frozen confirmation design")
         by_seed = {
             str(seed): score_seed(
-                args.runs / f"seed-{seed}", cases, digest, tokenizer, seed
+                args.runs / f"seed-{seed}",
+                cases,
+                digest,
+                tokenizer,
+                seed,
+                args.ablation,
             )
             for seed in CONFIRMATION_SEEDS
         }
@@ -456,11 +517,18 @@ def summarize(args):
         output = {
             "by_seed": by_seed,
             "counts": count_scores(
-                [row for run in by_seed.values() for row in run["pairs"]]
+                [row for run in by_seed.values() for row in run["pairs"]],
+                (*ARMS, *LAYER_ARMS) if args.ablation else ARMS,
             ),
         }
     else:
-        output = score_seed(args.runs, cases, digest, tokenizer, SEED)
+        if args.layer_check:
+            design = json.loads(Path("data/mit-layer-check-design.json").read_text())
+            if digest != design["cases_sha256"]:
+                raise ValueError("Questions differ from the frozen layer-check design")
+        output = score_seed(
+            args.runs, cases, digest, tokenizer, SEED, layer_check=args.layer_check
+        )
     dump(args.output, output)
     print(json.dumps(output["counts"], indent=2))
 
@@ -471,12 +539,14 @@ def main():
     freeze_cmd = commands.add_parser("freeze")
     for name in ("sources", "reserved", "cases", "manifest"):
         freeze_cmd.add_argument(f"--{name}", type=Path, required=True)
-    freeze_cmd.add_argument("--confirmation", action="store_true")
+    selection = freeze_cmd.add_mutually_exclusive_group()
+    selection.add_argument("--confirmation", action="store_true")
+    selection.add_argument("--layer-check", action="store_true")
     run_cmd = commands.add_parser("run")
     for name in ("cases", "tokenizer", "output"):
         run_cmd.add_argument(f"--{name}", type=Path, required=True)
     for name in ("arm", "alias"):
-        run_cmd.add_argument(f"--{name}", choices=ARMS, required=True)
+        run_cmd.add_argument(f"--{name}", choices=(*ARMS, *LAYER_ARMS), required=True)
     run_cmd.add_argument("--url", default="http://127.0.0.1:8099")
     run_cmd.add_argument("--artifact-sha", required=True)
     run_cmd.add_argument("--jobs", type=int, default=1)
@@ -486,7 +556,10 @@ def main():
     score_cmd = commands.add_parser("summarize")
     for name in ("runs", "cases", "tokenizer", "output"):
         score_cmd.add_argument(f"--{name}", type=Path, required=True)
-    score_cmd.add_argument("--confirmation", action="store_true")
+    scoring = score_cmd.add_mutually_exclusive_group()
+    scoring.add_argument("--confirmation", action="store_true")
+    scoring.add_argument("--ablation", type=Path)
+    scoring.add_argument("--layer-check", action="store_true")
     args = parser.parse_args()
     {"freeze": freeze, "run": run, "summarize": summarize}[args.command](args)
 

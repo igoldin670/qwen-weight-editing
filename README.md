@@ -5,6 +5,30 @@ repeating its reasoning, it can spend its entire token budget without giving a
 final answer. I tested whether editing a small set of weights changes how often
 it repeats, finishes, and solves a math problem.
 
+## Testing the edits one layer at a time
+
+I applied the layer 15 and layer 19 parts of MIT’s patch separately and ran
+them on the same eight questions at seeds 0 and 42. Layer 19 alone had the
+highest score on this sample, one correct answer ahead of the combined patch.
+All three edits finished 9 of 16 attempts.
+
+| Checkpoint | Correct | Hit token limit | Exact repeats | Median longest repeated span |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0/16 | 16/16 | 16/16 | 23,870.5 tokens |
+| Layer 15 only | 6/16 | 7/16 | 15/16 | 0 tokens |
+| Layer 19 only | 9/16 | 7/16 | 15/16 | 259 tokens |
+| Both layers | 8/16 | 7/16 | 16/16 | 0 tokens |
+
+A zero span means that a response had no uninterrupted run of four copies of
+the same token block. These uninterrupted repeats appeared in 12 of 16 layer 19
+responses and 2 of 16 combined-patch responses. The earlier repeat flag also
+looks for repeated sentences separated by other text. Layer 19’s one-answer
+lead comes from two draws on eight questions, so its accuracy advantage needs
+more evidence.
+[Per-question scores](data/mit-layer-ablation-results.json) ·
+[Weight audit](data/mit-layer-ablation-audit.json) ·
+[Reproduction commands](docs/mit-replication.md#single-layer-comparison)
+
 ## Follow-up on eight fresh questions
 
 MIT’s edit helped Qwen **finish more often and get more answers right at both

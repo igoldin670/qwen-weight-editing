@@ -1,0 +1,30 @@
+{
+  "mit-layer15": {
+    "source_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "edited_file_sha256": "90638218a949557db90402979d8a7ed8e477ad59dbe3cbedd5275d1e9b4b6575",
+    "tensors": {
+      "model.language_model.layers.15.mlp.down_proj.weight": {
+        "changed_entries": 65260,
+        "changed_columns": 64,
+        "original_sha256": "ef60d2c687bab19464dca9c8bfd7777e46ad226df0c9e25643b0bab04b5a1cca",
+        "edited_sha256": "82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53"
+      }
+    },
+    "gguf_sha256": "910fe69d18fba22432d466fa94b5a1c23ab6679c42daba5e65447f923933eb3b",
+    "only_changed_gguf_tensor": "blk.15.ffn_down.weight"
+  },
+  "mit-layer19": {
+    "source_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "edited_file_sha256": "0e20d72d3bf9e15296aa436ad2a1dbe16c3e33e27613fd68e6702070039a2a70",
+    "tensors": {
+      "model.language_model.layers.19.mlp.down_proj.weight": {
+        "changed_entries": 64928,
+        "changed_columns": 64,
+        "original_sha256": "638eedeb701b94aa861f4438e615c07ec6c60ee703db1bfee2de577bb6498c3e",
+        "edited_sha256": "8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2"
+      }
+    },
+    "gguf_sha256": "67cb79c0c3481d45decbcb677db3c66df407a75ae07317b63a9fc25ebb102f8b",
+    "only_changed_gguf_tensor": "blk.19.ffn_down.weight"
+  }
+}

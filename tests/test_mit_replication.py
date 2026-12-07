@@ -6,7 +6,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from mit_replication import SLOT_CONTEXT, grade, last_boxed, run, score_at, stream_reply
+from mit_replication import (
+    SLOT_CONTEXT,
+    grade,
+    last_boxed,
+    longest_repeat_tokens,
+    run,
+    score_at,
+    stream_reply,
+)
 
 
 def event(**values):
@@ -14,6 +22,15 @@ def event(**values):
 
 
 class MITReplicationTests(unittest.TestCase):
+    def test_longest_repeat_counts_complete_contiguous_copies(self):
+        short = list(range(6))
+        long = list(range(10, 17))
+        self.assertEqual(longest_repeat_tokens(short * 3), 0)
+        self.assertEqual(
+            longest_repeat_tokens(short * 4 + [99] + long * 5 + long[:4]), 35
+        )
+        self.assertEqual(longest_repeat_tokens(list(range(160)) * 4), 0)
+
     def test_mit_box_extraction(self):
         self.assertEqual(
             last_boxed(r"\boxed{12}</think> \boxed{\frac{2}{4}}"), r"\frac{2}{4}"
