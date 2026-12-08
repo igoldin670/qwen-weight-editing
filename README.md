@@ -4,18 +4,23 @@ Can a small edit to a model’s weights help it stop repeating itself and finish
 
 [Read the study](docs/study.md) · [Try it with saved outputs](#try-it-with-saved-outputs) · [Run inference locally](docs/study.md#rerun-inference)
 
+## One problem, two endings
+
+On one MATH-500 algebra problem, original Qwen reached the **32,768-token cap** without a boxed answer. With MIT’s published patch, it stopped naturally at **8,142 tokens** with the correct answer. Both runs used the same question, prompt, seed, and token limit. I selected this case to show what a successful edit looked like. [Per-question scores](data/mit-replication-results.json)
+
+![For one selected algebra problem, original Qwen hit the 32,768-token limit without a boxed answer. With MIT’s patch, it stopped naturally at 8,142 tokens with the correct answer.](figures/mit_paired_algebra.png)
+
 ## What happened
 
-With a 32,768-token budget, the published MIT patch raised correct answers from **1/16 to 8/16** and natural stops from **1/16 to 13/16**. This was a local comparison on eight GSM8K and eight MATH-500 questions, with one generation per question and checkpoint. [Frozen questions](data/mit-replication-design.json) · [Per-question scores](data/mit-replication-results.json)
+Across **16 matched questions** from GSM8K and MATH-500, correct answers rose from **1/16 to 8/16** and natural stops rose from **1/16 to 13/16** with the published patch. I ran each checkpoint once per question. Neither checkpoint had a correct boxed answer in the first 2,048 tokens of those same outputs. [Frozen questions](data/mit-replication-design.json) · [Aggregate chart](figures/mit_budget_comparison.png) · [Per-question scores](data/mit-replication-results.json)
 
-![Two bar charts compare original Qwen and the MIT patch. At 32,768 tokens, the token-limit count fell from 15 of 16 to 3 of 16, and correct boxed answers rose from 1 of 16 to 8 of 16. Both checkpoints scored zero in the first 2,048 tokens.](figures/mit_budget_comparison.png)
+## What I learned from my own edit
 
-*The 2,048-token results score the beginning of the same outputs. Both checkpoints answered 0 of 16 correctly within that budget.*
+I used Qwen’s activations during repeated reasoning to build a separate edit. It disrupted the sustained repeat in **4/4 saved replays**, compared with **1/4** for the original weights. All four edited continuations still reached the token cap, and the edit lost one answer that original Qwen got right on a clean question. I now score repetition, stopping, and correctness separately. [Replay and clean-question results](docs/early-loop-edit.md#replay-results)
 
-| Follow-up | What the run supports |
+| Other follow-up | What the run supports |
 | --- | --- |
 | Published patch, two seeds | At 32,768 tokens, the patch got 4/8 correct at each seed. The original got 0/8 at each seed. Shorter or separated repeats remained common. [Scores](data/mit-confirmation-results.json) |
-| Edit from Qwen’s activations | The sustained-loop check went from 1/4 to 4/4 on separate saved loops. All four edited continuations hit the cap, and the edit lost a previously correct answer on a clean question. [Replay results](docs/early-loop-edit.md#replay-results) |
 | Hybrid using MIT’s directions and my selected columns | The saved hybrid finished and answered 1/4 fresh questions correctly at an 8,192-token cap. The original and published-patch checkpoints scored 0/4 on this set. Four questions at one seed leave the general accuracy effect open. [Pilot results](docs/early-loop-edit.md#fresh-questions-with-the-mit-direction-hybrid) |
 
 ## Try it with saved outputs
