@@ -1,5 +1,7 @@
 # Qwen Weight Editing
 
+![Qwen Weight Editing. A schematic highlights selected weight columns in layers 15 and 19.](figures/study_header.png)
+
 Can a small edit to a model’s weights help it stop repeating itself and finish a math problem? I applied MIT’s published patch to **Qwen3.5-0.8B** and tested several edits of my own, all without fine-tuning.
 
 [Read the study](docs/study.md) · [Try it with saved outputs](#try-it-with-saved-outputs) · [Run inference locally](docs/study.md#rerun-inference)
