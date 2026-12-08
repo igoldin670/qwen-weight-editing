@@ -155,7 +155,27 @@ def apply(args):
     edits = {}
     with safe_open(files[0], framework="pt") as model:
         keys = model.keys()
-        if args.recipe:
+        if args.adapter:
+            expected_source = json.loads(Path("data/mit-edit-audit.json").read_text())
+            if source_sha != expected_source["source_sha256"]:
+                raise ValueError("Expected the pinned source for the loop adapter")
+            with safe_open(args.adapter, framework="pt") as adapter:
+                expected_keys = set()
+                for layer in (15, 19):
+                    key = weight_name(layer)
+                    prefix = f"base_model.model.{key.removesuffix('.weight')}"
+                    a_key, b_key = f"{prefix}.lora_A.weight", f"{prefix}.lora_B.weight"
+                    expected_keys.update((a_key, b_key))
+                    a, b = adapter.get_tensor(a_key), adapter.get_tensor(b_key)
+                    if a.shape != (1, SHAPE[1]) or b.shape != (SHAPE[0], 1):
+                        raise ValueError(f"Unexpected adapter rank or shape in {key}")
+                    original = model.get_tensor(key)
+                    edits[key] = (original.float() + b.float() @ a.float()).to(
+                        original.dtype
+                    )
+                if set(adapter.keys()) != expected_keys:
+                    raise ValueError("Unexpected tensors in the loop adapter")
+        elif args.recipe:
             proposal = json.loads(args.recipe.read_text())
             targets = proposal["targets"]
             if not 1 <= len(targets) <= 2 or len({t["layer"] for t in targets}) != len(
@@ -254,6 +274,11 @@ def apply(args):
                         "source_sha256": source_sha,
                         "edited_file_sha256": digest(temporary / files[0].name),
                         "tensors": audit,
+                        **(
+                            {"adapter_sha256": digest(args.adapter)}
+                            if args.adapter
+                            else {}
+                        ),
                     },
                     indent=2,
                 )
@@ -280,6 +305,7 @@ def main():
     definitions = apply_parser.add_mutually_exclusive_group(required=True)
     definitions.add_argument("--recipe", type=Path)
     definitions.add_argument("--mit", type=Path)
+    definitions.add_argument("--adapter", type=Path)
     apply_parser.add_argument("--mit-layer", type=int, choices=(15, 19))
     apply_parser.add_argument("--contrast", type=Path)
     args = parser.parse_args()

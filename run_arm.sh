@@ -24,6 +24,15 @@ jobs=${STUDY_JOBS:-4}
 runner=study.py
 slot_context=3072
 extra=()
+adapter_sha=
+if [[ -n ${STUDY_LORA:-} ]]; then
+    if [[ ${STUDY_PROTOCOL:-} != mit-long ]]; then
+        echo "An adapter requires STUDY_PROTOCOL=mit-long." >&2
+        exit 2
+    fi
+    adapter_sha=$(sha256sum "$STUDY_LORA" | cut -d' ' -f1)
+    extra+=(--lora "$STUDY_LORA")
+fi
 if [[ ${STUDY_PROTOCOL:-} == mit-long ]]; then
     runner=mit_replication.py
     slot_context=34816
@@ -52,5 +61,5 @@ for attempt in {1..45}; do
     sleep 1
 done
 curl -fsS "http://127.0.0.1:$port/health" >/dev/null
-STUDY_RUNTIME_GPU_LAYERS="$gpu_layers" "$python_bin" "$runner" run --tokenizer "$tokenizer" --cases "$cases" --output "$output" \
+STUDY_RUNTIME_GPU_LAYERS="$gpu_layers" STUDY_RUNTIME_ADAPTER_SHA="$adapter_sha" "$python_bin" "$runner" run --tokenizer "$tokenizer" --cases "$cases" --output "$output" \
     --arm "$arm" --alias "$alias_name" --artifact-sha "$sha" --jobs "$jobs" --url "http://127.0.0.1:$port" "$@"

@@ -1,10 +1,47 @@
 import unittest
 
+import numpy as np
+import torch
+
+from early_loop_edit import phase_contrast, projection_factors
 from replay_weight_edit import effects, repeat_window
 from resume_loops import continuation_measures
 
 
 class ReplayEditTests(unittest.TestCase):
+    def test_rank_one_adapter_changes_only_selected_columns(self):
+        weight = torch.tensor([[1.0, 2.0, 4.0], [2.0, 3.0, 6.0]])
+        a, b = projection_factors(weight, np.array([0.0, 0.25, 1.0]), count=1)
+        merged = weight + b @ a
+        torch.testing.assert_close(merged[:, :2], weight[:, :2])
+        torch.testing.assert_close(merged[:, 2], torch.zeros(2), atol=1e-6, rtol=0)
+
+    def test_strength_six_reverses_and_amplifies_selected_component(self):
+        weight = torch.tensor([[1.0, 2.0, 4.0], [2.0, 3.0, 6.0]])
+        a, b = projection_factors(
+            weight, np.array([0.0, 0.0, 1.0]), count=1, strength=6.0
+        )
+        merged = weight + b @ a
+        torch.testing.assert_close(merged[:, :2], weight[:, :2])
+        torch.testing.assert_close(merged[:, 2], -5 * weight[:, 2])
+
+    def test_phase_contrast_matches_causal_positions(self):
+        hidden = torch.tensor(
+            [
+                [100.0],
+                [10.0],
+                [20.0],
+                [0.0],
+                [0.0],
+                [0.0],
+                [0.0],
+                [12.0],
+                [28.0],
+                [200.0],
+            ]
+        )
+        torch.testing.assert_close(phase_contrast(hidden, width=2), torch.tensor([5.0]))
+
     def test_continuation_distinguishes_initial_departure_from_loop_return(self):
         block = list(range(6))
         tokens = [1, 90] + block * 4

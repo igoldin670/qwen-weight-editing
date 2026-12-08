@@ -23,8 +23,8 @@ COLUMNS = 32
 STRENGTH = 0.25
 
 
-def repeat_window(tokens):
-    prefix = tokens[: CONTEXT_LIMIT + 512 + 127]
+def repeat_window(tokens, *, context_limit=CONTEXT_LIMIT):
+    prefix = tokens[: context_limit + 512 + 127]
     starts = []
     for width in range(6, 129):
         required = ((512 + width - 1) // width) * width
@@ -35,7 +35,7 @@ def repeat_window(tokens):
             span = span + 1 if earlier == later else width
             if span >= required:
                 start = index + width + 1 - span
-                if start + width + min(width, TARGET_TOKENS) <= CONTEXT_LIMIT:
+                if start + width + min(width, TARGET_TOKENS) <= context_limit:
                     starts.append((start, width))
                 break
     if not starts:

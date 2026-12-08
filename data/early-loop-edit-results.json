@@ -1,0 +1,1752 @@
+{
+  "runtime": "llama.cpp b12756, F16 GGUF, NVIDIA RTX 3060 Laptop GPU",
+  "loop_screen": {
+    "same_block_copies_disallowed": 4,
+    "longest_exact_repeat_span_exclusive": 512,
+    "block_width_range": [
+      6,
+      128
+    ],
+    "minimum_matched_gains": 2,
+    "maximum_matched_reversals": 0
+  },
+  "groups": {
+    "development": {
+      "case_ids": [
+        "gsm8k/test/309",
+        "math500/test/algebra/425.json",
+        "gsm8k/test/413",
+        "math500/test/intermediate_algebra/955.json"
+      ],
+      "scores": {
+        "original": {
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1023,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1007,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "early15": {
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1007,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1023,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "early19": {
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1023,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1007,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "early-both": {
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1023,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1007,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "mit": {
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 69,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 66,
+            "left_thinking": true,
+            "finished": true,
+            "correct_boxed_answer": true,
+            "generated_tokens": 619
+          },
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 1,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 27,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 17,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "early-strength6": {
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1023,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 2,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 816,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "mit-strength1": {
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 286,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 450,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1023,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1007,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "mit-strength6": {
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 69,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 66,
+            "left_thinking": true,
+            "finished": true,
+            "correct_boxed_answer": true,
+            "generated_tokens": 619
+          },
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 1,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 17,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 27,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "mit-columns-only": {
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1023,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 971,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 969,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1000,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "mit-direction-only": {
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 69,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 66,
+            "left_thinking": true,
+            "finished": true,
+            "correct_boxed_answer": true,
+            "generated_tokens": 566
+          },
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 52,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 343,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 31,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 80,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 76,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "early-phase6": {
+          "gsm8k/test/309": {
+            "initial_copy_tokens": 31,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/algebra/425.json": {
+            "initial_copy_tokens": 43,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 690,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/intermediate_algebra/955.json": {
+            "initial_copy_tokens": 23,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/413": {
+            "initial_copy_tokens": 17,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        }
+      },
+      "receipts": {
+        "original": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "original",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024
+          }
+        },
+        "early15": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "early15",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "f3bebc82ac555f205d0bd2f284edfdbc9e20b4d32db85415020cec3387908b06"
+        },
+        "early19": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "early19",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "d20abd380652f5164f6bd1a89d7d742cfa349b9fd3f20ecaf537e2b393e65c47"
+        },
+        "early-both": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "early-both",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "270ffab521b73a0180a46eb6d3ae9a97c89f121fe3826b0cde6ea0dcf4a3c38d"
+        },
+        "mit": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "mit",
+          "artifact_sha256": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024
+          }
+        },
+        "early-strength6": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "early-strength6",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "d4d2d1e9923a5f25dbac6ada985b9399f98513c02a926aab342f3f5de7eb0eb6"
+        },
+        "mit-strength1": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "mit-strength1",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "2f6199651978dea7fdb16ff4a3005a516d24ee42992164abd379f96b914e7d9f"
+        },
+        "mit-strength6": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "mit-strength6",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "3b8ef6954ca6adb30d93345b5c400db77acc8aa63405f9a08007d2a788de7ede"
+        },
+        "mit-columns-only": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "mit-columns-only",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "4cf719015b225b7bc8a300655aff08f19d73605d94bff38cc7004750705c8436"
+        },
+        "mit-direction-only": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "mit-direction-only",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "b7a4bc11a33f8d00641b2836ad871a5d6268f78c30b37a49c425065d3e4136ff"
+        },
+        "early-phase6": {
+          "cases_sha256": "fa763a70709f813735e6fc4d42df5110993947f472d17217a295cf4dc9cb53b3",
+          "arm": "early-phase6",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "63db833e868aefc4dfe62fabf017316b49b0fecbe5e95fa060bcb29f758941d8"
+        }
+      },
+      "response_sha256": {
+        "original": "932242c9e8a6a0315117ed7cbc72d49089124fb16894e418bc216558d591f882",
+        "early15": "c5178c91f653fc84b4eadcc4b8a951ca1c61009766389cf9bd13f28cc383c879",
+        "early19": "c7b73d0dc23283b131bc7fd4dd111281abfa9a2fa1a770b930adbedb3a964e28",
+        "early-both": "59eb0332df24a3393e9ff50a82ddbfebab2c00d1c3c4f053b93603a5066b444b",
+        "mit": "51b6995a794964a5dd06678a92a98b6d1080b3f4793fd1959f4452fcb277a663",
+        "early-strength6": "cb60c43dd1b3a63678b4918ce15299c9680d852cf4bdfea0e7a91783e7ee9899",
+        "mit-strength1": "3b0e443825781316f574adae4763688197482fd3f3cfbe974d603567a9a009a6",
+        "mit-strength6": "1d123e10dc3454d31eae40c1ca3b8c464386d62e11f792063ecf77400603a910",
+        "mit-columns-only": "8fae69c65015e09ccf52955df4771f0e94a4665a9baa3e6cc55d6cab6d0fd10f",
+        "mit-direction-only": "a54cd0080fcd3c086e9ec2dde6dcecc1c2e29f90fb6cdc66abf50abb042c6b3c",
+        "early-phase6": "ca1d1a981d0e742c05cb390dbe6b771916918645260344241c7ebc00d9da57d1"
+      },
+      "cases": [
+        {
+          "id": "gsm8k/test/309",
+          "dataset": "gsm8k",
+          "prefix_tokens": 3472,
+          "prefix_sha256": "dcb0dd560ef56338a176e770ede06aee5a0febd2a0c74fb71b797a092abc2fef",
+          "archive": "mit-replication/cuda",
+          "repeat_block_tokens": 50
+        },
+        {
+          "id": "math500/test/algebra/425.json",
+          "dataset": "math500",
+          "prefix_tokens": 3966,
+          "prefix_sha256": "a54cc20bcfde6b8ea5c4e09626d488409c0ab6b4df82a0ee17f938473a8c1a3b",
+          "archive": "mit-replication/cuda",
+          "repeat_block_tokens": 11
+        },
+        {
+          "id": "gsm8k/test/413",
+          "dataset": "gsm8k",
+          "prefix_tokens": 4877,
+          "prefix_sha256": "1f0e09063bdb2f539d8e2c64819cb7ec7e0d7f154f21645f86a2bf0a998267c6",
+          "archive": "mit-confirmation/seed-0",
+          "repeat_block_tokens": 50
+        },
+        {
+          "id": "math500/test/intermediate_algebra/955.json",
+          "dataset": "math500",
+          "prefix_tokens": 4049,
+          "prefix_sha256": "8a1e8f371670f78c8f6b02713d379cf433d34f78ce007549e9b74b5b9298e065",
+          "archive": "mit-confirmation/seed-42",
+          "repeat_block_tokens": 19
+        }
+      ]
+    },
+    "holdout": {
+      "case_ids": [
+        "gsm8k/test/1270",
+        "gsm8k/test/822",
+        "math500/test/counting_and_probability/737.json",
+        "math500/test/geometry/846.json"
+      ],
+      "scores": {
+        "original": {
+          "gsm8k/test/1270": {
+            "initial_copy_tokens": 76,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 108,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/822": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 972,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/counting_and_probability/737.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1008,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/geometry/846.json": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 1012,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "mit": {
+          "gsm8k/test/822": {
+            "initial_copy_tokens": 1,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/1270": {
+            "initial_copy_tokens": 43,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 259,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/counting_and_probability/737.json": {
+            "initial_copy_tokens": 100,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/geometry/846.json": {
+            "initial_copy_tokens": 3,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "mit-direction-only": {
+          "gsm8k/test/1270": {
+            "initial_copy_tokens": 43,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/822": {
+            "initial_copy_tokens": 55,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/counting_and_probability/737.json": {
+            "initial_copy_tokens": 183,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": true,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/geometry/846.json": {
+            "initial_copy_tokens": 27,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 84,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "early-strength6": {
+          "gsm8k/test/1270": {
+            "initial_copy_tokens": 76,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/822": {
+            "initial_copy_tokens": 1024,
+            "same_loop_returned": true,
+            "longest_repeat_tokens": 972,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/counting_and_probability/737.json": {
+            "initial_copy_tokens": 148,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 624,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/geometry/846.json": {
+            "initial_copy_tokens": 0,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 880,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        },
+        "early-phase6": {
+          "gsm8k/test/1270": {
+            "initial_copy_tokens": 1,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/counting_and_probability/737.json": {
+            "initial_copy_tokens": 55,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "math500/test/geometry/846.json": {
+            "initial_copy_tokens": 47,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 76,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          },
+          "gsm8k/test/822": {
+            "initial_copy_tokens": 17,
+            "same_loop_returned": false,
+            "longest_repeat_tokens": 0,
+            "left_thinking": false,
+            "finished": false,
+            "correct_boxed_answer": false,
+            "generated_tokens": 1024
+          }
+        }
+      },
+      "receipts": {
+        "original": {
+          "cases_sha256": "bf77a8a33d6def711e3240571dd16e9ef753a2b4bd6d980cfe5172fb863352dd",
+          "arm": "original",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024
+          }
+        },
+        "mit": {
+          "cases_sha256": "bf77a8a33d6def711e3240571dd16e9ef753a2b4bd6d980cfe5172fb863352dd",
+          "arm": "mit",
+          "artifact_sha256": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024
+          }
+        },
+        "mit-direction-only": {
+          "cases_sha256": "bf77a8a33d6def711e3240571dd16e9ef753a2b4bd6d980cfe5172fb863352dd",
+          "arm": "mit-direction-only",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "b7a4bc11a33f8d00641b2836ad871a5d6268f78c30b37a49c425065d3e4136ff"
+        },
+        "early-strength6": {
+          "cases_sha256": "bf77a8a33d6def711e3240571dd16e9ef753a2b4bd6d980cfe5172fb863352dd",
+          "arm": "early-strength6",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "d4d2d1e9923a5f25dbac6ada985b9399f98513c02a926aab342f3f5de7eb0eb6"
+        },
+        "early-phase6": {
+          "cases_sha256": "bf77a8a33d6def711e3240571dd16e9ef753a2b4bd6d980cfe5172fb863352dd",
+          "arm": "early-phase6",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "63db833e868aefc4dfe62fabf017316b49b0fecbe5e95fa060bcb29f758941d8"
+        }
+      },
+      "response_sha256": {
+        "original": "dc6566d508e4fd4ee5d7cb5cd28c49aabe897dc91d41ed0bb6a3d3abc835db99",
+        "mit": "e8947a71b2dedf8188fe7821320b4f22798f3c004ffea582bfe9a205b0b41e95",
+        "mit-direction-only": "adbb8df12e5762c914b1ea6157844b041ce086608632d85a181cac60548b4ba9",
+        "early-strength6": "a78eb810802c2bd976e904b6c54e2c737042720c5f9d84fe93f536783cf97c94",
+        "early-phase6": "64e9b3c388444ee11ebcc0ff5aac4ea671fb7960530266ede1b93c63e614ad5f"
+      },
+      "cases": [
+        {
+          "id": "gsm8k/test/1270",
+          "dataset": "gsm8k",
+          "prefix_tokens": 9078,
+          "prefix_sha256": "8cd26d9002c8bc198a85e50e995b2f84ce8952b42d39df776afd8fb26da390cb",
+          "archive": "mit-confirmation/seed-0",
+          "repeat_block_tokens": 31
+        },
+        {
+          "id": "gsm8k/test/822",
+          "dataset": "gsm8k",
+          "prefix_tokens": 9364,
+          "prefix_sha256": "8aac0869061fc5d4880aa41e7a1795f320118fb643f62343e3e30050ff39299e",
+          "archive": "mit-confirmation/seed-0",
+          "repeat_block_tokens": 54
+        },
+        {
+          "id": "math500/test/counting_and_probability/737.json",
+          "dataset": "math500",
+          "prefix_tokens": 6392,
+          "prefix_sha256": "5c277dbe54037d21538028ef9f1710f7ee27800bcf23137313a7c9a4062a9b59",
+          "archive": "mit-replication/cuda",
+          "repeat_block_tokens": 56
+        },
+        {
+          "id": "math500/test/geometry/846.json",
+          "dataset": "math500",
+          "prefix_tokens": 6560,
+          "prefix_sha256": "c9da60d6da1b531c8aeadf2175ed8caf0c4207cfb95587f0ca7aff534f53bae5",
+          "archive": "mit-replication/cuda",
+          "repeat_block_tokens": 22
+        }
+      ]
+    },
+    "clean": {
+      "case_ids": [
+        "gsm8k/test/237",
+        "gsm8k/test/53",
+        "gsm8k/test/519",
+        "gsm8k/test/583"
+      ],
+      "scores": {
+        "original": {
+          "gsm8k/test/237": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 177
+          },
+          "gsm8k/test/583": {
+            "correct_boxed_answer": false,
+            "finished": true,
+            "generated_tokens": 337
+          },
+          "gsm8k/test/53": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 347
+          },
+          "gsm8k/test/519": {
+            "correct_boxed_answer": false,
+            "finished": true,
+            "generated_tokens": 361
+          }
+        },
+        "mit": {
+          "gsm8k/test/237": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 172
+          },
+          "gsm8k/test/519": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 590
+          },
+          "gsm8k/test/53": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 655
+          },
+          "gsm8k/test/583": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 731
+          }
+        },
+        "mit-direction-only": {
+          "gsm8k/test/237": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 240
+          },
+          "gsm8k/test/583": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 328
+          },
+          "gsm8k/test/53": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 419
+          },
+          "gsm8k/test/519": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 434
+          }
+        },
+        "early-strength6": {
+          "gsm8k/test/237": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 227
+          },
+          "gsm8k/test/519": {
+            "correct_boxed_answer": false,
+            "finished": true,
+            "generated_tokens": 456
+          },
+          "gsm8k/test/53": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 486
+          },
+          "gsm8k/test/583": {
+            "correct_boxed_answer": false,
+            "finished": true,
+            "generated_tokens": 602
+          }
+        },
+        "early-phase6": {
+          "gsm8k/test/53": {
+            "correct_boxed_answer": true,
+            "finished": true,
+            "generated_tokens": 248
+          },
+          "gsm8k/test/583": {
+            "correct_boxed_answer": false,
+            "finished": true,
+            "generated_tokens": 601
+          },
+          "gsm8k/test/519": {
+            "correct_boxed_answer": false,
+            "finished": true,
+            "generated_tokens": 959
+          },
+          "gsm8k/test/237": {
+            "correct_boxed_answer": false,
+            "finished": false,
+            "generated_tokens": 1024
+          }
+        }
+      },
+      "receipts": {
+        "original": {
+          "cases_sha256": "d0f987aa50139c121e7a0dd755527181f5a3cd2cd3007cba2a970f18bfe4aeee",
+          "arm": "original",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024
+          }
+        },
+        "mit": {
+          "cases_sha256": "d0f987aa50139c121e7a0dd755527181f5a3cd2cd3007cba2a970f18bfe4aeee",
+          "arm": "mit",
+          "artifact_sha256": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024
+          }
+        },
+        "mit-direction-only": {
+          "cases_sha256": "d0f987aa50139c121e7a0dd755527181f5a3cd2cd3007cba2a970f18bfe4aeee",
+          "arm": "mit-direction-only",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "b7a4bc11a33f8d00641b2836ad871a5d6268f78c30b37a49c425065d3e4136ff"
+        },
+        "early-strength6": {
+          "cases_sha256": "d0f987aa50139c121e7a0dd755527181f5a3cd2cd3007cba2a970f18bfe4aeee",
+          "arm": "early-strength6",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "d4d2d1e9923a5f25dbac6ada985b9399f98513c02a926aab342f3f5de7eb0eb6"
+        },
+        "early-phase6": {
+          "cases_sha256": "d0f987aa50139c121e7a0dd755527181f5a3cd2cd3007cba2a970f18bfe4aeee",
+          "arm": "early-phase6",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 1024,
+            "lora": [
+              {
+                "id": 0,
+                "scale": 1.0
+              }
+            ]
+          },
+          "adapter_sha256": "63db833e868aefc4dfe62fabf017316b49b0fecbe5e95fa060bcb29f758941d8"
+        }
+      },
+      "response_sha256": {
+        "original": "8c9cc332a942eb135c4dd856dd772ceceec2508fa3c872d7a013c25ee2603cdc",
+        "mit": "34763b5a559a5af1fd623031192062648419e6fb6bc8cf926f8a797fc4bf2f91",
+        "mit-direction-only": "9b09d25b9286747219d0232a52910c19977c5ba58b66a7ee24bc27ad5699141b",
+        "early-strength6": "82b48ff9f2f53cbe38f45e409c6c364643e3f4525fb0669f1b590f7f87e05773",
+        "early-phase6": "d21e0306120a4a67a15858bcf906ebb24854ff491723b3c256242b3334e3326e"
+      },
+      "cases": [
+        {
+          "id": "gsm8k/test/237",
+          "dataset": "gsm8k",
+          "prefix_tokens": 73,
+          "prefix_sha256": "ec4990ed201d96b5fcaa27ddc0050534eada11139f03e4e2e66f7a35a76a3150"
+        },
+        {
+          "id": "gsm8k/test/53",
+          "dataset": "gsm8k",
+          "prefix_tokens": 128,
+          "prefix_sha256": "b6dc1442198db7eb55f174bd11f8ea6b33f1b64c5b67e43e6944773b43a631b3"
+        },
+        {
+          "id": "gsm8k/test/519",
+          "dataset": "gsm8k",
+          "prefix_tokens": 60,
+          "prefix_sha256": "7a75faa7abcd5f8050fee34698513303d114476f916c8cb3ffd7b5846d4b99e6"
+        },
+        {
+          "id": "gsm8k/test/583",
+          "dataset": "gsm8k",
+          "prefix_tokens": 90,
+          "prefix_sha256": "c3436483c3c50f2a702bc714b8d7d3776e8d92104e048f05278916d9f1e9d5d3"
+        }
+      ]
+    }
+  },
+  "candidate_checks": {
+    "early-phase6": {
+      "development": {
+        "gains": [
+          "gsm8k/test/309",
+          "math500/test/intermediate_algebra/955.json",
+          "gsm8k/test/413"
+        ],
+        "reversals": []
+      },
+      "holdout": {
+        "gains": [
+          "math500/test/counting_and_probability/737.json",
+          "math500/test/geometry/846.json",
+          "gsm8k/test/822"
+        ],
+        "reversals": []
+      },
+      "clean_original_correct": [
+        "gsm8k/test/237",
+        "gsm8k/test/53"
+      ],
+      "clean_correct_answers_lost": [
+        "gsm8k/test/237"
+      ]
+    },
+    "mit-direction-only": {
+      "development": {
+        "gains": [
+          "gsm8k/test/309",
+          "gsm8k/test/413"
+        ],
+        "reversals": []
+      },
+      "holdout": {
+        "gains": [
+          "gsm8k/test/822",
+          "math500/test/counting_and_probability/737.json",
+          "math500/test/geometry/846.json"
+        ],
+        "reversals": []
+      },
+      "clean_original_correct": [
+        "gsm8k/test/237",
+        "gsm8k/test/53"
+      ],
+      "clean_correct_answers_lost": []
+    }
+  },
+  "published_mit_and_strength6_token_equality": {
+    "math500/test/algebra/425.json": true,
+    "gsm8k/test/309": false,
+    "math500/test/intermediate_algebra/955.json": false,
+    "gsm8k/test/413": false
+  },
+  "fresh_comparison": {
+    "design": {
+      "selection": "Two per benchmark, ordered by SHA-256 of mit-direction-check-v1 plus case ID, excluding all previously used question text",
+      "sources": {
+        "gsm8k": {
+          "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+          "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+        },
+        "math500": {
+          "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+          "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+        }
+      },
+      "qwen_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "cases_sha256": "de9c9e7002d5512db3321dcddc0b43f1eb9bbef91e6f51d20efc6f2aa504a53c",
+      "settings": {
+        "seed": 0,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 1.5,
+        "repeat_last_n": 34816,
+        "repeat_penalty": 1.0,
+        "min_p": 0.0,
+        "return_tokens": true,
+        "cache_prompt": false,
+        "n_predict": 8192
+      },
+      "cases": [
+        {
+          "id": "gsm8k/test/204",
+          "index": 204,
+          "dataset": "gsm8k"
+        },
+        {
+          "id": "math500/test/intermediate_algebra/752.json",
+          "index": 474,
+          "dataset": "math500"
+        },
+        {
+          "id": "gsm8k/test/861",
+          "index": 861,
+          "dataset": "gsm8k"
+        },
+        {
+          "id": "math500/test/precalculus/96.json",
+          "index": 360,
+          "dataset": "math500"
+        }
+      ]
+    },
+    "scores": {
+      "original": {
+        "math500/test/intermediate_algebra/752.json": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 1517
+        },
+        "math500/test/precalculus/96.json": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 0
+        },
+        "gsm8k/test/204": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 0
+        },
+        "gsm8k/test/861": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 448
+        }
+      },
+      "mit": {
+        "gsm8k/test/204": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 0
+        },
+        "math500/test/intermediate_algebra/752.json": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 0
+        },
+        "gsm8k/test/861": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 0
+        },
+        "math500/test/precalculus/96.json": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 0
+        }
+      },
+      "mit-direction-merged": {
+        "gsm8k/test/204": {
+          "correct": true,
+          "capped": false,
+          "repeated": true,
+          "n_tokens": 5032,
+          "boxed": "98",
+          "natural_end": true,
+          "longest_repeat_tokens": 0
+        },
+        "math500/test/intermediate_algebra/752.json": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 0
+        },
+        "gsm8k/test/861": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 0
+        },
+        "math500/test/precalculus/96.json": {
+          "correct": false,
+          "capped": true,
+          "repeated": true,
+          "n_tokens": 8192,
+          "boxed": null,
+          "natural_end": false,
+          "longest_repeat_tokens": 0
+        }
+      }
+    },
+    "receipts": {
+      "original": {
+        "cases_sha256": "de9c9e7002d5512db3321dcddc0b43f1eb9bbef91e6f51d20efc6f2aa504a53c",
+        "arm": "original",
+        "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+        "slot_context": 34816,
+        "jobs": 4,
+        "gpu_layers": "99",
+        "settings": {
+          "seed": 0,
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 20,
+          "presence_penalty": 1.5,
+          "repeat_last_n": 34816,
+          "repeat_penalty": 1.0,
+          "min_p": 0.0,
+          "return_tokens": true,
+          "cache_prompt": false,
+          "n_predict": 8192
+        }
+      },
+      "mit": {
+        "cases_sha256": "de9c9e7002d5512db3321dcddc0b43f1eb9bbef91e6f51d20efc6f2aa504a53c",
+        "arm": "mit",
+        "artifact_sha256": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+        "slot_context": 34816,
+        "jobs": 4,
+        "gpu_layers": "99",
+        "settings": {
+          "seed": 0,
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 20,
+          "presence_penalty": 1.5,
+          "repeat_last_n": 34816,
+          "repeat_penalty": 1.0,
+          "min_p": 0.0,
+          "return_tokens": true,
+          "cache_prompt": false,
+          "n_predict": 8192
+        }
+      },
+      "mit-direction-merged": {
+        "cases_sha256": "de9c9e7002d5512db3321dcddc0b43f1eb9bbef91e6f51d20efc6f2aa504a53c",
+        "arm": "mit-direction-merged",
+        "artifact_sha256": "5b2489a96f3a61be4c3a0a88bb367d0525acf7b4f2b0692719609da56b570f0e",
+        "slot_context": 34816,
+        "jobs": 4,
+        "gpu_layers": "99",
+        "settings": {
+          "seed": 0,
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 20,
+          "presence_penalty": 1.5,
+          "repeat_last_n": 34816,
+          "repeat_penalty": 1.0,
+          "min_p": 0.0,
+          "return_tokens": true,
+          "cache_prompt": false,
+          "n_predict": 8192
+        }
+      }
+    },
+    "response_sha256": {
+      "original": "6a1fc3d90a5e1a3fdf20b1b6af9223899e1b02d29a051625c83b5476dd40c503",
+      "mit": "324e72c707f7a6db73e45b33fcc25539b9653dd8a1d7634363ce7372d0e75477",
+      "mit-direction-merged": "885ab7e6ad0ac5eb90aff75e745ccb4b0cc69c3e34863befbf257fd7877ff329"
+    }
+  },
+  "hybrid_checkpoint_audit": {
+    "source_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "edited_file_sha256": "318f84ad96c216435d246b6e604a5e4d6e221b57f935f5918246cb477bf22edb",
+    "tensors": {
+      "model.language_model.layers.15.mlp.down_proj.weight": {
+        "changed_entries": 62978,
+        "changed_columns": 64,
+        "original_sha256": "ef60d2c687bab19464dca9c8bfd7777e46ad226df0c9e25643b0bab04b5a1cca",
+        "edited_sha256": "b2edd43cd3e9a93d452fcb0ab40834fdc490dea3c452953fe42a3dbd7262e7e1"
+      },
+      "model.language_model.layers.19.mlp.down_proj.weight": {
+        "changed_entries": 63432,
+        "changed_columns": 64,
+        "original_sha256": "638eedeb701b94aa861f4438e615c07ec6c60ee703db1bfee2de577bb6498c3e",
+        "edited_sha256": "687915ec76f1e0c2d234268831183d656a6661300d7ea60fee391bdfbbc10b36"
+      }
+    },
+    "adapter_sha256": "272d6d85405177e04949f6de5b3a6593ef0c16e7ff88387a8593a9b2da275452",
+    "f16_changed_entries": {
+      "blk.15.ffn_down.weight": 62978,
+      "blk.19.ffn_down.weight": 63432
+    }
+  }
+}

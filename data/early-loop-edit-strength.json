@@ -1,0 +1,16 @@
+{
+  "15": {
+    "strength_inferred_from_published_weights": 6.000319957733154,
+    "relative_error_at_strength_6": 0.002348001580685377,
+    "rank_one_energy_fraction": 0.9999944567680359,
+    "column_overlap": 10,
+    "absolute_direction_cosine": 0.07632029056549072
+  },
+  "19": {
+    "strength_inferred_from_published_weights": 6.000171661376953,
+    "relative_error_at_strength_6": 0.002943906933069229,
+    "rank_one_energy_fraction": 0.9999914765357971,
+    "column_overlap": 11,
+    "absolute_direction_cosine": 0.019710257649421692
+  }
+}

@@ -113,6 +113,7 @@ class MITReplicationTests(unittest.TestCase):
                 limit=1,
                 smoke=True,
                 loop_resume=False,
+                early_edit_check=False,
                 seed=42,
             )
             props = json.dumps(

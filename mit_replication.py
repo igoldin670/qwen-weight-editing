@@ -18,6 +18,19 @@ ARMS = ("original", "mit")
 LAYER_ARMS = ("mit-layer15", "mit-layer19")
 LAYER_CHECK_ARMS = ("mit", "mit-layer19")
 LOOP_RESUME_CAP = 1024
+EARLY_EDIT_CHECK_CAP = 8192
+EARLY_EDIT_CHECK_ARMS = (*ARMS, "mit-direction-merged")
+EARLY_EDIT_ARMS = (
+    "early15",
+    "early19",
+    "early-both",
+    "early-strength6",
+    "early-phase6",
+    "mit-strength1",
+    "mit-strength6",
+    "mit-columns-only",
+    "mit-direction-only",
+)
 CAPS = (2048, 32768)
 SLOT_CONTEXT = 34816
 SEED = 0
@@ -60,7 +73,7 @@ def freeze(args):
         *read_jsonl(args.reserved),
     ]
     excluded = {normalized(item["question"]) for item in old}
-    per_dataset = 4 if args.confirmation else 8
+    per_dataset = 2 if args.early_edit_check else 4 if args.confirmation else 8
     salt = "mit-confirmation-v1" if args.confirmation else "mit-mini-v1"
     selection = "Eight per benchmark, ordered by SHA-256 of mit-mini-v1 plus case ID, excluding previously used question text"
     sources, questions = {}, []
@@ -70,13 +83,17 @@ def freeze(args):
         sources[dataset] = {"revision": revision, "sha256": sha(path.read_bytes())}
         source_rows[dataset] = read_jsonl(path)
     prior_designs = []
-    if args.confirmation or args.layer_check:
+    if args.confirmation or args.layer_check or args.early_edit_check:
         prior_designs.append("mit-replication-design.json")
         selection = "Four per benchmark, ordered by SHA-256 of mit-confirmation-v1 plus case ID, excluding all previously used question text"
-    if args.layer_check:
+    if args.layer_check or args.early_edit_check:
         prior_designs.append("mit-confirmation-design.json")
         salt = "mit-layer-check-v1"
         selection = "Eight per benchmark, ordered by SHA-256 of mit-layer-check-v1 plus case ID, excluding all previously used question text"
+    if args.early_edit_check:
+        prior_designs.append("mit-layer-check-design.json")
+        salt = "mit-direction-check-v1"
+        selection = "Two per benchmark, ordered by SHA-256 of mit-direction-check-v1 plus case ID, excluding all previously used question text"
     for filename in prior_designs:
         prior = json.loads((Path("data") / filename).read_text())
         if sources != prior["sources"]:
@@ -141,7 +158,12 @@ def freeze(args):
             "sources": sources,
             "qwen_revision": QWEN_REVISION,
             "cases_sha256": sha(payload.encode()),
-            "settings": {**POLICY, "n_predict": CAPS[-1]}
+            "settings": {
+                **POLICY,
+                "n_predict": EARLY_EDIT_CHECK_CAP
+                if args.early_edit_check
+                else CAPS[-1],
+            }
             | ({"seed": list(CONFIRMATION_SEEDS)} if args.confirmation else {}),
             "cases": [
                 {key: row[key] for key in ("id", "index", "dataset")}
@@ -214,6 +236,8 @@ def run(args):
             f"Wrong model alias or context size: {props['model_alias']}, {slot_ctx}"
         )
     cap = LOOP_RESUME_CAP if args.loop_resume else 96 if args.smoke else CAPS[-1]
+    if args.early_edit_check:
+        cap = EARLY_EDIT_CHECK_CAP
     settings = {**POLICY, "seed": args.seed, "n_predict": cap}
     manifest = {
         "cases_sha256": sha(args.cases.read_bytes()),
@@ -224,6 +248,13 @@ def run(args):
         "gpu_layers": os.environ.get("STUDY_RUNTIME_GPU_LAYERS"),
         "settings": settings,
     }
+    if adapter_sha := os.environ.get("STUDY_RUNTIME_ADAPTER_SHA"):
+        with urlopen(args.url + "/lora-adapters", timeout=10) as response:
+            adapters = json.load(response)
+        if len(adapters) != 1 or adapters[0]["id"] != 0:
+            raise ValueError("Expected exactly one usable inference adapter")
+        settings["lora"] = [{"id": 0, "scale": 1.0}]
+        manifest["adapter_sha256"] = adapter_sha
     sidecar = args.output.with_suffix(".design.json")
     if sidecar.exists() and json.loads(sidecar.read_text()) != manifest:
         raise ValueError("Run settings changed")
@@ -265,6 +296,8 @@ def run(args):
                 result = stream_reply(stream, cap, label=f"{args.arm} {case['id']}")
         except HTTPError as error:
             raise RuntimeError(error.read().decode()) from error
+        if adapter_sha and result["sampler"].get("lora") != settings["lora"]:
+            raise ValueError("Server did not report the requested adapter")
         result.update(
             id=case["id"],
             dataset=case["dataset"],
@@ -548,12 +581,20 @@ def main():
     selection = freeze_cmd.add_mutually_exclusive_group()
     selection.add_argument("--confirmation", action="store_true")
     selection.add_argument("--layer-check", action="store_true")
+    selection.add_argument("--early-edit-check", action="store_true")
     run_cmd = commands.add_parser("run")
     for name in ("cases", "tokenizer", "output"):
         run_cmd.add_argument(f"--{name}", type=Path, required=True)
     for name in ("arm", "alias"):
         run_cmd.add_argument(
-            f"--{name}", choices=(*ARMS, *LAYER_ARMS, "manual-v2"), required=True
+            f"--{name}",
+            choices=(
+                *EARLY_EDIT_CHECK_ARMS,
+                *LAYER_ARMS,
+                *EARLY_EDIT_ARMS,
+                "manual-v2",
+            ),
+            required=True,
         )
     run_cmd.add_argument("--url", default="http://127.0.0.1:8099")
     run_cmd.add_argument("--artifact-sha", required=True)
@@ -563,6 +604,7 @@ def main():
     budget = run_cmd.add_mutually_exclusive_group()
     budget.add_argument("--smoke", action="store_true")
     budget.add_argument("--loop-resume", action="store_true")
+    budget.add_argument("--early-edit-check", action="store_true")
     score_cmd = commands.add_parser("summarize")
     for name in ("runs", "cases", "tokenizer", "output"):
         score_cmd.add_argument(f"--{name}", type=Path, required=True)

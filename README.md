@@ -8,6 +8,22 @@ it repeats, finishes, and solves a math problem.
 [Full research report (PDF)](docs/Qwen_Weight_Editing_MIT_Replication.pdf) ·
 [Editable report (Word)](docs/Qwen_Weight_Editing_MIT_Replication.docx)
 
+## Escaping a loop and finishing an answer
+
+An edit to layers 15 and 19, derived from activations across a repeated block,
+increased the number of separate replays that escaped the sustained pattern
+from **1/4 to 4/4**. Each response still ran out of tokens. The edit also lost
+a correct answer on the clean math check, so I ruled it out as a checkpoint
+change.
+
+I compared the edit’s direction, layer columns, and strength with the MIT
+patch. A hybrid using MIT’s directions and my columns cleared the same four
+loops and answered all four clean questions correctly. From scratch, the
+saved hybrid solved **1/4 fresh questions** at an 8,192-token limit. Both
+control checkpoints solved 0/4. The small sample leaves general accuracy open.
+[Experiment and reproducibility notes](docs/early-loop-edit.md) ·
+[Per-question results and checkpoint audit](data/early-loop-edit-results.json)
+
 ## A second manual edit from Qwen’s own loops
 
 I replayed exact loop prefixes from the original Qwen and patched 32 columns
