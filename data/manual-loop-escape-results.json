@@ -1,0 +1,213 @@
+{
+  "cases": [
+    {
+      "id": "gsm8k/test/1122",
+      "prefix_tokens": 6491,
+      "block_tokens": 74
+    },
+    {
+      "id": "gsm8k/test/540",
+      "prefix_tokens": 6746,
+      "block_tokens": 41
+    },
+    {
+      "id": "math500/test/number_theory/612.json",
+      "prefix_tokens": 5479,
+      "block_tokens": 100
+    },
+    {
+      "id": "math500/test/intermediate_algebra/776.json",
+      "prefix_tokens": 6353,
+      "block_tokens": 38
+    }
+  ],
+  "scores": {
+    "original": {
+      "gsm8k/test/1122": {
+        "initial_copy_tokens": 1024,
+        "same_loop_returned": true,
+        "longest_repeat_tokens": 962,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024
+      },
+      "gsm8k/test/540": {
+        "initial_copy_tokens": 1024,
+        "same_loop_returned": true,
+        "longest_repeat_tokens": 984,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024
+      },
+      "math500/test/intermediate_algebra/776.json": {
+        "initial_copy_tokens": 1024,
+        "same_loop_returned": true,
+        "longest_repeat_tokens": 988,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024
+      },
+      "math500/test/number_theory/612.json": {
+        "initial_copy_tokens": 1024,
+        "same_loop_returned": true,
+        "longest_repeat_tokens": 1000,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024
+      }
+    },
+    "manual-v2": {
+      "gsm8k/test/1122": {
+        "initial_copy_tokens": 1024,
+        "same_loop_returned": true,
+        "longest_repeat_tokens": 962,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024,
+        "same_tokens_as_original": true
+      },
+      "gsm8k/test/540": {
+        "initial_copy_tokens": 1024,
+        "same_loop_returned": true,
+        "longest_repeat_tokens": 984,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024,
+        "same_tokens_as_original": true
+      },
+      "math500/test/intermediate_algebra/776.json": {
+        "initial_copy_tokens": 1024,
+        "same_loop_returned": true,
+        "longest_repeat_tokens": 988,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024,
+        "same_tokens_as_original": true
+      },
+      "math500/test/number_theory/612.json": {
+        "initial_copy_tokens": 1024,
+        "same_loop_returned": true,
+        "longest_repeat_tokens": 1000,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024,
+        "same_tokens_as_original": true
+      }
+    },
+    "mit": {
+      "gsm8k/test/1122": {
+        "initial_copy_tokens": 24,
+        "same_loop_returned": false,
+        "longest_repeat_tokens": 0,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024,
+        "same_tokens_as_original": false
+      },
+      "gsm8k/test/540": {
+        "initial_copy_tokens": 36,
+        "same_loop_returned": false,
+        "longest_repeat_tokens": 0,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024,
+        "same_tokens_as_original": false
+      },
+      "math500/test/number_theory/612.json": {
+        "initial_copy_tokens": 0,
+        "same_loop_returned": false,
+        "longest_repeat_tokens": 100,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024,
+        "same_tokens_as_original": false
+      },
+      "math500/test/intermediate_algebra/776.json": {
+        "initial_copy_tokens": 35,
+        "same_loop_returned": true,
+        "longest_repeat_tokens": 152,
+        "left_thinking": false,
+        "finished": false,
+        "correct_boxed_answer": false,
+        "generated_tokens": 1024,
+        "same_tokens_as_original": false
+      }
+    }
+  },
+  "receipts": {
+    "original": {
+      "cases_sha256": "2abaa122f5c203adb0ae5b4ac2811aa5db33ce8524f5835852c79cdc81181f29",
+      "arm": "original",
+      "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+      "slot_context": 34816,
+      "jobs": 4,
+      "gpu_layers": "99",
+      "settings": {
+        "seed": 0,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 1.5,
+        "repeat_last_n": 34816,
+        "repeat_penalty": 1.0,
+        "min_p": 0.0,
+        "return_tokens": true,
+        "cache_prompt": false,
+        "n_predict": 1024
+      }
+    },
+    "manual-v2": {
+      "cases_sha256": "2abaa122f5c203adb0ae5b4ac2811aa5db33ce8524f5835852c79cdc81181f29",
+      "arm": "manual-v2",
+      "artifact_sha256": "f0c41182b44d789a3a26d9811ccd72360d341b1414b1b2b148d31bdf89105ab0",
+      "slot_context": 34816,
+      "jobs": 4,
+      "gpu_layers": "99",
+      "settings": {
+        "seed": 0,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 1.5,
+        "repeat_last_n": 34816,
+        "repeat_penalty": 1.0,
+        "min_p": 0.0,
+        "return_tokens": true,
+        "cache_prompt": false,
+        "n_predict": 1024
+      }
+    },
+    "mit": {
+      "cases_sha256": "2abaa122f5c203adb0ae5b4ac2811aa5db33ce8524f5835852c79cdc81181f29",
+      "arm": "mit",
+      "artifact_sha256": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+      "slot_context": 34816,
+      "jobs": 4,
+      "gpu_layers": "99",
+      "settings": {
+        "seed": 0,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 1.5,
+        "repeat_last_n": 34816,
+        "repeat_penalty": 1.0,
+        "min_p": 0.0,
+        "return_tokens": true,
+        "cache_prompt": false,
+        "n_predict": 1024
+      }
+    }
+  }
+}

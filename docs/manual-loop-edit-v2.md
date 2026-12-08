@@ -78,8 +78,7 @@ gate. The published patch lowered repeat scores on all four loops, but also
 lowered the comparison-token scores. It missed the gate too, even though it
 helped on free generation in the earlier experiments. This replay measures
 selective suppression of a recorded continuation and has limited value as a
-screen for all edits that might help generation. The manual candidate has a
-replay result only.
+screen for all edits that might help generation.
 
 [Replay scores](../data/manual-loop-edit-v2-results.json) ·
 [Selected recipe](../data/manual-loop-edit-v2-recipe.json) ·
@@ -95,4 +94,59 @@ gzip -dc data/manual-loop-edit-v2-contrast.npy.gz > "$run_dir/recorded-contrast.
 python edit.py apply --source "$study_dir/original" \
   --output "$run_dir/manual-v2-rebuilt" --recipe data/manual-loop-edit-v2-recipe.json \
   --contrast "$run_dir/recorded-contrast.npy"
+```
+
+## Can the checkpoints escape an established loop?
+
+I returned to the four held-out loops and cut each trace immediately after
+four exact copies of its repeated block. All three checkpoints received the
+same saved token IDs, including the original question and reasoning. I reset
+the sampling seed to 0 and allowed 1,024 new tokens. The original checkpoint
+serves as the control for how often a loop breaks after restarting sampling.
+
+I recorded the number of initial tokens that still matched the original
+loop, whether the same block returned for four consecutive copies, and the
+longest exact repetition in the new tokens. I also checked whether Qwen left
+its thinking section, gave a correct boxed answer, or stopped naturally.
+A single token change can interrupt the exact match while the model keeps
+repeating the same reasoning in slightly different words.
+
+| Checkpoint | Initial tokens copied before a change | Same sustained loop appeared | Finished |
+| --- | ---: | ---: | ---: |
+| Original weights | 1,024 in each case | 4/4 | 0/4 |
+| Manual layer 23 | 1,024 in each case | 4/4 | 0/4 |
+| Published MIT patch | 0 to 36 | 1/4 | 0/4 |
+
+The manual edit and the original produced identical token sequences on all
+four cases. The MIT patch broke the exact pattern after 24, 36, 0, and 35
+tokens in case order. It returned to the same loop on one problem and formed
+a different exact repeat on another. In the inspected text, it reconsidered
+parts of the problem but often circled back to earlier ideas. All twelve
+continuations reached the 1,024-token limit inside the thinking section.
+This shows a difference in escaping the exact pattern on four selected
+prefixes. Finishing an answer from inside a loop remains open.
+
+[Continuation scores](../data/manual-loop-escape-results.json) ·
+[Frozen design and checkpoint hashes](../data/manual-loop-escape-design.json)
+
+Re-run from the saved archives with llama.cpp b12756 and the verified F16 GGUF
+checkpoints. `manual_gguf` is the F16 conversion of the manual checkpoint. Its
+GGUF differs from the original only in `blk.23.ffn_down.weight`.
+
+```bash
+run_dir="$study_dir/runs/manual-loop-escape"
+manual_sha="$(sha256sum "$manual_gguf" | cut -d' ' -f1)"
+python resume_loops.py freeze --runs "$study_dir/runs" \
+  --tokenizer "$study_dir/original" --cases "$run_dir/cases.json" \
+  --design "$run_dir/design.json" --manual-sha "$manual_sha"
+cmp "$run_dir/design.json" data/manual-loop-escape-design.json
+export STUDY_PROTOCOL=mit-long STUDY_JOBS=4 GPU_LAYERS=99
+for arm in original manual-v2 mit; do
+  model="$study_dir/$arm-f16.gguf"
+  if [[ "$arm" == manual-v2 ]]; then model="$manual_gguf"; fi
+  ./run_arm.sh "$arm" "$model" "$study_dir/original" \
+    "$run_dir/cases.json" "$run_dir/$arm.jsonl" --loop-resume
+done
+python resume_loops.py summarize --cases "$run_dir/cases.json" \
+  --design "$run_dir/design.json" --output "$run_dir/summary.json"
 ```

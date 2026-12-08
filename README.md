@@ -14,6 +14,12 @@ I replayed exact loop prefixes from the original Qwen and patched 32 columns
 in one layer. The edited weights barely changed the model’s repeat scores on
 held-out prefixes. [Manual replay and checkpoint audit](docs/manual-loop-edit-v2.md)
 
+I then gave the original model, the manual edit, and MIT’s edit four saved
+prefixes where Qwen was already looping. The original and the manual edit
+continued the same loops token for token. MIT’s edit broke the exact pattern
+within 36 tokens on each case. All 12 responses reached the 1,024-token limit.
+[Loop continuation results](docs/manual-loop-edit-v2.md#can-the-checkpoints-escape-an-established-loop)
+
 ## The full patch held up better on fresh questions
 
 On 16 fresh math questions, the full MIT patch got every answer right that

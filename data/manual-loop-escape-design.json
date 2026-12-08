@@ -1,0 +1,44 @@
+{
+  "prefixes_sha256": "2abaa122f5c203adb0ae5b4ac2811aa5db33ce8524f5835852c79cdc81181f29",
+  "arm_sha256": {
+    "original": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+    "manual-v2": "f0c41182b44d789a3a26d9811ccd72360d341b1414b1b2b148d31bdf89105ab0",
+    "mit": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0"
+  },
+  "settings": {
+    "seed": 0,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5,
+    "repeat_last_n": 34816,
+    "repeat_penalty": 1.0,
+    "min_p": 0.0,
+    "return_tokens": true,
+    "cache_prompt": false,
+    "n_predict": 1024
+  },
+  "copied_blocks_in_prefix": 4,
+  "frozen_cases": [
+    {
+      "id": "gsm8k/test/1122",
+      "prefix_tokens": 6491,
+      "block_tokens": 74
+    },
+    {
+      "id": "gsm8k/test/540",
+      "prefix_tokens": 6746,
+      "block_tokens": 41
+    },
+    {
+      "id": "math500/test/number_theory/612.json",
+      "prefix_tokens": 5479,
+      "block_tokens": 100
+    },
+    {
+      "id": "math500/test/intermediate_algebra/776.json",
+      "prefix_tokens": 6353,
+      "block_tokens": 38
+    }
+  ]
+}

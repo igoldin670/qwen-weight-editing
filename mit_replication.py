@@ -17,6 +17,7 @@ from study import normalized, post, read_jsonl, repeat_block
 ARMS = ("original", "mit")
 LAYER_ARMS = ("mit-layer15", "mit-layer19")
 LAYER_CHECK_ARMS = ("mit", "mit-layer19")
+LOOP_RESUME_CAP = 1024
 CAPS = (2048, 32768)
 SLOT_CONTEXT = 34816
 SEED = 0
@@ -212,7 +213,7 @@ def run(args):
         raise ValueError(
             f"Wrong model alias or context size: {props['model_alias']}, {slot_ctx}"
         )
-    cap = 96 if args.smoke else CAPS[-1]
+    cap = LOOP_RESUME_CAP if args.loop_resume else 96 if args.smoke else CAPS[-1]
     settings = {**POLICY, "seed": args.seed, "n_predict": cap}
     manifest = {
         "cases_sha256": sha(args.cases.read_bytes()),
@@ -233,18 +234,26 @@ def run(args):
     done = {row["id"] for row in old}
     if len(done) != len(old) or not done <= {row["id"] for row in cases}:
         raise ValueError("Duplicate or unexpected case IDs in the run")
-    tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
+    tokenizer = (
+        None
+        if args.loop_resume
+        else AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
+    )
 
     def complete(case):
-        prompt = thinking_prompt(tokenizer, case)
-        if not prompt.endswith("<think>\n"):
-            raise ValueError("Thinking-mode prompt was not enabled")
-        encoded = post(
-            args.url + "/tokenize",
-            {"content": prompt, "add_special": True, "parse_special": True},
-        )["tokens"]
-        if len(encoded) + CAPS[-1] > slot_ctx:
-            raise ValueError("Prompt plus full answer budget exceeds the slot context")
+        if args.loop_resume:
+            encoded = case["prefix_ids"]
+            prompt = json.dumps(encoded)
+        else:
+            prompt = thinking_prompt(tokenizer, case)
+            if not prompt.endswith("<think>\n"):
+                raise ValueError("Thinking-mode prompt was not enabled")
+            encoded = post(
+                args.url + "/tokenize",
+                {"content": prompt, "add_special": True, "parse_special": True},
+            )["tokens"]
+        if len(encoded) + (cap if args.loop_resume else CAPS[-1]) > slot_ctx:
+            raise ValueError("Prompt plus answer budget exceeds the slot context")
         payload = dict(settings, prompt=encoded, stream=True)
         request = Request(
             args.url + "/completion",
@@ -317,7 +326,7 @@ def grade(gold, prediction):
     return bool(expected and actual and verify(expected, actual, timeout_seconds=5))
 
 
-def check_sampler(row, seed=SEED):
+def check_sampler(row, seed=SEED, *, cap=CAPS[-1]):
     recorded = row["sampler"]
     if recorded["seed"] != seed or row["seed"] != seed:
         raise ValueError(f"Wrong sampling seed for {row['id']}")
@@ -332,14 +341,11 @@ def check_sampler(row, seed=SEED):
     ):
         if not isclose(recorded[key], POLICY[key], rel_tol=1e-6, abs_tol=1e-7):
             raise ValueError(f"Server changed {key} for {row['id']}")
-    if (
-        recorded["n_predict"] != CAPS[-1]
-        or row["prompt_tokens"] + CAPS[-1] > SLOT_CONTEXT
-    ):
+    if recorded["n_predict"] != cap or row["prompt_tokens"] + cap > SLOT_CONTEXT:
         raise ValueError(f"Server changed the answer budget or context for {row['id']}")
-    if row["stop"] not in {"eos", "limit"} or not 0 < row["n_tokens"] <= CAPS[-1]:
+    if row["stop"] not in {"eos", "limit"} or not 0 < row["n_tokens"] <= cap:
         raise ValueError(f"Unexpected stop record for {row['id']}")
-    if row["stop"] == "limit" and row["n_tokens"] != CAPS[-1]:
+    if row["stop"] == "limit" and row["n_tokens"] != cap:
         raise ValueError(f"Early token limit for {row['id']}")
 
 
@@ -546,13 +552,17 @@ def main():
     for name in ("cases", "tokenizer", "output"):
         run_cmd.add_argument(f"--{name}", type=Path, required=True)
     for name in ("arm", "alias"):
-        run_cmd.add_argument(f"--{name}", choices=(*ARMS, *LAYER_ARMS), required=True)
+        run_cmd.add_argument(
+            f"--{name}", choices=(*ARMS, *LAYER_ARMS, "manual-v2"), required=True
+        )
     run_cmd.add_argument("--url", default="http://127.0.0.1:8099")
     run_cmd.add_argument("--artifact-sha", required=True)
     run_cmd.add_argument("--jobs", type=int, default=1)
     run_cmd.add_argument("--limit", type=int)
     run_cmd.add_argument("--seed", type=int, default=SEED)
-    run_cmd.add_argument("--smoke", action="store_true")
+    budget = run_cmd.add_mutually_exclusive_group()
+    budget.add_argument("--smoke", action="store_true")
+    budget.add_argument("--loop-resume", action="store_true")
     score_cmd = commands.add_parser("summarize")
     for name in ("runs", "cases", "tokenizer", "output"):
         score_cmd.add_argument(f"--{name}", type=Path, required=True)

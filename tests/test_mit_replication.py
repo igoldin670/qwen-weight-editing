@@ -112,6 +112,7 @@ class MITReplicationTests(unittest.TestCase):
                 tokenizer=tmp,
                 limit=1,
                 smoke=True,
+                loop_resume=False,
                 seed=42,
             )
             props = json.dumps(
