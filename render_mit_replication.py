@@ -69,7 +69,7 @@ def paired_example(pairs):
     )
 
 
-def paper(summary, confirmation=None, layer_results=None):
+def paper(summary, confirmation=None, layer_results=None, hybrid_results=None):
     from docx import Document
     from docx.shared import Inches, Pt, RGBColor
 
@@ -195,6 +195,8 @@ def paper(summary, confirmation=None, layer_results=None):
         add_confirmation(doc, confirmation)
     if layer_results:
         add_layer_results(doc, *layer_results)
+    if hybrid_results:
+        add_hybrid_confirmation(doc, hybrid_results)
     doc.save("docs/Qwen_Weight_Editing_MIT_Replication.docx")
 
 
@@ -330,6 +332,107 @@ def add_layer_results(doc, ablation, fresh):
     )
 
 
+def add_hybrid_confirmation(doc, results):
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.opc.constants import RELATIONSHIP_TYPE
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Pt, RGBColor
+
+    labels = {
+        "original": "Original Qwen",
+        "mit": "MIT patch",
+        "mit-direction-merged": "Hybrid",
+    }
+    seeds = results["by_seed"]
+    counts = {cap: results["counts"][cap]["all"] for cap in ("8192", "32768")}
+    if (
+        set(seeds) != {"0", "42"}
+        or any(len(run["pairs"]) != 8 for run in seeds.values())
+        or any(
+            set(rows) != set(labels) or any(row["n"] != 16 for row in rows.values())
+            for rows in counts.values()
+        )
+    ):
+        raise ValueError("Expected 48 matched generations for the hybrid benchmark")
+
+    doc.add_heading(
+        "Final hybrid benchmark", 1
+    ).paragraph_format.page_break_before = True
+    doc.add_paragraph(
+        "I combined MIT’s edit directions with columns I selected from Qwen’s activations. "
+        "I compared this saved hybrid with original Qwen and the published MIT patch on four "
+        "fresh GSM8K and four fresh MATH-500 questions. Each checkpoint received the same "
+        "prompts, sampler, and 32,768-token limit at seeds 0 and 42."
+    )
+    table = doc.add_table(rows=1, cols=5)
+    table.style = "Light Shading Accent 1"
+    headings = (
+        "Checkpoint",
+        "Correct, 8,192",
+        "Correct, 32,768",
+        "Natural stops",
+        "Sustained loops",
+    )
+    for cell, heading in zip(table.rows[0].cells, headings, strict=True):
+        cell.text = heading
+    for arm, label in labels.items():
+        short = counts["8192"][arm]
+        full = counts["32768"][arm]
+        values = (
+            label,
+            f"{short['correct']}/{short['n']}",
+            *(
+                f"{full[key]}/{full['n']}"
+                for key in ("correct", "natural_end", "sustained_loops")
+            ),
+        )
+        for cell, value in zip(table.add_row().cells, values, strict=True):
+            cell.text = value
+    for row in table.rows:
+        for cell in row.cells[1:]:
+            cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    caption = doc.add_paragraph(
+        "The 8,192-token scores use the start of the same responses. Natural stops and "
+        "sustained loops use the full response. A sustained loop here is an uninterrupted "
+        "exact repetition spanning at least 512 tokens."
+    )
+    caption.paragraph_format.space_before = Pt(7)
+
+    doc.add_heading("Accuracy by seed", 2)
+    scores = {
+        arm: [
+            seeds[seed]["counts"]["32768"]["all"][arm]["correct"]
+            for seed in ("0", "42")
+        ]
+        for arm in labels
+    }
+    hybrid_zero, hybrid_42 = scores["mit-direction-merged"]
+    mit_zero, mit_42 = scores["mit"]
+    doc.add_paragraph(
+        f"The hybrid got {hybrid_zero}/8 correct at seed 0 and {hybrid_42}/8 at seed 42. "
+        f"MIT’s patch scored {mit_zero}/8 and {mit_42}/8, respectively. MIT’s patch finished "
+        "naturally more often and had fewer sustained loops on this sample. The 16 attempts per "
+        "checkpoint cover eight distinct questions, so the results leave broader performance open."
+    )
+
+    paragraph = doc.add_paragraph()
+    run = paragraph.add_run("Per-question scores and run receipts")
+    run.font.color.rgb = RGBColor.from_string("245FAD")
+    run.underline = True
+    url = (
+        "https://github.com/igoldin670/qwen-weight-editing/blob/main/"
+        "data/hybrid-confirmation-results.json"
+    )
+    relationship = paragraph.part.relate_to(
+        url, RELATIONSHIP_TYPE.HYPERLINK, is_external=True
+    )
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), relationship)
+    link.append(run._r)
+    paragraph._p.append(link)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("summary", type=Path)
@@ -337,6 +440,7 @@ def main():
     parser.add_argument(
         "--layer-results", type=Path, nargs=2, metavar=("ABLATION", "FRESH")
     )
+    parser.add_argument("--hybrid-results", type=Path)
     args = parser.parse_args()
     summary = json.loads(args.summary.read_text())
     if len(summary["pairs"]) != 16 or any(
@@ -374,7 +478,10 @@ def main():
     layer_results = None
     if args.layer_results:
         layer_results = [json.loads(path.read_text()) for path in args.layer_results]
-    paper(summary, confirmation, layer_results)
+    hybrid_results = (
+        json.loads(args.hybrid_results.read_text()) if args.hybrid_results else None
+    )
+    paper(summary, confirmation, layer_results, hybrid_results)
 
 
 if __name__ == "__main__":

@@ -54,7 +54,7 @@ Use the [pinned Qwen checkpoint](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2
 
 - [Study and findings](docs/study.md) covers MIT’s experiment, the local comparisons, and what I learned from the failed edits.
 - [Long-budget protocol](docs/mit-replication.md) and [loop-edit protocol](docs/early-loop-edit.md) contain the commands, settings, and evidence for each run.
-- Earlier replication report. [PDF](docs/Qwen_Weight_Editing_MIT_Replication.pdf) · [Word](docs/Qwen_Weight_Editing_MIT_Replication.docx)
+- Replication report with the final hybrid benchmark. [PDF](docs/Qwen_Weight_Editing_MIT_Replication.pdf) · [Word](docs/Qwen_Weight_Editing_MIT_Replication.docx)
 - Original short-run report. [PDF](docs/Qwen_Weight_Editing_Study.pdf) · [Word](docs/Qwen_Weight_Editing_Study.docx)
 
 Based on Experiment 8 of Takehi, Teoh, Zhang, and Khattab’s 2026 MIT CSAIL study. [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)

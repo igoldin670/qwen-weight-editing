@@ -116,4 +116,4 @@ The original short evaluation used CPU llama.cpp. Native Strata 0.2.28 rejected 
 - Takehi et al., [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/), 2026.
 - Yang et al., [Steering Out of the Loop](https://arxiv.org/abs/2611.38097), 2026.
 - Cobbe et al., [Training Verifiers to Solve Math Word Problems](https://arxiv.org/abs/2110.14168), 2021. [GSM8K license](../data/GSM8K-LICENSE.txt)
-- [Earlier local replication report (PDF)](Qwen_Weight_Editing_MIT_Replication.pdf) · [Original short-run report (PDF)](Qwen_Weight_Editing_Study.pdf)
+- [Local replication report and final hybrid benchmark (PDF)](Qwen_Weight_Editing_MIT_Replication.pdf) · [Original short-run report (PDF)](Qwen_Weight_Editing_Study.pdf)
