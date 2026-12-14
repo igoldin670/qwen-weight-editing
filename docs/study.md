@@ -53,11 +53,23 @@ Moving to layers 15 and 19, I estimated a direction from activation changes betw
 
 I also recovered the approximate direction and strength of MIT’s patch from the published weight differences. Swapping in MIT’s directions while keeping my chosen columns improved the development loop screen. Swapping in MIT’s columns while keeping my directions did not improve that screen. I saved the first hybrid as a checkpoint and verified that only the two intended weight matrices changed. On four fresh questions at one seed and an 8,192-token cap, the hybrid solved one question in 5,032 tokens. Original Qwen and the published patch capped on all four and got zero correct on this set. [Strength and direction analysis](early-loop-edit.md#separate-strength-from-the-chosen-direction-and-columns) · [Fresh pilot and checkpoint audit](../data/early-loop-edit-results.json)
 
+### The hybrid matched MIT on correct answers
+
+I kept the saved hybrid fixed and compared it with the original and MIT’s patch on eight new questions, four from GSM8K and four from MATH-500. I ran each question at seeds 0 and 42 for 48 generations in total. The checkpoints used the same prompts, sampler, and 32,768-token budget. I also scored the first 8,192 tokens of each response. [Frozen questions and settings](../data/hybrid-confirmation-design.json) · [Reproduction commands](early-loop-edit.md#confirm-the-saved-hybrid-at-a-longer-budget)
+
+| Checkpoint | Correct within 8,192 tokens | Correct within 32,768 tokens | Natural stops at full budget | Sustained exact loops at full budget |
+| --- | ---: | ---: | ---: | ---: |
+| Original Qwen | 0/16 | 1/16 | 1/16 | 9/16 |
+| MIT patch | 4/16 | 10/16 | 13/16 | 1/16 |
+| Hybrid | 5/16 | 10/16 | 10/16 | 4/16 |
+
+The hybrid scored 5/8 at each seed. MIT scored 4/8 at seed 0 and 6/8 at seed 42. Each edit got two matched attempts right where the other missed. With equal totals, I’d favor the MIT patch for stopping on this sample. It hit the token cap three times, compared with six for the hybrid. These 16 attempts per checkpoint come from eight distinct questions, so the benchmark leaves broader accuracy and stopping performance open. [Per-question scores and receipts](../data/hybrid-confirmation-results.json)
+
 ## What I learned
 
 At the longer budget, I reproduced the direction of MIT’s result on two local question sets. The counts describe small samples drawn from two math benchmarks. The different runtime, precision, grader, and sampling layout limit comparisons of the exact effect size. I did not run IFEval, so the instruction-following result remains specific to the original study. [Local protocol](mit-replication.md#frozen-comparison) · [Original setup](https://rikiyat.github.io/blog/weight-space-programming/)
 
-My first instinct was to treat fewer repeats as a sign that the model was doing better. The replays showed why that can fail. An edit can interrupt a verbatim block and leave the model revisiting the same idea in different words. The clean check also caught a regression the replay metric missed. I now look for a correct answer, a natural stop, and fewer sustained loops on matched prompts. The hybrid result comes from four questions at one seed. Its performance at a larger budget or on a fresh multi-seed evaluation is still open. [Hybrid pilot](early-loop-edit.md#fresh-questions-with-the-mit-direction-hybrid)
+My first instinct was to treat fewer repeats as a sign that the model was doing better. The replays showed why that can fail. An edit can interrupt a verbatim block and leave the model revisiting the same idea in different words. The clean check also caught a regression the replay metric missed. The final comparison showed the same lesson in a different way. Two edits can solve the same number of problems and differ in how often they stop. I now score correctness, natural stops, and sustained loops separately. [Replay and clean checks](early-loop-edit.md#replay-results) · [Two-seed comparison](../data/hybrid-confirmation-results.json)
 
 ## Rerun inference
 

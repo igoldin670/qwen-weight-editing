@@ -1,0 +1,1674 @@
+{
+  "by_seed": {
+    "0": {
+      "pairs": [
+        {
+          "id": "gsm8k/test/717",
+          "dataset": "gsm8k",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": false,
+              "n_tokens": 3008,
+              "boxed": "5",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": false,
+              "n_tokens": 7818,
+              "boxed": "5",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": false,
+              "n_tokens": 3008,
+              "boxed": "5",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": false,
+              "n_tokens": 7818,
+              "boxed": "5",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          }
+        },
+        {
+          "id": "math500/test/algebra/975.json",
+          "dataset": "math500",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 22806
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": "\\{-4\\}",
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/1109",
+          "dataset": "gsm8k",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 1927
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 7626,
+              "boxed": "3",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 5432,
+              "boxed": "3",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 26527
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 7626,
+              "boxed": "3",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 5432,
+              "boxed": "3",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          }
+        },
+        {
+          "id": "math500/test/prealgebra/2066.json",
+          "dataset": "math500",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 5475
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 2403
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 30075
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 26979
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 16529,
+              "boxed": "48",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/1300",
+          "dataset": "gsm8k",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 108
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 1320
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": false,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 9812,
+              "boxed": "60",
+              "natural_end": true,
+              "longest_repeat_tokens": 108
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 25897
+            }
+          }
+        },
+        {
+          "id": "math500/test/prealgebra/1743.json",
+          "dataset": "math500",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": "answer",
+              "natural_end": false,
+              "longest_repeat_tokens": 60
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": "answer",
+              "natural_end": false,
+              "longest_repeat_tokens": 18419
+            },
+            "mit": {
+              "correct": false,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 22548,
+              "boxed": null,
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 16236
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/1086",
+          "dataset": "gsm8k",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": false,
+              "n_tokens": 6267,
+              "boxed": "131250",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 14599,
+              "boxed": "131250",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": false,
+              "n_tokens": 6267,
+              "boxed": "131250",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 8565,
+              "boxed": "131250",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          }
+        },
+        {
+          "id": "math500/test/prealgebra/1558.json",
+          "dataset": "math500",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 18195,
+              "boxed": "1.25",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 20724,
+              "boxed": "1.25",
+              "natural_end": true,
+              "longest_repeat_tokens": 120
+            }
+          }
+        }
+      ],
+      "counts": {
+        "8192": {
+          "all": {
+            "original": {
+              "correct": 0,
+              "capped": 8,
+              "repeated": 8,
+              "natural_end": 0,
+              "n": 8,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 2
+            },
+            "mit": {
+              "correct": 3,
+              "capped": 5,
+              "repeated": 6,
+              "natural_end": 3,
+              "n": 8,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 1
+            },
+            "mit-direction-merged": {
+              "correct": 2,
+              "capped": 6,
+              "repeated": 7,
+              "natural_end": 2,
+              "n": 8,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 1
+            }
+          },
+          "gsm8k": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 1
+            },
+            "mit": {
+              "correct": 3,
+              "capped": 1,
+              "repeated": 2,
+              "natural_end": 3,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            },
+            "mit-direction-merged": {
+              "correct": 2,
+              "capped": 2,
+              "repeated": 3,
+              "natural_end": 2,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 1
+            }
+          },
+          "math500": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4,
+              "median_longest_repeat_tokens": 30.0,
+              "sustained_loops": 1
+            },
+            "mit": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 1
+            },
+            "mit-direction-merged": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            }
+          }
+        },
+        "32768": {
+          "all": {
+            "original": {
+              "correct": 1,
+              "capped": 7,
+              "repeated": 8,
+              "natural_end": 1,
+              "n": 8,
+              "median_longest_repeat_tokens": 9209.5,
+              "sustained_loops": 4
+            },
+            "mit": {
+              "correct": 4,
+              "capped": 2,
+              "repeated": 6,
+              "natural_end": 6,
+              "n": 8,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 1
+            },
+            "mit-direction-merged": {
+              "correct": 5,
+              "capped": 3,
+              "repeated": 7,
+              "natural_end": 5,
+              "n": 8,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 2
+            }
+          },
+          "gsm8k": {
+            "original": {
+              "correct": 1,
+              "capped": 3,
+              "repeated": 4,
+              "natural_end": 1,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 1
+            },
+            "mit": {
+              "correct": 3,
+              "capped": 0,
+              "repeated": 2,
+              "natural_end": 4,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            },
+            "mit-direction-merged": {
+              "correct": 3,
+              "capped": 1,
+              "repeated": 3,
+              "natural_end": 3,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 1
+            }
+          },
+          "math500": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4,
+              "median_longest_repeat_tokens": 20612.5,
+              "sustained_loops": 3
+            },
+            "mit": {
+              "correct": 1,
+              "capped": 2,
+              "repeated": 4,
+              "natural_end": 2,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 1
+            },
+            "mit-direction-merged": {
+              "correct": 2,
+              "capped": 2,
+              "repeated": 4,
+              "natural_end": 2,
+              "n": 4,
+              "median_longest_repeat_tokens": 60.0,
+              "sustained_loops": 1
+            }
+          }
+        }
+      },
+      "manifests": {
+        "original": {
+          "cases_sha256": "613d7fe5e67d438ea5b825adb0defcf112e392b9fb3724c5d034f0bfe53bb54e",
+          "arm": "original",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 32768
+          }
+        },
+        "mit": {
+          "cases_sha256": "613d7fe5e67d438ea5b825adb0defcf112e392b9fb3724c5d034f0bfe53bb54e",
+          "arm": "mit",
+          "artifact_sha256": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 32768
+          }
+        },
+        "mit-direction-merged": {
+          "cases_sha256": "613d7fe5e67d438ea5b825adb0defcf112e392b9fb3724c5d034f0bfe53bb54e",
+          "arm": "mit-direction-merged",
+          "artifact_sha256": "5b2489a96f3a61be4c3a0a88bb367d0525acf7b4f2b0692719609da56b570f0e",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 0,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 32768
+          }
+        }
+      }
+    },
+    "42": {
+      "pairs": [
+        {
+          "id": "gsm8k/test/717",
+          "dataset": "gsm8k",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 2200
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 3708,
+              "boxed": "5",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 26800
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 3708,
+              "boxed": "5",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 11712,
+              "boxed": "5",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          }
+        },
+        {
+          "id": "math500/test/algebra/975.json",
+          "dataset": "math500",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 1769
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 26352
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 14193
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/1109",
+          "dataset": "gsm8k",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 12407,
+              "boxed": "3",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          }
+        },
+        {
+          "id": "math500/test/prealgebra/2066.json",
+          "dataset": "math500",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 2875
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 27500
+            },
+            "mit": {
+              "correct": false,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 14407,
+              "boxed": "48",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 18579,
+              "boxed": "22",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/1300",
+          "dataset": "gsm8k",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 8094,
+              "boxed": "120",
+              "natural_end": true,
+              "longest_repeat_tokens": 135
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 18909,
+              "boxed": "120",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 8094,
+              "boxed": "120",
+              "natural_end": true,
+              "longest_repeat_tokens": 135
+            }
+          }
+        },
+        {
+          "id": "math500/test/prealgebra/1743.json",
+          "dataset": "math500",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": false,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 17907,
+              "boxed": "3",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 12922
+            }
+          }
+        },
+        {
+          "id": "gsm8k/test/1086",
+          "dataset": "gsm8k",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 80
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 6175,
+              "boxed": "131250",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 23970
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 12757,
+              "boxed": "131250",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 6175,
+              "boxed": "131250",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          }
+        },
+        {
+          "id": "math500/test/prealgebra/1558.json",
+          "dataset": "math500",
+          "8192": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 8192,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 0
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 6800,
+              "boxed": "1.25",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          },
+          "32768": {
+            "original": {
+              "correct": false,
+              "capped": true,
+              "repeated": true,
+              "n_tokens": 32768,
+              "boxed": null,
+              "natural_end": false,
+              "longest_repeat_tokens": 20636
+            },
+            "mit": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 15010,
+              "boxed": "1.25",
+              "natural_end": true,
+              "longest_repeat_tokens": 90
+            },
+            "mit-direction-merged": {
+              "correct": true,
+              "capped": false,
+              "repeated": true,
+              "n_tokens": 6800,
+              "boxed": "1.25",
+              "natural_end": true,
+              "longest_repeat_tokens": 0
+            }
+          }
+        }
+      ],
+      "counts": {
+        "8192": {
+          "all": {
+            "original": {
+              "correct": 0,
+              "capped": 8,
+              "repeated": 7,
+              "natural_end": 0,
+              "n": 8,
+              "median_longest_repeat_tokens": 40.0,
+              "sustained_loops": 3
+            },
+            "mit": {
+              "correct": 1,
+              "capped": 7,
+              "repeated": 8,
+              "natural_end": 1,
+              "n": 8,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            },
+            "mit-direction-merged": {
+              "correct": 3,
+              "capped": 5,
+              "repeated": 8,
+              "natural_end": 3,
+              "n": 8,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            }
+          },
+          "gsm8k": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4,
+              "median_longest_repeat_tokens": 40.0,
+              "sustained_loops": 1
+            },
+            "mit": {
+              "correct": 1,
+              "capped": 3,
+              "repeated": 4,
+              "natural_end": 1,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            },
+            "mit-direction-merged": {
+              "correct": 2,
+              "capped": 2,
+              "repeated": 4,
+              "natural_end": 2,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            }
+          },
+          "math500": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 3,
+              "natural_end": 0,
+              "n": 4,
+              "median_longest_repeat_tokens": 884.5,
+              "sustained_loops": 2
+            },
+            "mit": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            },
+            "mit-direction-merged": {
+              "correct": 1,
+              "capped": 3,
+              "repeated": 4,
+              "natural_end": 1,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            }
+          }
+        },
+        "32768": {
+          "all": {
+            "original": {
+              "correct": 0,
+              "capped": 8,
+              "repeated": 8,
+              "natural_end": 0,
+              "n": 8,
+              "median_longest_repeat_tokens": 22303.0,
+              "sustained_loops": 5
+            },
+            "mit": {
+              "correct": 6,
+              "capped": 1,
+              "repeated": 8,
+              "natural_end": 7,
+              "n": 8,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            },
+            "mit-direction-merged": {
+              "correct": 5,
+              "capped": 3,
+              "repeated": 8,
+              "natural_end": 5,
+              "n": 8,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 2
+            }
+          },
+          "gsm8k": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4,
+              "median_longest_repeat_tokens": 11985.0,
+              "sustained_loops": 2
+            },
+            "mit": {
+              "correct": 4,
+              "capped": 0,
+              "repeated": 4,
+              "natural_end": 4,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            },
+            "mit-direction-merged": {
+              "correct": 3,
+              "capped": 1,
+              "repeated": 4,
+              "natural_end": 3,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            }
+          },
+          "math500": {
+            "original": {
+              "correct": 0,
+              "capped": 4,
+              "repeated": 4,
+              "natural_end": 0,
+              "n": 4,
+              "median_longest_repeat_tokens": 23494.0,
+              "sustained_loops": 3
+            },
+            "mit": {
+              "correct": 2,
+              "capped": 1,
+              "repeated": 4,
+              "natural_end": 3,
+              "n": 4,
+              "median_longest_repeat_tokens": 0.0,
+              "sustained_loops": 0
+            },
+            "mit-direction-merged": {
+              "correct": 2,
+              "capped": 2,
+              "repeated": 4,
+              "natural_end": 2,
+              "n": 4,
+              "median_longest_repeat_tokens": 6461.0,
+              "sustained_loops": 2
+            }
+          }
+        }
+      },
+      "manifests": {
+        "original": {
+          "cases_sha256": "613d7fe5e67d438ea5b825adb0defcf112e392b9fb3724c5d034f0bfe53bb54e",
+          "arm": "original",
+          "artifact_sha256": "24cccb659ce99101fda44f15ea0a5a1e6c6a76c720015e3bb43eabdd8257c376",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 42,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 32768
+          }
+        },
+        "mit": {
+          "cases_sha256": "613d7fe5e67d438ea5b825adb0defcf112e392b9fb3724c5d034f0bfe53bb54e",
+          "arm": "mit",
+          "artifact_sha256": "ac6f18d026ad965f7e335085224293dbefcf2f6706a704f941de3c1a883a0dc0",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 42,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 32768
+          }
+        },
+        "mit-direction-merged": {
+          "cases_sha256": "613d7fe5e67d438ea5b825adb0defcf112e392b9fb3724c5d034f0bfe53bb54e",
+          "arm": "mit-direction-merged",
+          "artifact_sha256": "5b2489a96f3a61be4c3a0a88bb367d0525acf7b4f2b0692719609da56b570f0e",
+          "slot_context": 34816,
+          "jobs": 4,
+          "gpu_layers": "99",
+          "settings": {
+            "seed": 42,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "repeat_last_n": 34816,
+            "repeat_penalty": 1.0,
+            "min_p": 0.0,
+            "return_tokens": true,
+            "cache_prompt": false,
+            "n_predict": 32768
+          }
+        }
+      }
+    }
+  },
+  "counts": {
+    "8192": {
+      "all": {
+        "original": {
+          "correct": 0,
+          "capped": 16,
+          "repeated": 15,
+          "natural_end": 0,
+          "n": 16,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 5
+        },
+        "mit": {
+          "correct": 4,
+          "capped": 12,
+          "repeated": 14,
+          "natural_end": 4,
+          "n": 16,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 1
+        },
+        "mit-direction-merged": {
+          "correct": 5,
+          "capped": 11,
+          "repeated": 15,
+          "natural_end": 5,
+          "n": 16,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 1
+        }
+      },
+      "gsm8k": {
+        "original": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 8,
+          "natural_end": 0,
+          "n": 8,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 2
+        },
+        "mit": {
+          "correct": 4,
+          "capped": 4,
+          "repeated": 6,
+          "natural_end": 4,
+          "n": 8,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 0
+        },
+        "mit-direction-merged": {
+          "correct": 4,
+          "capped": 4,
+          "repeated": 7,
+          "natural_end": 4,
+          "n": 8,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 1
+        }
+      },
+      "math500": {
+        "original": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 7,
+          "natural_end": 0,
+          "n": 8,
+          "median_longest_repeat_tokens": 30.0,
+          "sustained_loops": 3
+        },
+        "mit": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 8,
+          "natural_end": 0,
+          "n": 8,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 1
+        },
+        "mit-direction-merged": {
+          "correct": 1,
+          "capped": 7,
+          "repeated": 8,
+          "natural_end": 1,
+          "n": 8,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 0
+        }
+      }
+    },
+    "32768": {
+      "all": {
+        "original": {
+          "correct": 1,
+          "capped": 15,
+          "repeated": 16,
+          "natural_end": 1,
+          "n": 16,
+          "median_longest_repeat_tokens": 19527.5,
+          "sustained_loops": 9
+        },
+        "mit": {
+          "correct": 10,
+          "capped": 3,
+          "repeated": 14,
+          "natural_end": 13,
+          "n": 16,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 1
+        },
+        "mit-direction-merged": {
+          "correct": 10,
+          "capped": 6,
+          "repeated": 15,
+          "natural_end": 10,
+          "n": 16,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 4
+        }
+      },
+      "gsm8k": {
+        "original": {
+          "correct": 1,
+          "capped": 7,
+          "repeated": 8,
+          "natural_end": 1,
+          "n": 8,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 3
+        },
+        "mit": {
+          "correct": 7,
+          "capped": 0,
+          "repeated": 6,
+          "natural_end": 8,
+          "n": 8,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 0
+        },
+        "mit-direction-merged": {
+          "correct": 6,
+          "capped": 2,
+          "repeated": 7,
+          "natural_end": 6,
+          "n": 8,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 1
+        }
+      },
+      "math500": {
+        "original": {
+          "correct": 0,
+          "capped": 8,
+          "repeated": 8,
+          "natural_end": 0,
+          "n": 8,
+          "median_longest_repeat_tokens": 21721.0,
+          "sustained_loops": 6
+        },
+        "mit": {
+          "correct": 3,
+          "capped": 3,
+          "repeated": 8,
+          "natural_end": 5,
+          "n": 8,
+          "median_longest_repeat_tokens": 0.0,
+          "sustained_loops": 1
+        },
+        "mit-direction-merged": {
+          "correct": 4,
+          "capped": 4,
+          "repeated": 8,
+          "natural_end": 4,
+          "n": 8,
+          "median_longest_repeat_tokens": 60.0,
+          "sustained_loops": 3
+        }
+      }
+    }
+  }
+}

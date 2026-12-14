@@ -32,6 +32,9 @@ EARLY_EDIT_ARMS = (
     "mit-direction-only",
 )
 CAPS = (2048, 32768)
+HYBRID_CAPS = (EARLY_EDIT_CHECK_CAP, CAPS[-1])
+HYBRID_DESIGN = Path("data/hybrid-confirmation-design.json")
+HYBRID_PILOT = Path("data/early-loop-edit-results.json")
 SLOT_CONTEXT = 34816
 SEED = 0
 CONFIRMATION_SEEDS = (0, 42)
@@ -73,7 +76,8 @@ def freeze(args):
         *read_jsonl(args.reserved),
     ]
     excluded = {normalized(item["question"]) for item in old}
-    per_dataset = 2 if args.early_edit_check else 4 if args.confirmation else 8
+    two_seeds = args.confirmation or args.hybrid_confirmation
+    per_dataset = 2 if args.early_edit_check else 4 if two_seeds else 8
     salt = "mit-confirmation-v1" if args.confirmation else "mit-mini-v1"
     selection = "Eight per benchmark, ordered by SHA-256 of mit-mini-v1 plus case ID, excluding previously used question text"
     sources, questions = {}, []
@@ -83,19 +87,27 @@ def freeze(args):
         sources[dataset] = {"revision": revision, "sha256": sha(path.read_bytes())}
         source_rows[dataset] = read_jsonl(path)
     prior_designs = []
-    if args.confirmation or args.layer_check or args.early_edit_check:
+    if two_seeds or args.layer_check or args.early_edit_check:
         prior_designs.append("mit-replication-design.json")
         selection = "Four per benchmark, ordered by SHA-256 of mit-confirmation-v1 plus case ID, excluding all previously used question text"
-    if args.layer_check or args.early_edit_check:
+    if args.layer_check or args.early_edit_check or args.hybrid_confirmation:
         prior_designs.append("mit-confirmation-design.json")
         salt = "mit-layer-check-v1"
         selection = "Eight per benchmark, ordered by SHA-256 of mit-layer-check-v1 plus case ID, excluding all previously used question text"
-    if args.early_edit_check:
+    if args.early_edit_check or args.hybrid_confirmation:
         prior_designs.append("mit-layer-check-design.json")
         salt = "mit-direction-check-v1"
         selection = "Two per benchmark, ordered by SHA-256 of mit-direction-check-v1 plus case ID, excluding all previously used question text"
-    for filename in prior_designs:
-        prior = json.loads((Path("data") / filename).read_text())
+    prior_runs = [
+        json.loads((Path("data") / name).read_text()) for name in prior_designs
+    ]
+    if args.hybrid_confirmation:
+        prior_runs.append(
+            json.loads(HYBRID_PILOT.read_text())["fresh_comparison"]["design"]
+        )
+        salt = "mit-direction-confirmation-v1"
+        selection = "Four per benchmark, ordered by SHA-256 of mit-direction-confirmation-v1 plus case ID, excluding all previously used question text"
+    for prior in prior_runs:
         if sources != prior["sources"]:
             raise ValueError("Follow-ups require the same pinned test splits")
         for case in prior["cases"]:
@@ -164,7 +176,7 @@ def freeze(args):
                 if args.early_edit_check
                 else CAPS[-1],
             }
-            | ({"seed": list(CONFIRMATION_SEEDS)} if args.confirmation else {}),
+            | ({"seed": list(CONFIRMATION_SEEDS)} if two_seeds else {}),
             "cases": [
                 {key: row[key] for key in ("id", "index", "dataset")}
                 for row in questions
@@ -421,7 +433,15 @@ def longest_repeat_tokens(tokens):
 
 
 def score_seed(
-    runs, cases, cases_digest, tokenizer, seed, ablation=None, *, layer_check=False
+    runs,
+    cases,
+    cases_digest,
+    tokenizer,
+    seed,
+    ablation=None,
+    *,
+    layer_check=False,
+    hybrid_confirmation=False,
 ):
     answers, manifests = {}, {}
     artifacts = {
@@ -432,6 +452,12 @@ def score_seed(
         )
     }
     arms = ARMS
+    caps = HYBRID_CAPS if hybrid_confirmation else CAPS
+    if hybrid_confirmation:
+        arms = EARLY_EDIT_CHECK_ARMS
+        pilot = json.loads(HYBRID_PILOT.read_text())["fresh_comparison"]
+        hybrid = arms[-1]
+        artifacts[f"{hybrid}-f16.gguf"] = pilot["receipts"][hybrid]["artifact_sha256"]
     if layer_check:
         arms = LAYER_CHECK_ARMS
         audit = json.loads(Path("data/mit-layer-ablation-audit.json").read_text())
@@ -461,11 +487,18 @@ def score_seed(
             prompt = thinking_prompt(tokenizer, cases[row["id"]])
             if row["prompt_sha256"] != sha(prompt.encode()):
                 raise ValueError(f"Wrong prompt for {row['id']}")
+            if hybrid_confirmation and (
+                row["sampler"].get("lora")
+                or row["prompt_tokens"]
+                != len(tokenizer.encode(prompt, add_special_tokens=False))
+            ):
+                raise ValueError(f"Wrong hybrid generation context for {row['id']}")
         if (
             meta["arm"] != arm
             or meta["artifact_sha256"] != artifacts[f"{arm}-f16.gguf"]
             or meta["cases_sha256"] != cases_digest
             or meta["settings"] != {**POLICY, "seed": seed, "n_predict": CAPS[-1]}
+            or (hybrid_confirmation and meta.get("adapter_sha256"))
         ):
             raise ValueError(f"Run receipt differs from the study protocol: {arm}")
         manifests[arm] = meta
@@ -475,7 +508,7 @@ def score_seed(
     pairs = []
     for case_id, case in cases.items():
         row = {"id": case_id, "dataset": case["dataset"]}
-        for cap in CAPS:
+        for cap in caps:
             row[str(cap)] = {
                 arm: score_at(
                     answers[arm][case_id],
@@ -485,19 +518,23 @@ def score_seed(
                 )
                 for arm in arms
             }
-            if ablation or layer_check:
+            if arms != ARMS:
                 for arm in arms:
                     tokens = answers[arm][case_id]["tokens"][:cap]
                     row[str(cap)][arm]["longest_repeat_tokens"] = longest_repeat_tokens(
                         tokens
                     )
         pairs.append(row)
-    return {"pairs": pairs, "counts": count_scores(pairs, arms), "manifests": manifests}
+    return {
+        "pairs": pairs,
+        "counts": count_scores(pairs, arms, caps),
+        "manifests": manifests,
+    }
 
 
-def count_scores(pairs, arms=ARMS):
+def count_scores(pairs, arms=ARMS, caps=CAPS):
     counts = {}
-    for cap in map(str, CAPS):
+    for cap in map(str, caps):
         counts[cap] = {}
         for dataset in ("all", *SOURCES):
             subset = [r for r in pairs if dataset == "all" or r["dataset"] == dataset]
@@ -514,6 +551,11 @@ def count_scores(pairs, arms=ARMS):
                     counts[cap][dataset][arm]["median_longest_repeat_tokens"] = median(
                         row[cap][arm]["longest_repeat_tokens"] for row in subset
                     )
+            if arms == EARLY_EDIT_CHECK_ARMS:
+                for arm in arms:
+                    counts[cap][dataset][arm]["sustained_loops"] = sum(
+                        row[cap][arm]["longest_repeat_tokens"] >= 512 for row in subset
+                    )
     return counts
 
 
@@ -521,19 +563,30 @@ def summarize(args):
     from transformers import AutoTokenizer
 
     raw_cases = args.cases.read_bytes()
-    cases = {row["id"]: row for row in json.loads(raw_cases)}
-    expected = 8 if args.confirmation or args.ablation else 16
-    if len(cases) != expected or any(
-        sum(row["dataset"] == dataset for row in cases.values()) != expected // 2
-        for dataset in SOURCES
+    rows = json.loads(raw_cases)
+    cases = {row["id"]: row for row in rows}
+    two_seeds = args.confirmation or args.ablation or args.hybrid_confirmation
+    expected = 8 if two_seeds else 16
+    if (
+        len(cases) != expected
+        or len(rows) != expected
+        or any(
+            sum(row["dataset"] == dataset for row in cases.values()) != expected // 2
+            for dataset in SOURCES
+        )
     ):
         raise ValueError(
             f"Expected {expected} frozen questions across the two datasets"
         )
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
     digest = sha(raw_cases)
-    if args.confirmation or args.ablation:
-        design = json.loads(Path("data/mit-confirmation-design.json").read_text())
+    if two_seeds:
+        design_path = (
+            HYBRID_DESIGN
+            if args.hybrid_confirmation
+            else Path("data/mit-confirmation-design.json")
+        )
+        design = json.loads(design_path.read_text())
         if digest != design["cases_sha256"]:
             raise ValueError("Questions differ from the frozen confirmation design")
         by_seed = {
@@ -544,6 +597,7 @@ def summarize(args):
                 tokenizer,
                 seed,
                 args.ablation,
+                hybrid_confirmation=args.hybrid_confirmation,
             )
             for seed in CONFIRMATION_SEEDS
         }
@@ -553,11 +607,18 @@ def summarize(args):
             for key in ("jobs", "slot_context", "gpu_layers")
         ):
             raise ValueError("Run configuration differs across seeds")
+        arms = (
+            EARLY_EDIT_CHECK_ARMS
+            if args.hybrid_confirmation
+            else ((*ARMS, *LAYER_ARMS) if args.ablation else ARMS)
+        )
+        caps = HYBRID_CAPS if args.hybrid_confirmation else CAPS
         output = {
             "by_seed": by_seed,
             "counts": count_scores(
                 [row for run in by_seed.values() for row in run["pairs"]],
-                (*ARMS, *LAYER_ARMS) if args.ablation else ARMS,
+                arms,
+                caps,
             ),
         }
     else:
@@ -582,6 +643,7 @@ def main():
     selection.add_argument("--confirmation", action="store_true")
     selection.add_argument("--layer-check", action="store_true")
     selection.add_argument("--early-edit-check", action="store_true")
+    selection.add_argument("--hybrid-confirmation", action="store_true")
     run_cmd = commands.add_parser("run")
     for name in ("cases", "tokenizer", "output"):
         run_cmd.add_argument(f"--{name}", type=Path, required=True)
@@ -612,6 +674,7 @@ def main():
     scoring.add_argument("--confirmation", action="store_true")
     scoring.add_argument("--ablation", type=Path)
     scoring.add_argument("--layer-check", action="store_true")
+    scoring.add_argument("--hybrid-confirmation", action="store_true")
     args = parser.parse_args()
     {"freeze": freeze, "run": run, "summarize": summarize}[args.command](args)
 

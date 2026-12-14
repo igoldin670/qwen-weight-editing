@@ -197,3 +197,50 @@ done
 python early_loop_edit.py score-fresh --run "$run_dir/fresh" \
   --source "$study_dir/original" --merged "$run_dir/mit-direction-merged-f16.gguf"
 ```
+
+## Confirm the saved hybrid at a longer budget
+
+The [frozen design](../data/hybrid-confirmation-design.json) selects four fresh
+GSM8K questions and four fresh MATH-500 questions, excluding all earlier samples
+and the reserved distillation test. Compare original Qwen, the published patch,
+and the saved MIT-direction hybrid at seeds 0 and 42. Each attempt receives a
+32,768-token budget. The scorer also grades the first 8,192 tokens of each
+recorded attempt and counts uninterrupted exact repeats of at least 512 tokens
+separately from natural stops and correct answers. A correct answer inside
+the shorter prefix can count even if the response continues past that budget.
+
+The completed run has eight responses per checkpoint and seed. The hybrid
+and MIT patch both got 10/16 correct at the full budget. The MIT patch finished
+naturally on 13/16, compared with 10/16 for the hybrid. The scorer reproduced
+the saved summary byte for byte from all 48 local responses.
+[Per-question scores and receipts](../data/hybrid-confirmation-results.json) ·
+[Study results](study.md#the-hybrid-matched-mit-on-correct-answers)
+
+Use the same base checkpoint, pinned test files, and runtime described above.
+Set `reserved_cases` to the earlier distillation project's archived Notebook 02
+responses JSONL. To reproduce the recorded GGUF checksums, keep the Hugging
+Face model card outside the checkpoint directory during conversion. llama.cpp
+uses the card to populate GGUF metadata. The scorer checks all three GGUF
+hashes against the receipts and requires all 48 generations.
+
+```bash
+confirm_dir="$study_dir/runs/hybrid-confirmation"
+python mit_replication.py freeze --hybrid-confirmation --sources "$study_dir/sources" \
+  --reserved "$reserved_cases" --cases "$confirm_dir/cases.json" \
+  --manifest "$confirm_dir/design.json"
+cmp "$confirm_dir/design.json" data/hybrid-confirmation-design.json
+
+export STUDY_PROTOCOL=mit-long STUDY_JOBS=4 GPU_LAYERS=99
+for arm in original mit mit-direction-merged; do
+  model="$study_dir/$arm-f16.gguf"
+  if [[ "$arm" == mit-direction-merged ]]; then model="$run_dir/$arm-f16.gguf"; fi
+  for seed in 0 42; do
+    STUDY_LORA= ./run_arm.sh "$arm" "$model" "$study_dir/original" \
+      "$confirm_dir/cases.json" "$confirm_dir/seed-$seed/$arm.jsonl" --seed "$seed"
+  done
+done
+
+python mit_replication.py summarize --hybrid-confirmation --runs "$confirm_dir" \
+  --cases "$confirm_dir/cases.json" --tokenizer "$study_dir/original" \
+  --output "$confirm_dir/summary.json"
+```
