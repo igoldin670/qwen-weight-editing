@@ -96,7 +96,7 @@ each seed, compared with zero for the original. The edit hit the token limit
 four times at seed 0 and three times at seed 42, compared with eight times at
 each seed for the original. All responses contained an exact repeat.
 [Scores and receipts](../data/mit-confirmation-results.json) ·
-[Report (PDF)](Qwen_Weight_Editing_MIT_Replication.pdf#page=3)
+[Report (PDF)](Qwen_Weight_Editing_MIT_Replication.pdf#page=4)
 
 Use the same environment and paths as above.
 

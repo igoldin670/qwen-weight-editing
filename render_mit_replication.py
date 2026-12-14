@@ -6,7 +6,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from render_study import BLUE, INK, save
+from render_study import BLUE, INK, save, study_document, style_study_tables
 
 ARMS = ("original", "mit")
 CAPS = ("2048", "32768")
@@ -70,8 +70,7 @@ def paired_example(pairs):
 
 
 def paper(summary, confirmation=None, layer_results=None, hybrid_results=None):
-    from docx import Document
-    from docx.shared import Inches, Pt, RGBColor
+    from docx.shared import Inches
 
     counts = summary["counts"]
     long = counts["32768"]["all"]
@@ -84,32 +83,38 @@ def paper(summary, confirmation=None, layer_results=None, hybrid_results=None):
         if direction
         else "The comparison falls short of the study criterion, which requires both fewer cap stops and more correct answers."
     )
-    doc = Document()
-    doc.core_properties.author = "Isaac Goldin"
-    doc.core_properties.title = "Testing MIT’s Qwen edit at 32,768 tokens"
-    normal = doc.styles["Normal"]
-    normal.font.name, normal.font.size = "Liberation Sans", Pt(11)
-    normal.paragraph_format.space_after = Pt(7)
-    normal.paragraph_format.line_spacing = 1.14
-    for name in ("Title", "Heading 1", "Heading 2"):
-        doc.styles[name].font.name = "Liberation Sans"
-        doc.styles[name].font.color.rgb = RGBColor.from_string("142540")
-    doc.styles["Title"].font.size = Pt(23)
-    doc.styles["Heading 1"].font.size = Pt(16)
-    doc.styles["Heading 2"].font.size = Pt(12)
-    for section in doc.sections:
-        section.left_margin = section.right_margin = Inches(0.88)
-        section.top_margin = section.bottom_margin = Inches(0.77)
-        section.footer.paragraphs[0].add_run("Isaac Goldin, Qwen replication")
-    doc.add_heading(doc.core_properties.title, 0)
-    doc.add_paragraph("Isaac Goldin", style="Subtitle")
-    doc.add_heading("Research question", 1)
+    doc = study_document(
+        "Testing MIT’s Qwen edit at 32,768 tokens",
+        "A local replication with a hybrid checkpoint comparison"
+        if hybrid_results
+        else "A local reproduction of the published weight edit",
+        "December 13, 2026" if hybrid_results else "December 7, 2026",
+    )
+    doc.add_heading("Abstract", 1)
+    abstract = (
+        "I tested whether MIT’s published edit helps Qwen3.5-0.8B finish math problems on a laptop. "
+        f"At 32,768 tokens, the original answered {first['correct']}/16 questions correctly and "
+        f"the published patch answered {edited['correct']}/16 correctly."
+    )
+    if hybrid_results:
+        final = hybrid_results["counts"]["32768"]["all"]
+        original, mit, hybrid = (
+            final[arm] for arm in ("original", "mit", "mit-direction-merged")
+        )
+        abstract += (
+            " In a separate comparison on eight new questions at two seeds, the original got "
+            f"{original['correct']}/16 correct, the published patch got {mit['correct']}/16, "
+            f"and the hybrid got {hybrid['correct']}/16. The published patch finished naturally "
+            f"{mit['natural_end']}/16 times, compared with {hybrid['natural_end']}/16 for the hybrid."
+        )
+    doc.add_paragraph(abstract)
+    doc.add_heading("Introduction", 1)
     doc.add_paragraph(
         "I saw a small Qwen model get stuck repeating calculations during an on-policy distillation study. "
         "That led me to test MIT’s published weight edit on Qwen3.5-0.8B. I raised the answer budget from "
         "2,048 to 32,768 tokens to see whether the edit helped the model finish and get more answers right."
     )
-    doc.add_heading("Method", 1)
+    doc.add_heading("Methods", 1)
     device = "CPU" if summary["manifests"]["original"]["gpu_layers"] == "0" else "CUDA"
     doc.add_paragraph(
         f"I tested the original Qwen3.5-0.8B and MIT’s published 50-pass edit as F16 GGUF files in llama.cpp b12756 "
@@ -122,7 +127,7 @@ def paper(summary, confirmation=None, layer_results=None, hybrid_results=None):
         "to show what was visible under the previous cap. The scorer reads the final boxed result and checks "
         "mathematical equivalence with math-verify 0.9.0. Repetition, natural endings, and correct answers are recorded separately."
     )
-    doc.add_heading("Results", 1)
+    doc.add_heading("Results", 1).paragraph_format.page_break_before = True
     doc.add_paragraph(
         f"At the full budget, the original capped on {first['capped']} of 16 questions and answered "
         f"{first['correct']} correctly. MIT’s edit capped on {edited['capped']} and answered {edited['correct']} "
@@ -130,11 +135,14 @@ def paper(summary, confirmation=None, layer_results=None, hybrid_results=None):
     )
     doc.add_picture("figures/mit_budget_comparison.png", width=Inches(6.25))
     doc.add_paragraph(
-        "Figure 1. Counts at both budgets come from the same 16 prompts per checkpoint."
+        "Figure 1. Counts at both budgets come from the same 16 prompts per checkpoint.",
+        style="Caption",
     )
-    doc.add_heading("Results by benchmark", 1).paragraph_format.page_break_before = True
+    doc.add_heading("Results by benchmark", 2)
+    doc.add_paragraph(
+        "Table 1. Outcomes by dataset and scoring budget", style="Caption"
+    )
     table = doc.add_table(rows=1, cols=6)
-    table.style = "Light Shading Accent 1"
     for cell, name in zip(
         table.rows[0].cells,
         ("Budget", "Dataset", "Condition", "Correct", "Capped", "Repeated"),
@@ -169,6 +177,13 @@ def paper(summary, confirmation=None, layer_results=None, hybrid_results=None):
     doc.add_paragraph(
         f"For {case['id']}, " + notes[0][0].lower() + notes[0][1:] + " " + notes[1]
     )
+    if confirmation:
+        add_confirmation(doc, confirmation)
+    if layer_results:
+        add_layer_results(doc, *layer_results)
+    if hybrid_results:
+        add_hybrid_confirmation(doc, hybrid_results)
+    doc.add_heading("Discussion", 1).paragraph_format.page_break_before = True
     doc.add_heading("What changed in the weights", 2)
     doc.add_paragraph(
         "MIT identified a direction associated with repeated reasoning and subtracted it from selected output columns "
@@ -184,19 +199,14 @@ def paper(summary, confirmation=None, layer_results=None, hybrid_results=None):
         "more answers gives the model more chances to show its reasoning. The answer scores alone cannot separate "
         "that effect from a change in reasoning ability."
     )
-    doc.add_heading("References", 2)
+    doc.add_heading("References", 1)
     doc.add_paragraph(
         "Takehi et al. (2026). Sparks of Weight-Space Programming. https://rikiyat.github.io/blog/weight-space-programming/"
     )
     doc.add_paragraph(
         "Goldin (2026). Can a targeted weight edit stop Qwen from looping? https://github.com/igoldin670/qwen-weight-editing"
     )
-    if confirmation:
-        add_confirmation(doc, confirmation)
-    if layer_results:
-        add_layer_results(doc, *layer_results)
-    if hybrid_results:
-        add_hybrid_confirmation(doc, hybrid_results)
+    style_study_tables(doc)
     doc.save("docs/Qwen_Weight_Editing_MIT_Replication.docx")
 
 
@@ -213,10 +223,14 @@ def add_confirmation(doc, confirmation):
     )
     doc.add_picture("figures/mit_two_seed_comparison.png", width=Inches(6.25))
     doc.add_paragraph(
-        "Figure 2. Each seed includes the same eight questions for both checkpoints."
+        "Figure 2. Each seed includes the same eight questions for both checkpoints.",
+        style="Caption",
+    )
+    doc.add_paragraph(
+        f"Table {len(doc.tables) + 1}. Results by seed and pooled across both seeds",
+        style="Caption",
     )
     table = doc.add_table(rows=1, cols=5)
-    table.style = "Light Shading Accent 1"
     for cell, label in zip(
         table.rows[0].cells,
         ("Seed", "Checkpoint", "Correct", "Capped", "Repeated"),
@@ -303,8 +317,11 @@ def add_layer_results(doc, ablation, fresh):
             raise ValueError(f"Expected 16 matched attempts for {title}")
         doc.add_heading(title, 2)
         doc.add_paragraph(description)
+        doc.add_paragraph(
+            f"Table {len(doc.tables) + 1}. Outcomes at the 32,768-token limit",
+            style="Caption",
+        )
         table = doc.add_table(rows=1, cols=4)
-        table.style = "Light Shading Accent 1"
         headings = ("Checkpoint", "Correct", "Hit token limit", "Sustained loop")
         for cell, heading in zip(table.rows[0].cells, headings, strict=True):
             cell.text = heading
@@ -333,7 +350,6 @@ def add_layer_results(doc, ablation, fresh):
 
 
 def add_hybrid_confirmation(doc, results):
-    from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.opc.constants import RELATIONSHIP_TYPE
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
@@ -365,8 +381,11 @@ def add_hybrid_confirmation(doc, results):
         "fresh GSM8K and four fresh MATH-500 questions. Each checkpoint received the same "
         "prompts, sampler, and 32,768-token limit at seeds 0 and 42."
     )
+    doc.add_paragraph(
+        f"Table {len(doc.tables) + 1}. Results across 16 attempts per checkpoint",
+        style="Caption",
+    )
     table = doc.add_table(rows=1, cols=5)
-    table.style = "Light Shading Accent 1"
     headings = (
         "Checkpoint",
         "Correct, 8,192",
@@ -389,9 +408,6 @@ def add_hybrid_confirmation(doc, results):
         )
         for cell, value in zip(table.add_row().cells, values, strict=True):
             cell.text = value
-    for row in table.rows:
-        for cell in row.cells[1:]:
-            cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.RIGHT
     caption = doc.add_paragraph(
         "The 8,192-token scores use the start of the same responses. Natural stops and "
         "sustained loops use the full response. A sustained loop here is an uninterrupted "

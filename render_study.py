@@ -163,47 +163,143 @@ def plot_probe():
     save(fig, "repeat_onset")
 
 
-def make_report(summary, study_notes):
+def study_document(title, subtitle, date):
     from docx import Document
+    from docx.enum.section import WD_SECTION_START
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
     from docx.shared import Inches, Pt, RGBColor
 
     doc = Document()
     doc.core_properties.author = "Isaac Goldin"
-    doc.core_properties.title = "Can a targeted weight edit stop Qwen from looping?"
-    body = doc.styles["Normal"]
-    body.font.name, body.font.size = "Liberation Sans", Pt(11)
-    body.paragraph_format.space_after = Pt(6)
-    body.paragraph_format.line_spacing = 1.12
-    for name in ("Title", "Heading 1", "Heading 2"):
-        doc.styles[name].font.name = "Liberation Sans"
-        doc.styles[name].font.color.rgb = RGBColor.from_string("142540")
-    doc.styles["Title"].font.size = Pt(23)
-    doc.styles["Heading 1"].font.size = Pt(15)
-    doc.styles["Heading 1"].paragraph_format.space_before = Pt(12)
-    doc.styles["Heading 1"].paragraph_format.space_after = Pt(5)
-    for section in doc.sections:
-        section.left_margin = section.right_margin = Inches(0.9)
-        section.top_margin, section.bottom_margin = Inches(0.8), Inches(0.75)
-        section.footer.paragraphs[0].add_run("Isaac Goldin, Qwen weight editing")
-    doc.add_heading(doc.core_properties.title, 0)
-    status = "Study report" if summary["paired"] == 64 else "Interim findings"
-    doc.add_paragraph(f"Isaac Goldin, {status}", style="Subtitle")
+    doc.core_properties.title = title
+    roles = (
+        ("Normal", 12, 0, 11, 1.5, False),
+        ("Title", 24, 0, 7, 1.13, True),
+        ("Subtitle", 14, 0, 14, 1.18, False),
+        ("Heading 1", 16, 18, 7, 1.12, True),
+        ("Heading 2", 12.5, 10, 4, 1.15, True),
+        ("Caption", 11, 6, 10, 1.15, False),
+        ("Footer", 10, 0, 0, 1, False),
+    )
+    for name, size, before, after, spacing, bold in roles:
+        style = doc.styles[name]
+        style.font.name, style.font.size = "Times New Roman", Pt(size)
+        style.font.color.rgb = RGBColor(0, 0, 0)
+        style.font.bold, style.font.italic = bold, name == "Subtitle"
+        for attribute in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+            style.element.rPr.rFonts.attrib.pop(qn(f"w:{attribute}"), None)
+        paragraph = style.paragraph_format
+        paragraph.space_before, paragraph.space_after = Pt(before), Pt(after)
+        paragraph.line_spacing = spacing
+    title_style = doc.styles["Title"]
+    for border in title_style.element.xpath("./w:pPr/w:pBdr/w:bottom"):
+        border.set(qn("w:val"), "nil")
+
+    cover = doc.sections[0]
+    cover.page_width, cover.page_height = Inches(8.5), Inches(11)
+    cover.left_margin = cover.right_margin = Inches(1.125)
+    cover.top_margin, cover.bottom_margin = Inches(4.5), Inches(1)
+    cover.footer_distance = Inches(0.5)
+    for text, style in ((title, "Title"), (subtitle, "Subtitle")):
+        doc.add_paragraph(text, style=style).alignment = WD_ALIGN_PARAGRAPH.CENTER
+    byline = doc.add_paragraph()
+    byline.add_run(f"Isaac Goldin\n{date}").font.size = Pt(11)
+    byline.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    byline.paragraph_format.line_spacing = 1.18
+
+    body = doc.add_section(WD_SECTION_START.NEW_PAGE)
+    body.top_margin = Inches(1)
+    number = OxmlElement("w:pgNumType")
+    number.set(qn("w:start"), "1")
+    body._sectPr.insert_element_before(number, "w:cols", "w:docGrid")
+    body.footer.is_linked_to_previous = False
+    footer = body.footer.paragraphs[0]
+    footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    field = OxmlElement("w:fldSimple")
+    field.set(qn("w:instr"), "PAGE")
+    footer._p.append(field)
+    return doc
+
+
+def style_study_tables(doc):
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Pt
+
+    for table in doc.tables:
+        table.style = "Table Grid"
+        props = table._tbl.tblPr
+        borders = OxmlElement("w:tblBorders")
+        for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+            border = OxmlElement(f"w:{edge}")
+            for key, value in (("val", "single"), ("sz", "4"), ("color", "D3D3D3")):
+                border.set(qn(f"w:{key}"), value)
+            borders.append(border)
+        props.insert_element_before(borders, "w:tblLayout", "w:tblLook")
+        margins = OxmlElement("w:tblCellMar")
+        for edge, width in (("top", 75), ("bottom", 75), ("left", 100), ("right", 100)):
+            margin = OxmlElement(f"w:{edge}")
+            margin.set(qn("w:w"), str(width))
+            margin.set(qn("w:type"), "dxa")
+            margins.append(margin)
+        props.insert_element_before(margins, "w:tblLook")
+        for index, row in enumerate(table.rows):
+            row_props = row._tr.get_or_add_trPr()
+            row_props.append(OxmlElement("w:cantSplit"))
+            if index == 0:
+                row_props.append(OxmlElement("w:tblHeader"))
+            for column, cell in enumerate(row.cells):
+                if index == 0:
+                    shading = OxmlElement("w:shd")
+                    shading.set(qn("w:fill"), "EEEEEE")
+                    cell._tc.get_or_add_tcPr().append(shading)
+                for paragraph in cell.paragraphs:
+                    paragraph.paragraph_format.space_after = Pt(0)
+                    paragraph.paragraph_format.line_spacing = 1.1
+                    paragraph.paragraph_format.keep_with_next = (
+                        index < len(table.rows) - 1
+                    )
+                    if column:
+                        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    for run in paragraph.runs:
+                        run.font.size = Pt(11)
+                        run.bold = index == 0
+
+
+def make_report(summary, study_notes):
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.shared import Inches
+
+    subtitle = (
+        "A four-condition laptop study of Qwen3.5-0.8B"
+        if summary["paired"] == 64
+        else "Interim results from a laptop study of Qwen3.5-0.8B"
+    )
+    doc = study_document(
+        "Can a targeted weight edit stop Qwen from looping?",
+        subtitle,
+        "December 6, 2026",
+    )
     doc.add_heading("Abstract", 1)
     doc.add_paragraph(study_notes["abstract"])
-    doc.add_picture("figures/study_workflow.png", width=Inches(6.2))
-    doc.add_heading("Method", 1)
+    doc.add_heading("Methods", 1)
     for paragraph in study_notes["method"]:
         doc.add_paragraph(paragraph)
-    doc.add_page_break()
-    doc.add_heading("Results", 1)
+    doc.add_picture("figures/study_workflow.png", width=Inches(5.6))
+    doc.paragraphs[-1].paragraph_format.line_spacing = 1
+    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    doc.add_heading("Results", 1).paragraph_format.page_break_before = True
     if summary["paired"]:
         doc.add_paragraph(
             f"The comparison contains {summary['paired']} matched question and seed pairs. "
             + conclusion(summary)
         )
         if next(iter(summary["arms"].values()))["labels"]:
+            doc.add_paragraph("Table 1. Scores on the matched prompts", style="Caption")
             table = doc.add_table(rows=1, cols=5)
-            table.style = "Light Shading Accent 1"
             for cell, label in zip(
                 table.rows[0].cells,
                 ("Condition", "Repeated", "Ended", "Math", "Non-math"),
@@ -220,21 +316,25 @@ def make_report(summary, study_notes):
                 )
                 for cell, value in zip(table.add_row().cells, values, strict=True):
                     cell.text = value
-        doc.add_picture("figures/paired_results.png", width=Inches(6.2))
+        doc.add_picture("figures/paired_results.png", width=Inches(5.25))
+        doc.paragraphs[-1].paragraph_format.line_spacing = 1
+        doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
         doc.add_paragraph(
-            "Figure 1. Counts use the same question and seed pairs in every displayed condition."
+            "Figure 1. Counts use the same question and seed pairs in every displayed condition.",
+            style="Caption",
         )
     for paragraph in study_notes["result"]:
         doc.add_paragraph(paragraph)
-    doc.add_page_break()
-    doc.add_heading("Where the edit changed the model", 1)
-    doc.add_picture("figures/repeat_onset.png", width=Inches(6.2))
+    doc.add_heading("Discussion", 1).paragraph_format.page_break_before = True
+    doc.add_heading("Where the edit changed the model", 2)
+    doc.add_picture("figures/repeat_onset.png", width=Inches(6.15))
     doc.add_paragraph(
-        "Figure 2. Repeat onset on three identical archived prefixes. pp denotes percentage points."
+        "Figure 2. Repeat onset on three identical archived prefixes. pp denotes percentage points.",
+        style="Caption",
     )
     for paragraph in study_notes["probe"]:
         doc.add_paragraph(paragraph)
-    doc.add_heading("Limitations", 1)
+    doc.add_heading("Limitations", 1).paragraph_format.page_break_before = True
     for paragraph in study_notes["limits"]:
         doc.add_paragraph(paragraph)
     doc.add_heading("References", 1)
@@ -244,6 +344,7 @@ def make_report(summary, study_notes):
         "Cobbe et al. (2021). Training Verifiers to Solve Math Word Problems. https://arxiv.org/abs/2110.14168",
     ):
         doc.add_paragraph(reference)
+    style_study_tables(doc)
     doc.save("docs/Qwen_Weight_Editing_Study.docx")
 
 
