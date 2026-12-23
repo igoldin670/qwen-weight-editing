@@ -1,5 +1,23 @@
 # MIT long-budget replication
 
+MIT’s published patch helped Qwen solve and finish more problems on both question
+sets where I compared it with the original weights. Every run below used a
+32,768-token limit.
+
+| Run | Checkpoint | Correct | Hit the token limit |
+| --- | --- | ---: | ---: |
+| [First run](#completed-run), 16 questions, one seed | Original Qwen | 1/16 | 15/16 |
+| | MIT patch | **8/16** | **3/16** |
+| [Follow-up](#two-seed-follow-up), 8 questions, two seeds | Original Qwen | 0/16 | 16/16 |
+| | MIT patch, layers 15 and 19 | 8/16 | 7/16 |
+| | [Layer 15 only](#single-layer-comparison) | 6/16 | 7/16 |
+| | [Layer 19 only](#single-layer-comparison) | 9/16 | 7/16 |
+| [Fresh check](#fresh-questions-for-layer-19-versus-both-layers), 16 questions, one seed | MIT patch, layers 15 and 19 | 9/16 | 3/16 |
+| | Layer 19 only | 7/16 | 8/16 |
+
+Layer 19 alone was one answer ahead of the full patch on the follow-up questions
+and two behind on the fresh ones, so these samples don’t settle which is better.
+
 This follow-up applies the exact published 50-pass patch to Qwen3.5-0.8B and
 evaluates it with thinking enabled. The original and edited GGUF receipts are
 [recorded here](../data/gguf-sha256.txt). The original Qwen weights and patch

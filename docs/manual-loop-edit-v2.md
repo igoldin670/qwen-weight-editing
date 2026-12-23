@@ -1,5 +1,12 @@
 # Manual weight edit from Qwen’s own loops
 
+This edit did not work. Changing 32 columns in layer 23 left repeat scores
+effectively unchanged, and on four saved loops it produced exactly the same tokens
+as original Qwen. MIT’s patch broke the exact pattern on all four, though it fell
+back into the same loop on one and finished none. That result moved me to
+[layers 15 and 19](early-loop-edit.md). [Scores](#what-happened) ·
+[Loop test](#can-the-checkpoints-escape-an-established-loop)
+
 The first manual patch used a contrast drawn from the earlier distillation
 student’s traces. This attempt uses full-budget traces from the original
 Qwen3.5-0.8B checkpoint, the model whose weights I edit.

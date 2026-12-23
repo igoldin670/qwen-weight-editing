@@ -4,7 +4,7 @@
 
 I started this study after seeing a small Qwen model repeat its reasoning until it ran out of tokens. I wanted to know whether a direct edit to its weights could interrupt that pattern and help it reach the right answer. I tested the published MIT patch on a laptop, then used saved loops to try edits of my own.
 
-The published patch helped Qwen finish and solve more problems in my 32,768-token runs. My strongest edit built from Qwen’s own activations interrupted loops on separate cases, yet it left each response unfinished and cost a correct answer on a clean question. Those outcomes convinced me to measure repetition, stopping, and correctness separately. [Long-budget scores](../data/mit-replication-results.json) · [Loop-edit scores](../data/early-loop-edit-results.json)
+The published patch helped Qwen finish and solve more problems in my 32,768-token runs. In the final benchmark, a hybrid of MIT’s directions and my columns matched the patch at 10/16 correct, up from 1/16 for original Qwen, but stopped on its own less often (10/16 against 13/16). One of the hybrid’s ten correct answers came from a response that hit the token limit. My strongest edit built from Qwen’s own activations interrupted loops on separate cases, yet it left each response unfinished and cost a correct answer on a clean question. Those outcomes convinced me to measure repetition, stopping, and correctness separately. [Final benchmark](../data/hybrid-confirmation-results.json) · [Long-budget scores](../data/mit-replication-results.json) · [Loop-edit scores](../data/early-loop-edit-results.json)
 
 ## What MIT found
 

@@ -1,4 +1,8 @@
-# Protocol
+# Short-run protocol
+
+These are the rules for the first evaluation, which stopped at 2,048 tokens. My edit
+missed its target there. [Short-run result](study.md#my-first-edit-fell-short-at-2048-tokens) ·
+[Long-budget protocol](mit-replication.md)
 
 ## Data
 
