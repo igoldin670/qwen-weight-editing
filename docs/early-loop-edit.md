@@ -1,5 +1,16 @@
 # Trying earlier layers on Qwen’s loops
 
+Breaking a loop turned out to be easier than keeping Qwen’s correct answers. My
+best edit built only from Qwen’s activations broke the loop in 4/4 separate
+replays, compared with 1/4 for original Qwen, but lost one of the original’s two
+correct answers on clean questions. I ruled it out.
+
+A hybrid that kept my columns and used MIT’s directions also passed 4/4 replays
+and got 4/4 clean questions right. At a 32,768-token budget it tied MIT’s patch at
+10/16 correct and stopped on its own less often, 10/16 against 13/16.
+[Replay results](#replay-results) ·
+[Long-budget benchmark](#confirm-the-saved-hybrid-at-a-longer-budget)
+
 The layer 23 edit produced the same tokens as original Qwen when both started
 inside a loop. The full MIT patch interrupted those loops, so I tested two
 earlier layers that it had identified, 15 and 19. I used the activation
