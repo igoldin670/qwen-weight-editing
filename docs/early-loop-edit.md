@@ -3,7 +3,9 @@
 Breaking a loop turned out to be easier than keeping Qwen’s correct answers. My
 best edit built only from Qwen’s activations broke the loop in 4/4 separate
 replays, compared with 1/4 for original Qwen, but lost one of the original’s two
-correct answers on clean questions. I ruled it out.
+correct answers on clean questions. I ruled it out. Breaking the loop didn’t mean
+finishing: no checkpoint, including MIT’s, finished an answer in those replays
+within the 1,024 new tokens allowed.
 
 A hybrid that kept my columns and used MIT’s directions also passed 4/4 replays
 and got 4/4 clean questions right. At a 32,768-token budget it tied MIT’s patch at
