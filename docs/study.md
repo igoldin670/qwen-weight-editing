@@ -39,6 +39,13 @@ Turning thinking off was the strongest control at that budget. The original weig
 
 On 16 matched math questions, original Qwen got 1 correct and stopped naturally once. The patched model got 8 correct and stopped naturally 13 times. The first 2,048 tokens of those same outputs yielded zero correct answers for either model. On one algebra problem, the patched model needed 8,142 tokens to finish with the right answer. [Per-question scores at both budgets](../data/mit-replication-results.json)
 
+The [repeat map](../data/repeat-map.json) marks tokens in a 16-token sequence that appeared earlier in the same reply. A token counts once even if several windows overlap. This includes separated passages and uses all generated tokens as the denominator. The sustained loop score below requires consecutive copies.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/already-written-dark.svg">
+  <img src="../figures/already-written-light.svg" alt="On 16 matched questions, 416,409 of 497,491 original tokens (84%) and 126,510 of 310,105 patched tokens (41%) belonged to repeated 16-token sequences. Correct answers rose from 1 to 8." width="100%">
+</picture>
+
 On a separate set of eight questions, the patch got 4/8 correct at each of two seeds. The original got 0/8 both times. With the patch, token-limit stops fell from eight at each seed to four at seed 0 and three at seed 42. All 32 responses triggered the repeat detector, which includes repeated lines as well as repeated token blocks. [Two-seed scores](../data/mit-confirmation-results.json)
 
 ![Correct answers rose from zero to four of eight at each seed. Token-limit stops fell from eight to four at seed zero and from eight to three at seed 42.](../figures/mit_two_seed_comparison.png)
@@ -52,6 +59,13 @@ I saved token prefixes immediately after four copies of a repeated block, then r
 Moving to layers 15 and 19, I estimated a direction from activation changes between corresponding token positions in the first and fourth copies of each loop. On four separate cases, this edit increased loop-screen passes from 1/4 to 4/4. All four edited continuations exhausted the 1,024-token budget. On a clean math check, it lost one of the two answers that original Qwen got right. I dropped this edit from further checkpoint testing. [Replay and clean-question scores](early-loop-edit.md#replay-results)
 
 I also recovered the approximate direction and strength of MIT’s patch from the published weight differences. Swapping in MIT’s directions while keeping my chosen columns improved the development loop screen. Swapping in MIT’s columns while keeping my directions did not improve that screen. I saved the first hybrid as a checkpoint and verified that only the two intended weight matrices changed. On four fresh questions at one seed and an 8,192-token cap, the hybrid solved one question in 5,032 tokens. Original Qwen and the published patch capped on all four and got zero correct on this set. [Strength and direction analysis](early-loop-edit.md#separate-strength-from-the-chosen-direction-and-columns) · [Fresh pilot and checkpoint audit](../data/early-loop-edit-results.json)
+
+The [column indices](../data/edit-columns.json) show where those two edits differ. The hybrid and MIT’s patch share 10 of 64 columns in layer 15 and 11 of 64 in layer 19. Layer and column numbers start at zero.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/the-edit-dark.svg">
+  <img src="../figures/the-edit-light.svg" alt="Two of Qwen’s 24 layers changed. The MIT patch and hybrid each edited 64 of 3,584 columns per layer. They shared 10 columns in layer 15 and 11 in layer 19." width="100%">
+</picture>
 
 ### The hybrid matched MIT on correct answers
 
